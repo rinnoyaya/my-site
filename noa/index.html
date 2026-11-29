@@ -94,7 +94,7 @@ function tick(ms){
  while(ms>0){const st=Math.min(ms,60e3);ms-=st;S.t+=st;decayOther(st);
   if(S.phase!=='live')continue;
   if(S.manualSleep&&((!night(S.t)&&night(S.t-st))||(!night(S.t)&&S.t-(S.sleepStart||0)>3*H))){S.manualSleep=false;if(!night(S.t))say(NM()+' 睡飽醒來了')}
-  const h=st/H,sl=!S.over&&((night(S.t)&&!(S.wakeUntil>S.t))||S.manualSleep);if(S.asleep&&!sl&&!catching&&!anim&&S.phase==='live'&&S.health>=40&&!S.over)play('stretch',1,NM()+' 伸了個懶腰');
+  const playing=mode==='game'||mode==='mg',h=st/H,sl=!S.over&&!playing&&((night(S.t)&&!(S.wakeUntil>S.t))||S.manualSleep);if(S.asleep&&!sl&&!catching&&!anim&&S.phase==='live'&&S.health>=40&&!S.over)play('stretch',1,NM()+' 伸了個懶腰');
   if(!S.asleep&&sl&&!S.manualSleep&&!catching&&!anim&&S.phase==='live')play('yawn',2,NM()+' 想睡了');S.asleep=sl;const k=sl?.5:1;
   S.food=cl(S.food-6*h*k);S.clean=cl(S.clean-4*h*k);
   const miss=S.bond>=50&&S.t-S.lastVisit>1.5*DAY;
@@ -102,10 +102,10 @@ function tick(ms){
   if(!sl){if(W.active==='noa'){S.ice=Math.min(100,S.ice+4*h);S.fire=Math.min(100,S.fire+4*h)}else S.rune=Math.min(100,(S.rune||0)+5*h)}
   const bad=S.food<20||S.clean<20||S.mood<20;
   S.health=cl(S.health+(bad?-5:4)*h);
-  if(!S.over&&!sl&&(W.active==='noa'?(S.ice>=100||S.fire>=100||Math.abs(S.ice-S.fire)>60):(S.rune||0)>=100)){S.over=true;S.asleep=false;S.petCalm=0;sfx('alarm');S.mood=cl(S.mood-20);S.clean=cl(S.clean-20);say(W.active==='noa'?'魔力暴走了！摸頭安撫它':'符文能量失控了！摸頭安撫她')}
+  if(!S.over&&!sl&&!playing&&(W.active==='noa'?(S.ice>=100||S.fire>=100||Math.abs(S.ice-S.fire)>60):(S.rune||0)>=100)){S.over=true;S.asleep=false;S.petCalm=0;sfx('alarm');S.mood=cl(S.mood-20);S.clean=cl(S.clean-20);say(W.active==='noa'?'魔力暴走了！摸頭安撫它':'符文能量失控了！摸頭安撫她')}
   const low=Math.min(S.food,S.clean,S.mood),avg=(S.food+S.clean+S.mood)/3;const pb=S.bond;S.bond=Math.max(0,Math.min(100,S.bond+(low>=30&&avg>=50?0.9:low>=20?0.3:-0.3)*h));if(Math.floor(S.bond/20)>Math.floor(pb/20)&&!catching&&!anim&&!sl&&mode==='pet'){play('love',2,'和 '+NM()+' 更親近了');addMem('羈絆升到 '+Math.floor(S.bond/20)+' 顆心')}if(pb<50&&S.bond>=50&&!S.bondMet){S.bondMet=true;S.lastVisit=S.t;S.firstVisitAt=S.t+(1+Math.random()*3)*H}
   if(!sl){
-   if(S.food<20&&S.mood<20){const before=S.neglect;S.neglect+=h;if(before<12&&S.neglect>=12)say(NM()+' 一直望著外面……');if(S.neglect>=24){S.phase='gone';S.runs++;addMem(NM()+' 去找 '+OTHER()+' 了');save();return}}
+   if(S.food<20&&S.mood<20){const before=S.neglect;S.neglect+=h;if(before<12&&S.neglect>=12)say(NM()+' 一直望著外面……');if(S.neglect>=24){S.phase='gone';mode='pet';G=null;MG=null;S.pomo=null;statusOpen=false;S.runs++;addMem(NM()+' 去找 '+OTHER()+' 了');save();return}}
    else S.neglect=Math.max(0,S.neglect-h*2);
    const due=S.firstVisitAt&&S.t>=S.firstVisitAt;const hr=hourOf(S.t);if(S.bond>=50&&!S.over&&!anim&&!catching&&(W.active==='noa'||(W.pets.noa&&W.pets.noa.phase==='live'))&&(mode==='pet'||mode==='pomo')&&hr>=9&&hr<21&&(due||(Math.random()<h*(S.bond/100)*(S.t-S.lastVisit>1.5*DAY?0.6:0.15)&&S.t-S.lastVisit>DAY*0.5))){S.firstVisitAt=0;visitEvent()}
   }
@@ -116,7 +116,7 @@ function visitEvent(){const st=snap();S.lastVisit=S.t;S.missAfter=0;S.mood=100;s
  if(W.active==='noa'){const Ry=W.pets.rinya;if(Ry){Ry.lastVisit=S.t;Ry.missAfter=0}
   if(W.unlocked&&Ry&&Ry.phase==='live'&&imgR.complete&&imgR.naturalWidth&&Math.random()<.4){Ry.bond=Math.min(100,Ry.bond+3);Ry.mem=Ry.mem||[];Ry.mem.unshift({t:S.t,s:'Rinya 去找 Noa 玩'});if(Ry.mem.length>30)Ry.mem.length=30;addMem('奇美拉型態的 Rinya 來找 Noa 玩');gain(st);sfx('rinya');anim={scene:'visit',row:-1,n:46,loops:1,left:46,missAfter:1};frame=0;ft=0;say('Rinya 變成奇美拉來找 Noa 玩了！');toastLater='Rinya 回家後也很開心（Rinya 羈絆 +3）';return}
   addMem('Rinya 來看 Noa');gain(st);sfx('rinya');const first=!W.unlocked;W.unlocked=true;if(first)addMem('Rinya 留下了一個約定');play('rinya',5,'Rinya 來看 Noa 了！',first?['love',1,'解鎖 Rinya！到「更多」切換角色']:null)}
- else{addMem('Noa 來找 Rinya 玩');const N=W.pets.noa;if(N){N.bond=Math.min(100,N.bond+3);N.lastVisit=S.t;N.missAfter=0;N.mem=N.mem||[];N.mem.unshift({t:S.t,s:'Noa 去找 Rinya 玩'});if(N.mem.length>30)N.mem.length=30}gain(st);sfx('rinya');anim={scene:'visit',row:-1,n:46,loops:1,left:46};frame=0;ft=0;say('Noa 來找 Rinya 玩了！');toastLater='Noa 回家後也很開心（Noa 羈絆 +3）'}}
+ else{addMem('Noa 來找 Rinya 玩');const N=W.pets.noa;if(N){N.bond=Math.min(100,N.bond+3);N.lastVisit=S.t;N.missAfter=0;N.mem=N.mem||[];N.mem.unshift({t:S.t,s:'Noa 去找 Rinya 玩'});if(N.mem.length>30)N.mem.length=30}gain(st);sfx('rinya');anim={scene:'visit',row:-1,n:46,loops:1,left:46,missAfter:1};frame=0;ft=0;say('Noa 來找 Rinya 玩了！');toastLater='Noa 回家後也很開心（Noa 羈絆 +3）'}}
 function drawScene(f){const by=252-114;const rr=f<14?R.idle:f<22?R.jump:f<34?R.love:R.idle;
  g.fillStyle='#0000002e';g.fillRect(30,252,88,3);spr(rr,f%4,8,by,2);
  let nx,nr;if(W.active==='noa'){if(f<14){nx=250-f*9;nr=4002}else if(f<34){nx=124;nr=(f>=26&&f<28)?4003:4000}else{nx=124+(f-34)*11;nr=3002}
@@ -253,6 +253,7 @@ function icon(k,x,y,s,grey){const m=ICON[k==='rune'?'magic':k];if(!m)return;for(
 function txt(s,x,y,sz,c,al){g.font=`${al||400} ${sz}px "Noto Sans TC",sans-serif`;g.fillStyle=c;g.fillText(s,x,y)}
 function bar(x,y,w,v,c,label,k){if(k){icon(k,x,y-2,2);x+=18}txt(label,x,y+10,12,'#c9bcd3');g.fillStyle='#2d2436';g.fillRect(x+62,y,w,10);g.fillStyle=c;g.fillRect(x+62,y,w*v/100,10);txt(String(Math.round(v)),x+66+w,y+10,12,'#efe6f3')}
 function draw(){g.globalAlpha=1;g.setTransform(1,0,0,1,0,0);
+ if(S.phase==='live'&&mode==='mg'&&MG){mgDraw();return}
  if(S.phase==='live'&&mode==='game'&&G){const B=GBG||buildGameBg();g.drawImage(B.sky,0,0);drawScroll(B.far,G.dist*.12,0);drawScroll(B.mid,G.dist*.4,0);drawScroll(B.gr,G.dist,232);g.textBaseline='alphabetic';drawGame();if(toast&&performance.now()<toast.until){g.font='700 13px "Noto Sans TC"';const w=g.measureText(toast.m).width+20;g.fillStyle='#efe6f3';g.fillRect(120-w/2,36,w,24);txt(toast.m,130-w/2,53,13,'#1c1e28',700)}return}
  g.drawImage(bgFor(S.t),0,0);
  if(period(S.t)==='night'){for(let i=0;i<5;i++){if((frame+i*3)%7<5){g.fillStyle='#fff8d0';g.fillRect(20+(i*13)%56,74+(i*17)%22,1,1)}}}
@@ -303,8 +304,8 @@ function draw(){g.globalAlpha=1;g.setTransform(1,0,0,1,0,0);
 }
 
 // ---- modes: more menu, pomodoro, jump game ----
-let mode='pet',moreSel=0,pomoIdx=1,G=null,pomoConfirm=0;const POMO=[15,25,50];const MORE=[['pomo','番茄鐘'],['game','跳跳火球'],['back','返回']];
-let swSel=0;function moreList(){return W.unlocked?[['pomo','番茄鐘'],['game','跳跳火球'],['switch','切換角色'],['back','返回']]:MORE}
+let mode='pet',moreSel=0,pomoIdx=1,G=null,pomoConfirm=0;const POMO=[15,25,50];const MORE=[['pomo','番茄鐘'],['games','小遊戲'],['back','返回']];
+let swSel=0;function moreList(){return W.unlocked?[['pomo','番茄鐘'],['games','小遊戲'],['switch','切換角色'],['back','返回']]:MORE}
 function today(){const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
 function box(x,y,w,h){g.fillStyle='#141019ee';g.fillRect(x,y,w,h);g.fillStyle='#6fb7ff';g.fillRect(x,y,w,2)}
 function startGame(){toast=null;G={t:0,dist:0,y:0,vy:0,obs:[],snk:[],next:1.2,bonus:0,over:false};mode='game';sfx('ok')}
@@ -323,7 +324,74 @@ function switchTo(id){mode='pet';if(id===W.active){sfx('move');return}const t=S.
  else{P.t=t;S=P;applyChar();play('jump',1,'換 '+NM()+' 上場')}
  statusOpen=false;statusPage=0;setB('idle',20);walkX=0;tx=0;curNeed='';facing='R';sel=0;G=null;save();sfx('ok')}
 function startPomo(){S.pomo={end:Date.now()+POMO[pomoIdx]*60e3,len:POMO[pomoIdx]};mode='pomo';sfx('ok');say('開始專心 '+POMO[pomoIdx]+' 分鐘');save()}
-function pomoCheck(){if(mode==='pomo'&&S.pomo&&Date.now()>=S.pomo.end){const st=snap(),len=S.pomo.len;S.pomo=null;mode='pet';const td=today();if(S.pomoDay!==td){S.pomoDay=td;S.pomoN=0}S.pomoN++;S.bond=Math.min(100,S.bond+Math.round(len/8));S.mood=cl(S.mood+20);gain(st);play('jump',2,'專心完成！羈絆 +'+Math.round(len/8));addMem('一起專心 '+len+' 分鐘');sfx('hatch');save()}}
+function pomoCheck(){if(mode==='pomo'&&S.pomo&&Date.now()>=S.pomo.end){const st=snap(),len=S.pomo.len;S.pomo=null;mode='pet';const td=today();if(S.pomoDay!==td){S.pomoDay=td;S.pomoN=0}S.pomoN++;S.bond=Math.min(100,S.bond+Math.round(len/8));S.mood=cl(S.mood+20);gain(st);if(S.asleep||S.over)say('專心完成！羈絆 +'+Math.round(len/8));else play('jump',2,'專心完成！羈絆 +'+Math.round(len/8));addMem('一起專心 '+len+' 分鐘');sfx('hatch');save()}}
+// ===== 三鍵小遊戲 =====
+const GAMES=[['jump','跳跳火球'],['catch','接點心'],['simon','符文記憶'],['cups','猜寶石'],['back','返回']];
+const GNAME={catch:'接點心',simon:'符文記憶',cups:'猜寶石'};
+let gSel=0,MG=null;
+function mgTone(f,d,ty='square',v=.05){if(muted||!AC||AC.state!=='running')return;try{const t=AC.currentTime,os=AC.createOscillator(),gn=AC.createGain();os.type=ty;os.frequency.value=f;gn.gain.setValueAtTime(v,t);gn.gain.exponentialRampToValueAtTime(.0001,t+d);os.connect(gn).connect(AC.destination);os.start(t);os.stop(t+d+.03)}catch(e){}}
+function mgStart(type){toast=null;mode='mg';sfx('ok');
+ if(type==='catch')MG={type,t:0,score:0,lives:3,lane:2,px:120,items:[],next:.8,over:false,hurt:0,yum:0};
+ else if(type==='simon')MG={type,t:0,score:0,seq:[],ph:'pause',pt:.9,si:0,ii:0,lit:-1,litT:0,over:false,happy:0,sad:0};
+ else MG={type,t:0,score:0,lives:3,ph:'show',pt:1.4,slot:[0,1,2],gem:Math.floor(Math.random()*3),swaps:3,dur:.55,sw:null,swLeft:0,cur:1,pick:-1,over:false,happy:0,sad:0};
+ MG.best=(S.mgBest||{})[type]||0}
+function mgBtn(b){if(!MG)return;if(MG.over){if(b==='o')mgEnd();return}const M=MG;
+ if(M.type==='catch'){if(b==='u'&&M.lane>0){M.lane--;sfx('move')}if(b==='d'&&M.lane<4){M.lane++;sfx('move')}return}
+ if(M.type==='simon'){if(M.ph!=='input')return;const p=b==='u'?0:b==='o'?1:2;M.lit=p;M.litT=.22;mgTone([523,659,784][p],.22);
+  if(M.seq[M.ii]!==p){M.over=true;M.sad=9;mgTone(150,.5,'sawtooth',.06);buzz();return}
+  M.ii++;if(M.ii>=M.seq.length){M.score=M.seq.length;M.ph='pause';M.pt=.9;M.happy=1.2;if(M.score%3===0)sfx('hatch')}return}
+ if(M.type==='cups'){if(M.ph!=='pick')return;if(b==='u'){M.cur=(M.cur+2)%3;sfx('move')}else if(b==='d'){M.cur=(M.cur+1)%3;sfx('move')}
+  else{M.pick=M.cur;M.ph='reveal';M.pt=1.3;const ok=M.slot[M.cur]===M.gem;if(ok){M.score++;M.happy=1.3;sfx('ok')}else{M.lives--;M.sad=1.3;sfx('deny');buzz()}}}}
+function mgStep(dt){const M=MG;if(!M||M.over)return;dt=Math.min(dt,.05);M.t+=dt;M.happy=Math.max(0,M.happy-dt);M.sad=Math.max(0,(M.sad||0)-dt);
+ if(M.type==='catch'){const tx=28+M.lane*46,d=tx-M.px;M.px+=Math.sign(d)*Math.min(Math.abs(d),300*dt);M.hurt=Math.max(0,M.hurt-dt);M.yum=Math.max(0,M.yum-dt);
+  const sp=70+Math.min(110,M.t*2.2);M.next-=dt;
+  if(M.next<=0){const r=Math.random();let free=[0,1,2,3,4].filter(l=>!M.items.some(o=>o.lane===l&&o.y<90));if(free.length){const lane=free[Math.floor(Math.random()*free.length)];M.items.push({lane,y:40,k:r<.08?'heart':r<.62?'food':(Math.random()<.5?'fire':'ice')})}M.next=Math.max(.42,1-M.t*.012)+Math.random()*.35}
+  for(const o of M.items)o.y+=sp*dt;
+  M.items=M.items.filter(o=>{if(o.lane===M.lane&&Math.abs(M.px-(28+o.lane*46))<18&&o.y>=170&&o.y<=206){
+     if(o.k==='food'){M.score+=10;M.yum=.4;mgTone(880,.08)}else if(o.k==='heart'){M.score+=30;M.yum=.6;sfx('ok')}
+     else{M.lives--;M.hurt=.8;sfx('deny');buzz();if(M.lives<=0)M.over=true}return false}return o.y<240});return}
+ if(M.type==='simon'){if(M.litT>0){M.litT-=dt;if(M.litT<=0)M.lit=-1}
+  if(M.ph==='pause'){M.pt-=dt;if(M.pt<=0){M.seq.push(Math.floor(Math.random()*3));M.ph='show';M.si=0;M.pt=.35}}
+  else if(M.ph==='show'){M.pt-=dt;if(M.pt<=0){if(M.si>=M.seq.length){M.ph='input';M.ii=0;M.lit=-1}else{const on=Math.max(.24,.5-M.seq.length*.02);M.lit=M.seq[M.si];M.litT=on;mgTone([523,659,784][M.lit],on*.9);M.si++;M.pt=on+.16}}}return}
+ if(M.type==='cups'){M.pt-=dt;
+  if(M.ph==='show'&&M.pt<=0){M.ph='shuffle';M.swLeft=M.swaps;M.sw=null}
+  else if(M.ph==='shuffle'){if(!M.sw||M.sw.t>=M.dur){if(M.sw){const{a,b}=M.sw;[M.slot[a],M.slot[b]]=[M.slot[b],M.slot[a]];M.sw=null;M.swLeft--}
+     if(M.swLeft<=0){M.ph='pick';M.cur=1}else{const a=Math.floor(Math.random()*3);let b=(a+1+Math.floor(Math.random()*2))%3;M.sw={a,b,t:0};mgTone(330+Math.random()*80,.06,'triangle')}}else M.sw.t+=dt}
+  else if(M.ph==='reveal'&&M.pt<=0){if(M.lives<=0){M.over=true;return}M.swaps=Math.min(12,M.swaps+1);M.dur=Math.max(.22,M.dur*.9);M.gem=M.slot[Math.floor(Math.random()*3)];M.ph='show';M.pt=1.1;M.pick=-1}}}
+function mgEnd(){const M=MG;if(!M)return;const sc=M.score,st=snap();S.mgBest=S.mgBest||{};const old=S.mgBest[M.type]||0,nm=GNAME[M.type];
+ if(sc>old&&sc>0){S.mgBest[M.type]=sc;addMem(nm+'新紀錄 '+sc+(M.type==='catch'?' 分':' 回合'))}
+ const pts=M.type==='catch'?sc/10:sc*2;S.mood=cl(S.mood+Math.min(30,5+Math.floor(pts*1.5)));S.food=cl(S.food-4);if(pts>=10)S.bond=Math.min(100,S.bond+1);
+ mode='pet';MG=null;gain(st);const unit=M.type==='catch'?' 分':' 回合';play(sc>old&&sc>0?'love':'jump',1,sc>old&&sc>0?nm+'新紀錄！'+sc+unit:nm+' '+sc+unit);save()}
+function mgPet(x,y,face,state){if(!imgOK())return;const fr=Math.floor(performance.now()/220)%4;let row;
+ if(state==='hurt')row=R.angry;else if(state==='happy')row=R.love;else if(state==='walk')row=face==='L'?R.walkL:R.walk;else row=face==='L'?R.idleL:R.idle;
+ g.fillStyle='#0000002e';g.fillRect(x+24,y+116,80,3);spr(row,fr,x,y+(YO[row]||0)*2,2)}
+function mgDraw(){const M=MG;g.drawImage(bgFor(S.t),0,0);g.textBaseline='alphabetic';
+ box(0,0,240,30);const nm=GNAME[M.type];txt(nm+'  '+M.score+(M.type==='catch'?'':' 回合'),10,21,15,'#efe6f3',700);
+ if(M.lives!==undefined)for(let i=0;i<3;i++)icon(i<M.lives?'heart':'heart0',190+i*16,9,2);else{const b='最高 '+M.best;g.font='400 13px "Noto Sans TC"';txt(b,230-g.measureText(b).width,21,13,'#a897b3')}
+ if(M.type==='catch'){for(const o of M.items)icon(o.k,28+o.lane*46-10,o.y,3);
+  const tx=28+M.lane*46,mv=Math.abs(tx-M.px)>2,face=tx<M.px-2?'L':tx>M.px+2?'R':(M.face||'R');M.face=face;
+  mgPet(M.px-64,136,face,M.hurt>0?'hurt':M.yum>0?'happy':mv?'walk':'idle');
+  g.fillStyle='#ffffff22';for(let l=0;l<5;l++)g.fillRect(28+l*46-1,36,2,4)}
+ else if(M.type==='simon'){mgPet(-14,136,'R',M.sad>0?'hurt':M.happy>0?'happy':'idle');
+  const keys=['ice','magic','fire'],cols=['#5aa9ff','#c58bff','#ff8a3d'],lab=['上','OK','下'];
+  for(let p=0;p<3;p++){const y=46+p*70,on=M.lit===p;g.fillStyle='#141019';g.fillRect(160,y,72,62);g.fillStyle=on?cols[p]:'#2a2236';g.fillRect(163,y+3,66,56);icon(keys[p],178,y+10,5,!on&&M.ph!=='input');txt(lab[p],on?190:189,y+56,10,on?'#141019':'#a897b3',700)}
+  const msg=M.ph==='input'?'換你了！':M.ph==='show'?'記住順序…':'準備…';txt(msg,20,62,14,'#efe6f3',700)}
+ else{const cx=i=>56+i*64;let gemX=null;
+  const posOf=slot=>{let x=cx(slot),y=0;if(M.sw&&(slot===M.sw.a||slot===M.sw.b)){const p=Math.min(1,M.sw.t/M.dur),o=slot===M.sw.a?M.sw.b:M.sw.a;x=cx(slot)+(cx(o)-cx(slot))*p;y=Math.sin(p*Math.PI)*(slot===M.sw.a?-14:10)}return[x,y]};
+  mgPet(56,118,'R',M.sad>0?'hurt':M.happy>0?'happy':'idle');
+  g.fillStyle='#6b4a3a';g.fillRect(14,236,212,6);g.fillStyle='#4e3428';g.fillRect(14,242,212,20);
+  for(let s=0;s<3;s++){const id=M.slot[s];let[x,y]=posOf(s);const lift=(M.ph==='show'&&id===M.gem)||(M.ph==='reveal'&&(s===M.pick||id===M.gem))?-24:0;
+   if(id===M.gem&&lift){const gx=x,gy=222,gl=(Math.floor(performance.now()/180)%2);g.fillStyle='#ffffff33';g.fillRect(gx-10,gy-2,20,16);g.fillStyle='#1c1424';g.fillRect(gx-7,gy,14,2);g.fillRect(gx-9,gy+2,18,4);g.fillRect(gx-7,gy+6,14,3);g.fillRect(gx-5,gy+9,10,3);g.fillRect(gx-3,gy+12,6,2);
+    g.fillStyle='#5fd0ff';g.fillRect(gx-6,gy+2,12,3);g.fillRect(gx-7,gy+3,14,3);g.fillStyle='#2f8fe0';g.fillRect(gx-6,gy+6,12,3);g.fillRect(gx-4,gy+9,8,3);g.fillRect(gx-2,gy+12,4,1);g.fillStyle='#e6fbff';g.fillRect(gx-4,gy+3,3,2);if(gl){g.fillStyle='#fff';g.fillRect(gx+7,gy-3,2,2);g.fillRect(gx-10,gy+8,2,2)}}
+   const top=198+y+lift;for(let r=0;r<36;r++){const hw=12+Math.min(8,Math.floor(r/3.5));g.fillStyle='#1c1424';g.fillRect(x-hw-2,top+r,hw*2+4,1)}g.fillStyle='#1c1424';g.fillRect(x-12,top-2,24,2);
+   for(let r=0;r<34;r++){const hw=11+Math.min(8,Math.floor(r/3.5));g.fillStyle=r<4?'#e08a5c':r>29?'#8a3a2a':'#c25e40';g.fillRect(x-hw,top+r+1,hw*2,1)}g.fillStyle='#f2c46b';g.fillRect(x-15,top+18,30,3);g.fillStyle='#f6d9b0';g.fillRect(x-8,top+3,4,2)}
+  if(M.ph==='pick'){const x=cx(M.cur),b=Math.floor(performance.now()/250)%2*3;g.fillStyle='#ffe27a';g.fillRect(x-6,182+b,12,4);g.fillRect(x-3,186+b,6,4)}
+  const msg=M.ph==='show'?'看好寶石在哪裡':M.ph==='shuffle'?'洗牌中…':M.ph==='pick'?'上下選杯子，OK 打開':(M.happy>0?'找到了！':'不是這個…');g.font='700 13px "Noto Sans TC"';txt(msg,120-g.measureText(msg).width/2,56,13,'#efe6f3',700)}
+ g.fillStyle='#14111a';g.fillRect(0,262,240,58);
+ const tip=M.over?'按 OK 結算':M.type==='catch'?'上下鍵左右移動・按住 OK 結束':M.type==='simon'?'照順序按上・OK・下':'按住 OK 結束';g.font='700 14px "Noto Sans TC"';txt(tip,120-g.measureText(tip).width/2,296,14,'#efe6f3',700);
+ if(M.over){box(40,96,160,74);const t1=M.type==='catch'?'沒有心了！':M.type==='simon'?'按錯了！':'猜完了！';g.font='700 18px "Noto Sans TC"';txt(t1,120-g.measureText(t1).width/2,126,18,'#ff8fa3',700);const s2=M.score+(M.type==='catch'?' 分':' 回合');g.font='700 15px "Noto Sans TC"';txt(s2,120-g.measureText(s2).width/2,154,15,'#efe6f3',700)}
+ if(toast&&performance.now()<toast.until){g.font='700 13px "Noto Sans TC"';const w=g.measureText(toast.m).width+20;g.fillStyle='#efe6f3';g.fillRect(120-w/2,36,w,24);txt(toast.m,130-w/2,53,13,'#1c1e28',700)}}
+
 function drawGame(){
  for(const o of G.snk)icon(o.k,o.x,130,3);
  for(const o of G.obs)icon(o.k,o.x,211,3);
@@ -334,6 +402,7 @@ function drawGame(){
  if(G.over){box(40,96,160,74);txt('撞到了！',86,126,18,'#ff8fa3',700);const s2=gameScore()+' 分';g.font='700 15px "Noto Sans TC"';txt(s2,120-g.measureText(s2).width/2,154,15,'#efe6f3',700)}
 }
 function drawModeOverlay(){
+ if(mode==='gsel'){box(30,70,180,24+GAMES.length*22);txt('小遊戲',44,92,15,'#efe6f3',700);GAMES.forEach(([id,l],i)=>{const y=102+i*22;if(i===gSel){g.fillStyle='#262640';g.fillRect(38,y,164,20);g.fillStyle='#c58bff';g.fillRect(38,y,3,20)}txt(l,50,y+15,14,i===gSel?'#efe6f3':'#a897b3',i===gSel?700:400);const bs=id==='jump'?S.best:(S.mgBest||{})[id];if(bs&&id!=='back'){const t='最高 '+bs;g.font='400 11px "Noto Sans TC"';txt(t,196-g.measureText(t).width,y+14,11,'#8f7fa0')}});return}
  if(mode==='switch'){box(30,92,180,92);txt('切換角色',44,116,15,'#efe6f3',700);[['noa','Noa'],['rinya','Rinya']].forEach(([id,l],i)=>{const y=132+i*22;if(i===swSel){g.fillStyle='#262640';g.fillRect(38,y,164,20);g.fillStyle='#c58bff';g.fillRect(38,y,3,20)}txt(l,50,y+15,14,i===swSel?'#efe6f3':'#a897b3',700);const st=W.active===id?'照顧中':(W.pets[id]?'休息中':'第一次見面');g.font='400 11px "Noto Sans TC"';txt(st,196-g.measureText(st).width,y+14,11,'#8a7d96')})}
  if(mode==='more'){const ML=moreList();box(40,92,160,40+ML.length*22);txt('更多',54,116,15,'#efe6f3',700);ML.forEach(([,l],i)=>{const y=132+i*22;if(i===moreSel){g.fillStyle='#262640';g.fillRect(48,y,144,20);g.fillStyle='#6fb7ff';g.fillRect(48,y,3,20)}txt(l,60,y+15,14,i===moreSel?'#efe6f3':'#a897b3',700)})}
  if(mode==='pomoSet'){box(40,92,160,112);txt('番茄鐘',54,116,15,'#efe6f3',700);POMO.forEach((m,i)=>{const y=132+i*22;if(i===pomoIdx){g.fillStyle='#262640';g.fillRect(48,y,144,20);g.fillStyle='#ff8a3d';g.fillRect(48,y,3,20)}txt(m+' 分鐘',60,y+15,14,i===pomoIdx?'#efe6f3':'#a897b3',700)})}
@@ -342,7 +411,7 @@ function drawModeOverlay(){
   const s=`${String(mm).padStart(2,'0')}:${String(ss).padStart(2,'0')}`;g.font='700 26px "Noto Sans TC"';txt(s,228-g.measureText(s).width,55,26,'#efe6f3',700);
   g.fillStyle='#2d2436';g.fillRect(0,60,240,3);g.fillStyle='#ff8a3d';g.fillRect(0,60,240*(1-left/(S.pomo.len*60e3)),3)}
 }
-function modeBar(){g.fillStyle='#14111a';g.fillRect(0,262,240,58);const t={switch:'上下選擇・OK 切換・長按返回',more:'上下選擇・OK 確定・長按返回',pomoSet:'上下選時間・OK 開始・長按返回',pomo:pomoConfirm>performance.now()?'再長按一次放棄':S.over?'按 OK 安撫 '+NM()+'・長按放棄':'長按 OK 放棄'}[mode];g.font='700 13px "Noto Sans TC"';txt(t,120-g.measureText(t).width/2,296,13,'#efe6f3',700)}
+function modeBar(){g.fillStyle='#14111a';g.fillRect(0,262,240,58);const t={switch:'上下選擇・OK 切換・長按返回',more:'上下選擇・OK 確定・長按返回',gsel:'上下選遊戲・OK 開始・長按返回',pomoSet:'上下選時間・OK 開始・長按返回',pomo:pomoConfirm>performance.now()?'再長按一次放棄':S.over?'按 OK 安撫 '+NM()+'・長按放棄':'長按 OK 放棄'}[mode];g.font='700 13px "Noto Sans TC"';txt(t,120-g.measureText(t).width/2,296,13,'#efe6f3',700)}
 
 // ---- jump-game scenery: 冰火之境 (parallax, drawn once) ----
 let GBG=null;
@@ -403,8 +472,8 @@ function loop(now){
  const dt=Math.min(now-last,1000);last=now;
  const wall=Date.now(),wd=wall-lastWall;lastWall=wall;
  if(wd>2000&&S.phase==='live'){catching=true;tick(Math.min(wd-dt,7*DAY));catching=false;if(S.phase==='gone')mode='pet'}
- tick(dt*speed);
- if(mode==='game')gameStep(dt/1000);pomoCheck();
+ tick(dt*((mode==='pomo'||mode==='game'||mode==='mg')?1:speed));
+ if(mode==='game')gameStep(dt/1000);if(mode==='mg')mgStep(dt/1000);pomoCheck();
  ft=Math.min(ft+dt,660);while(ft>=220){ft-=220;frameStep()}
  draw();
  }catch(e){console.error(e);try{g.globalAlpha=1;g.setTransform(1,0,0,1,0,0)}catch(_){}}
@@ -465,16 +534,17 @@ function frameStep(){frame++;
   else if(awake()&&(mode==='pet'||mode==='pomo')&&!catching)brain();
 }
 // input
-function up(){ac();buzz();if(mode==='switch'){swSel=1-swSel;sfx('move');return}if(mode==='more'){const n=moreList().length;moreSel=(moreSel+n-1)%n;sfx('move');return}if(mode==='pomoSet'){pomoIdx=(pomoIdx+POMO.length-1)%POMO.length;sfx('move');return}if(mode==='game'){jump();return}if(mode==='pomo')return;if(statusOpen){statusPage=1-statusPage;sfx('move');return}if(S.phase==='live'&&!statusOpen){sel=(sel+MENU.length-1)%MENU.length;sfx('move')}}
-function dn(){ac();buzz();if(mode==='switch'){swSel=1-swSel;sfx('move');return}if(mode==='more'){moreSel=(moreSel+1)%moreList().length;sfx('move');return}if(mode==='pomoSet'){pomoIdx=(pomoIdx+1)%POMO.length;sfx('move');return}if(mode==='game'){jump();return}if(mode==='pomo')return;if(statusOpen){statusPage=1-statusPage;sfx('move');return}if(S.phase==='live'&&!statusOpen){sel=(sel+1)%MENU.length;sfx('move')}}
+function up(){ac();buzz();if(mode==='switch'){swSel=1-swSel;sfx('move');return}if(mode==='gsel'){gSel=(gSel+GAMES.length-1)%GAMES.length;sfx('move');return}if(mode==='mg'){mgBtn('u');return}if(mode==='more'){const n=moreList().length;moreSel=(moreSel+n-1)%n;sfx('move');return}if(mode==='pomoSet'){pomoIdx=(pomoIdx+POMO.length-1)%POMO.length;sfx('move');return}if(mode==='game'){jump();return}if(mode==='pomo')return;if(statusOpen){statusPage=1-statusPage;sfx('move');return}if(S.phase==='live'&&!statusOpen){sel=(sel+MENU.length-1)%MENU.length;sfx('move')}}
+function dn(){ac();buzz();if(mode==='switch'){swSel=1-swSel;sfx('move');return}if(mode==='gsel'){gSel=(gSel+1)%GAMES.length;sfx('move');return}if(mode==='mg'){mgBtn('d');return}if(mode==='more'){moreSel=(moreSel+1)%moreList().length;sfx('move');return}if(mode==='pomoSet'){pomoIdx=(pomoIdx+1)%POMO.length;sfx('move');return}if(mode==='game'){jump();return}if(mode==='pomo')return;if(statusOpen){statusPage=1-statusPage;sfx('move');return}if(S.phase==='live'&&!statusOpen){sel=(sel+1)%MENU.length;sfx('move')}}
 let okT=0,okLong=false,okTimer;
-let ringRaf=0;function ring(on){cancelAnimationFrame(ringRaf);const b=document.getElementById('bO');if(!on||S.phase!=='live'){b.style.setProperty('--p',0);return}const t0=performance.now();const LP=mode==='game'?1500:500;const f=()=>{const p=Math.min(1,(performance.now()-t0)/LP);b.style.setProperty('--p',p);if(p<1)ringRaf=requestAnimationFrame(f)};f()}
+let ringRaf=0;function ring(on){cancelAnimationFrame(ringRaf);const b=document.getElementById('bO');if(!on||S.phase!=='live'){b.style.setProperty('--p',0);return}const t0=performance.now();const LP=(mode==='game'||mode==='mg')?1500:500;const f=()=>{const p=Math.min(1,(performance.now()-t0)/LP);b.style.setProperty('--p',p);if(p<1)ringRaf=requestAnimationFrame(f)};f()}
 function okDown(){ac();buzz();if(mode==='game'&&G&&!G.over)jump();ring(true);okT=performance.now();okLong=false;clearTimeout(okTimer);okTimer=setTimeout(()=>{okLong=true;ring(false);if(S.phase!=='live')return;buzz();
   if(mode==='pet'){statusOpen=!statusOpen;statusPage=0;sfx('move')}
   else if(mode==='game'){if(G&&!G.over){G.over=true;sfx('deny')}}
+  else if(mode==='mg'){if(MG&&!MG.over){MG.over=true;sfx('deny')}}
   else if(mode==='pomo'){if(pomoConfirm>performance.now()){S.pomo=null;mode='pet';pomoConfirm=0;say('放棄了，下次再一起加油');sfx('deny');save()}else{pomoConfirm=performance.now()+3000;sfx('warn')}}
-  else{mode='pet';sfx('move')}},mode==='game'?1500:500)}
-function okUp(){clearTimeout(okTimer);ring(false);if(!okLong&&mode!=='pet'){if(mode==='switch'){switchTo(['noa','rinya'][swSel])}else if(mode==='more'){const id=moreList()[moreSel][0];if(id==='switch'){mode='switch';swSel=W.active==='noa'?1:0;sfx('move')}else if(id==='pomo'){mode='pomoSet';sfx('move')}else if(id==='game')startGame();else{mode='pet';sfx('move')}}else if(mode==='pomoSet')startPomo();else if(mode==='game'&&G&&G.over)endGame();else if(mode==='pomo'){if(S.over&&!anim){const st=snap();S.petCalm++;if(S.petCalm>=3){S.over=false;calmMagic();S.mood=cl(S.mood+10);play('love',2,NM()+' 平靜下來了')}else play('pet',1,`再按 ${3-S.petCalm} 次安撫 ${NM()}`);gain(st);sfx('ok')}else{const l=Math.ceil((S.pomo.end-Date.now())/60e3);say('還剩 '+l+' 分鐘');sfx('move')}}return}if(!okLong){if(statusOpen){statusOpen=false;sfx('move')}else{const a0=anim,t0=toast,s0=S,st=snap();act();if(S!==s0)sfx('ok');else if(anim!==a0){sfx(S.phase==='hatching'?'hatch':'ok');if(S.phase==='live')gain(st)}else if(toast!==t0)sfx(breathWarn.id&&performance.now()<breathWarn.until?'warn':'deny')}}}
+  else{mode='pet';sfx('move')}},(mode==='game'||mode==='mg')?1500:500)}
+function okUp(){clearTimeout(okTimer);ring(false);if(!okLong&&mode!=='pet'){if(mode==='switch'){switchTo(['noa','rinya'][swSel])}else if(mode==='more'){const id=moreList()[moreSel][0];if(id==='switch'){mode='switch';swSel=W.active==='noa'?1:0;sfx('move')}else if(id==='pomo'){mode='pomoSet';sfx('move')}else if(id==='games'){mode='gsel';gSel=0;sfx('move')}else{mode='pet';sfx('move')}}else if(mode==='gsel'){const id=GAMES[gSel][0];const no=id==='back'?'':S.health<40?NM()+' 身體不舒服，先休息吧':S.food<15?NM()+' 肚子太餓，玩不動了':'';if(no){mode='pet';say(no);sfx('deny')}else if(id==='jump')startGame();else if(id==='back'){mode='more';sfx('move')}else mgStart(id)}else if(mode==='mg'){mgBtn('o')}else if(mode==='pomoSet')startPomo();else if(mode==='game'&&G&&G.over)endGame();else if(mode==='pomo'){if(S.over&&!anim){const st=snap();S.petCalm++;if(S.petCalm>=3){S.over=false;calmMagic();S.mood=cl(S.mood+10);play('love',2,NM()+' 平靜下來了')}else play('pet',1,`再按 ${3-S.petCalm} 次安撫 ${NM()}`);gain(st);sfx('ok')}else{const l=Math.ceil((S.pomo.end-Date.now())/60e3);say('還剩 '+l+' 分鐘');sfx('move')}}return}if(!okLong){if(statusOpen){statusOpen=false;sfx('move')}else{const a0=anim,t0=toast,s0=S,st=snap();act();if(S!==s0)sfx('ok');else if(anim!==a0){sfx(S.phase==='hatching'?'hatch':'ok');if(S.phase==='live')gain(st)}else if(toast!==t0)sfx(breathWarn.id&&performance.now()<breathWarn.until?'warn':'deny')}}}
 const bU=document.getElementById('bU'),bD=document.getElementById('bD'),bO=document.getElementById('bO');
 bU.addEventListener('click',up);bD.addEventListener('click',dn);
 bO.addEventListener('pointerdown',e=>{e.preventDefault();bO.classList.add('on');okDown()});
@@ -492,7 +562,7 @@ const muteB=document.getElementById('mute');function setMute(v){muted=v;muteB.te
 const spd=document.getElementById('spd');
 function setSpd(v){speed=v;try{localStorage.setItem(KEY+'-spd',v)}catch(e){}for(const b of spd.children)b.setAttribute('aria-pressed',String(+b.dataset.s===v))}
 spd.addEventListener('click',e=>{const b=e.target.closest('button');if(b)setSpd(+b.dataset.s)});{let v=60;try{v=+localStorage.getItem(KEY+'-spd')||60}catch(e){}setSpd([1,60,600].includes(v)?v:60)}
-document.getElementById('rst').addEventListener('click',()=>{mode='pet';G=null;W=newWorld();S=W.pets.noa;applyChar();anim=null;statusOpen=false;sel=0;save()});
+document.getElementById('rst').addEventListener('click',()=>{mode='pet';G=null;MG=null;W=newWorld();S=W.pets.noa;applyChar();anim=null;statusOpen=false;sel=0;walkX=0;tx=0;curNeed='';setB('idle',20);save()});
 // catch up time passed while page was closed (real time)
 if(S.phase==='live'){const gap=Date.now()-S.t;if(gap>0){catching=true;tick(Math.min(gap,7*DAY));catching=false}}else S.t=Math.max(S.t||0,Date.now());
 
