@@ -1,1 +1,337 @@
+<style>
+/* ===== 整頁都是研究所的終端機：綠色螢光字、掃描線。翻到最後一頁後變成琥珀色 ===== */
+.nl{--bg:#020705;--g:#7dffb0;--gd:#3d8a5f;--ln:#163525;--tx:#b9f5cf;--red:#ff5c5c;--ice:#8fdcff;--fire:#ff8a3d;--glow:rgba(125,255,176,.35);
+max-width:640px;margin:0 auto;padding:0 0 46px;background:radial-gradient(ellipse at 50% 30%,#06140d,var(--bg) 70%);color:var(--tx);
+font-family:"Courier New",ui-monospace,"Noto Sans Mono CJK TC","Noto Sans TC","PingFang TC","Microsoft JhengHei",monospace;font-size:14.5px;line-height:1.85;
+border-radius:16px;border:1px solid var(--ln);overflow:hidden;box-sizing:border-box;position:relative;isolation:isolate;text-shadow:0 0 5px var(--glow);
+box-shadow:inset 0 0 60px rgba(0,0,0,.8),0 10px 34px rgba(0,0,0,.55);transition:background .8s,color .8s,border-color .8s}
+.nl *{box-sizing:border-box}
+.nl:before{content:"";position:absolute;inset:0;z-index:5;pointer-events:none;background:repeating-linear-gradient(transparent 0 2px,rgba(0,0,0,.3) 2px 3px)}
+.nl:after{content:"";position:absolute;inset:0;z-index:5;pointer-events:none;background:radial-gradient(ellipse at 50% 50%,transparent 62%,rgba(0,0,0,.55));animation:nl-crt 6s steps(1) infinite}
+@keyframes nl-crt{0%,100%{opacity:1}48%{opacity:.86}50%{opacity:1}73%{opacity:.92}}
+.nl summary{list-style:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.nl summary::-webkit-details-marker{display:none}
+.nl summary::marker{content:""}
+.nl-n{display:none}
+.nl:has(.nl-now[open]) .nl-p{display:none}
+.nl:has(.nl-now[open]) .nl-n{display:revert}
+.nl ::selection{background:var(--g);color:var(--bg)}
+
+/* 視窗標題列 */
+.nl-term .tt{display:flex;justify-content:space-between;align-items:center;margin:0 -16px 12px;padding:7px 14px;font-size:11px;letter-spacing:.2em;color:var(--gd);border-bottom:1px solid var(--ln);background:rgba(125,255,176,.04)}
+.nl-term .tt:before{content:"● ● ●";letter-spacing:.3em;color:var(--gd);font-size:9px}
+
+/* ===== 開場 ===== */
+.nl-term{position:relative;padding:0 16px 6px;color:var(--g)}
+.nl-term details>summary{display:block;animation:nl-type .45s ease both}
+.nl-term details[open]>summary{pointer-events:none;cursor:default}
+.nl-term details:not([open])>summary:after{content:"█";margin-left:4px;animation:nl-blink 1s steps(1) infinite}
+.nl-term details:not([open])>summary:before{content:"[點一下繼續]";float:right;font-size:11px;color:var(--gd);letter-spacing:.05em}
+.nl-term .w{color:var(--red);text-shadow:0 0 6px rgba(255,92,92,.5)}
+.nl-term .c{color:var(--ice)}
+.nl-term .t4>summary{margin-top:8px}
+.nl-term .t4:not([open])>summary{display:inline-block;padding:3px 14px;color:var(--bg);background:var(--g);font-weight:bold;letter-spacing:.2em;text-shadow:none;box-shadow:0 0 14px var(--glow)}
+.nl-term .t4:not([open])>summary:after,.nl-term .t4:not([open])>summary:before{content:none}
+.nl-term .t4[open]>summary{display:none}
+.nl-term .done{display:block;color:var(--gd)}
+.nl-term .done:before{content:"[ OK ] "}
+@keyframes nl-type{from{opacity:0;clip-path:inset(0 100% 0 0)}to{opacity:1;clip-path:inset(0 0 0 0)}}
+@keyframes nl-blink{50%{opacity:0}}
+
+.nl-file{display:none;padding:0 16px}
+.nl:has(.nl-term .t4[open]) .nl-file{display:block;animation:nl-boot .9s .1s ease both}
+@keyframes nl-boot{0%{opacity:0;filter:brightness(3)}20%{opacity:1}30%{opacity:.4}45%{opacity:1;filter:none}}
+@keyframes nl-in{from{opacity:0;transform:translateY(6px)}}
+
+/* ===== 檔案抬頭（ASCII 框） ===== */
+.nl-sheet{position:relative;margin-top:14px;padding:18px 16px 14px;border:1px solid var(--g);outline:1px solid var(--ln);outline-offset:3px;background:rgba(125,255,176,.03);box-shadow:0 0 18px rgba(125,255,176,.08) inset}
+.nl-sheet:before{content:"┌─ FILE HEADER ─";position:absolute;left:10px;top:-10px;padding:0 6px;background:var(--bg);font-size:11px;letter-spacing:.1em;color:var(--gd)}
+.nl-org{display:flex;justify-content:space-between;flex-wrap:wrap;gap:2px 10px;font-size:11px;letter-spacing:.12em;color:var(--gd)}
+.nl-title{margin:8px 0 0;font-size:22px;letter-spacing:.18em;font-weight:bold;color:var(--g);text-shadow:0 0 8px var(--glow),0 0 20px var(--glow)}
+.nl-title:after{content:"_";animation:nl-blink 1s steps(1) infinite;margin-left:2px}
+.nl-sub{font-size:12px;letter-spacing:.2em;color:var(--gd)}
+.nl-sub:before{content:"// "}
+.nl-stamp{position:absolute;right:14px;top:16px;padding:0 8px;background:var(--red);color:var(--bg);font-weight:bold;letter-spacing:.25em;font-size:13px;text-shadow:none;box-shadow:0 0 12px rgba(255,92,92,.5);animation:nl-blink 1.6s steps(1) infinite}
+.nl-stamp:before{content:"[ "}.nl-stamp:after{content:" ]"}
+.nl-top{display:grid;grid-template-columns:124px 1fr;gap:16px;margin-top:16px}
+.nl-photo{position:relative;aspect-ratio:3/4;border:1px dashed var(--gd);display:flex;align-items:flex-end;justify-content:center;overflow:hidden;
+background:repeating-linear-gradient(0deg,rgba(125,255,176,.07) 0 1px,transparent 1px 4px),radial-gradient(circle at 50% 40%,rgba(125,255,176,.12),transparent 70%)}
+.nl-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) sepia(1) hue-rotate(80deg) saturate(2.6) brightness(.75) contrast(1.25);opacity:.9}
+.nl-photo:before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:repeating-linear-gradient(transparent 0 2px,rgba(0,0,0,.35) 2px 3px)}
+.nl-photo span{position:relative;z-index:2;margin-bottom:8px;padding:0 6px;font-size:10px;white-space:nowrap;letter-spacing:.1em;background:var(--bg);color:var(--g);border:1px solid var(--ln)}
+.nl-photo:has(img)>span{display:none}
+.nl-photo:after{content:"FI-02";position:absolute;z-index:2;left:6px;top:4px;font-size:11px;font-weight:bold;color:var(--g);letter-spacing:.1em}
+.nl-quick{margin:0;display:grid;grid-template-columns:auto 1fr;gap:0 12px;font-size:13.5px;align-content:start}
+.nl-quick dt{color:var(--gd);letter-spacing:.1em;padding:4px 0;border-bottom:1px dotted var(--ln)}
+.nl-quick dt:after{content:":"}
+.nl-quick dd{margin:0;padding:4px 0;border-bottom:1px dotted var(--ln);font-weight:bold;color:var(--g)}
+.nl-quick .ice{color:var(--ice)}.nl-quick .fire{color:var(--fire)}
+.nl-quick [style*="#c8323c"]{color:var(--red)!important}
+.nl-warn{margin-top:14px;padding:6px 10px;font-size:12.5px;letter-spacing:.05em;border:1px solid rgba(255,92,92,.45);color:var(--red);text-shadow:0 0 6px rgba(255,92,92,.4)}
+.nl-warn:before{content:"!! WARNING !! ";font-weight:bold}
+.nl-hint{margin:10px 0 0;font-size:11.5px;color:var(--gd);letter-spacing:.1em;text-align:center}
+
+/* ===== 分段：像在終端機裡打指令開檔案 ===== */
+.nl-sec{margin-top:12px;border:1px solid var(--ln);background:rgba(125,255,176,.02);transition:border-color .3s}
+.nl-sec>summary{display:flex;align-items:center;gap:10px;padding:10px 12px;font-size:14.5px;letter-spacing:.08em;color:var(--g)}
+.nl-sec>summary:before{content:"$ open";color:var(--gd);font-size:12.5px;flex:none}
+.nl-sec>summary b{flex:none;font-size:12.5px;color:var(--gd);font-weight:normal}
+.nl-sec>summary b:before{content:"/"}.nl-sec>summary b:after{content:"_"}
+.nl-sec>summary span{flex:1}
+.nl-sec>summary:after{content:"[ + ]";color:var(--gd);font-size:12px;flex:none}
+.nl-sec>summary:hover{background:rgba(125,255,176,.06)}
+.nl-sec[open]{border-color:var(--gd)}
+.nl-sec[open]>summary{background:var(--g);color:var(--bg);text-shadow:none}
+.nl-sec[open]>summary:before,.nl-sec[open]>summary b,.nl-sec[open]>summary:after{color:var(--bg)}
+.nl-sec[open]>summary:after{content:"[ - ]"}
+.nl-body{padding:12px 14px 14px;animation:nl-in .35s ease}
+.nl-body:before{content:"> 讀取中…… 完成";display:block;font-size:11px;color:var(--gd);margin-bottom:8px;letter-spacing:.08em}
+.nl-small{font-size:12px;color:var(--gd);margin:0 0 8px;letter-spacing:.03em}
+.nl-small:before{content:"# "}
+
+.nl-grid{margin:0;display:grid;grid-template-columns:auto 1fr;font-size:14px}
+.nl-grid dt{padding:7px 14px 7px 0;color:var(--gd);letter-spacing:.1em;font-size:12.5px;border-bottom:1px dotted var(--ln);white-space:nowrap}
+.nl-grid dt:after{content:" :"}
+.nl-grid dd{margin:0;padding:7px 0;border-bottom:1px dotted var(--ln);overflow-wrap:anywhere}
+.nl-grid dt:last-of-type,.nl-grid dd:last-of-type{border-bottom:none}
+.nl-grid .r{color:var(--red);text-shadow:0 0 6px rgba(255,92,92,.4)}
+
+.nl-log{margin:0;padding:0;list-style:none}
+.nl-log li{display:grid;grid-template-columns:64px 1fr;gap:10px;padding:5px 0;font-size:14px;border-bottom:1px dotted var(--ln)}
+.nl-log li:last-child{border-bottom:none}
+.nl-log li>b{color:var(--g);font-size:12.5px;font-weight:bold;padding-top:1px}
+.nl-log li>b:before{content:"["}.nl-log li>b:after{content:"]"}
+.nl-log li.x>b,.nl-log li.x>span{color:var(--red);text-shadow:0 0 6px rgba(255,92,92,.4)}
+
+.nl-blk{background:var(--g);color:var(--g);padding:0 2px;cursor:help;transition:.3s;outline:none;text-shadow:none;box-shadow:0 0 8px var(--glow)}
+.nl-blk:hover,.nl-blk:focus,.nl-blk:active{background:transparent;color:var(--red);box-shadow:none;text-shadow:0 0 6px rgba(255,92,92,.5)}
+
+/* 能力測試、接觸實驗：選單 */
+.nl-btns{display:block}
+.nl-opt{display:block;margin-top:6px}
+.nl-opt>summary{padding:6px 10px;border:1px solid var(--ln);font-size:14px;color:var(--tx);transition:.15s}
+.nl-opt>summary:before{content:"[ ] ";color:var(--gd)}
+.nl-opt>summary:hover{border-color:var(--gd);background:rgba(125,255,176,.05)}
+.nl-opt[open]>summary{border-color:var(--g);color:var(--g)}
+.nl-opt[open]>summary:before{content:"[x] ";color:var(--g)}
+.nl-opt.nl-ok-ice[open]>summary{border-color:var(--ice);color:var(--ice)}
+.nl-opt.f[open]>summary{border-color:var(--fire);color:var(--fire)}
+.nl-res{display:block;margin:4px 0 0 12px;padding:8px 12px;font-size:14px;border-left:2px solid var(--g);background:rgba(125,255,176,.04);animation:nl-in .35s ease}
+.nl-res:before{content:">> 輸出";display:block;font-size:11px;color:var(--gd);letter-spacing:.1em;margin-bottom:2px}
+.nl-opt.nl-ok-ice .nl-res{border-left-color:var(--ice)}
+.nl-opt.f .nl-res{border-left-color:var(--fire)}
+.nl-res .m{display:block;font-size:11px;color:var(--gd);letter-spacing:.15em}
+.nl-res q{quotes:"「" "」";color:var(--g)}
+.nl-res [style*="#ff8a8a"],.nl-small [style*="#ff8a8a"],.nl-body [style*="#ff8a8a"]{color:var(--red)!important}
+
+/* ===== 冰與火的特效（不擋點擊） ===== */
+.nl-fx{position:fixed;inset:0;z-index:9999;pointer-events:none;opacity:0;visibility:hidden}
+.nl-ice{background:radial-gradient(ellipse at 50% 50%,transparent 35%,rgba(180,230,255,.35) 70%,rgba(225,245,255,.85) 100%),
+repeating-conic-gradient(from 10deg at 50% 50%,rgba(255,255,255,.06) 0 3deg,transparent 3deg 14deg);backdrop-filter:saturate(.4) hue-rotate(10deg)}
+.nl-ice:after{content:"-196℃";position:absolute;left:0;right:0;top:44%;text-align:center;font:bold 34px "Courier New",monospace;letter-spacing:.2em;color:#e8f8ff;text-shadow:0 0 12px #7fd3ff,0 0 30px #2a8fd0}
+.nl-fire{background:radial-gradient(ellipse at 50% 110%,rgba(255,120,40,.75),transparent 55%),radial-gradient(ellipse at 50% 50%,transparent 40%,rgba(255,90,20,.45) 75%,rgba(120,20,0,.85) 100%)}
+.nl-fire:after{content:"WARNING";position:absolute;left:0;right:0;top:44%;text-align:center;font:bold 34px "Courier New",monospace;letter-spacing:.3em;color:#fff3e0;text-shadow:0 0 12px #ff7a3d,0 0 30px #ff3d00}
+.nl:has(.nl-ok-ice[open]) .nl-ice{animation:nl-fx 2.8s ease forwards}
+.nl:has(.nl-ok-fire[open]) .nl-fire{animation:nl-fx 2.8s ease forwards,nl-flick .18s steps(2) 6}
+.nl:has(.nl-ok-ice[open]) .nl-file,.nl:has(.nl-ok-fire[open]) .nl-file{animation:nl-shake .5s ease}
+@keyframes nl-fx{0%{opacity:0;visibility:visible}12%{opacity:1}65%{opacity:.9}100%{opacity:0;visibility:hidden}}
+@keyframes nl-flick{50%{filter:brightness(1.4)}}
+@keyframes nl-shake{20%{transform:translateX(-6px)}40%{transform:translateX(5px)}60%{transform:translateX(-3px)}80%{transform:translateX(2px)}}
+
+/* ===== 最後一頁：貼在螢幕上的紙條 ===== */
+.nl-now{margin-top:22px;text-align:center}
+.nl-now>summary{display:inline-block;padding:6px 18px;border:1px dashed var(--g);font-size:14px;letter-spacing:.15em;color:var(--g)}
+.nl-now>summary:before{content:"$ cat "}
+.nl-now>summary:hover{background:var(--g);color:var(--bg);text-shadow:none}
+.nl-now[open]>summary{border-style:solid;font-size:12.5px;color:var(--gd);border-color:var(--ln)}
+.nl-last{position:relative;z-index:6;margin:20px auto 0;max-width:440px;text-align:left;padding:30px 22px 20px;color:#3a2a1e;text-shadow:none;
+background:radial-gradient(ellipse at 50% 50%,transparent 55%,rgba(110,50,10,.35) 100%),linear-gradient(170deg,#f6ebcf,#e4d1aa);box-shadow:0 12px 34px rgba(0,0,0,.7);
+transform:rotate(-1.2deg);animation:nl-unfold .9s .2s ease both;font-family:"Noto Serif TC","Songti TC",serif}
+@keyframes nl-unfold{from{opacity:0;transform:translateY(30px) rotate(-4deg)}}
+.nl-last:before{content:"";position:absolute;left:50%;top:-10px;width:90px;height:22px;margin-left:-45px;background:rgba(240,230,200,.75);box-shadow:0 1px 3px rgba(0,0,0,.25);transform:rotate(-3deg)}
+.nl-last .bigstamp{position:absolute;right:12px;top:12px;padding:2px 10px;border:3px solid #c8323c;color:#c8323c;font-weight:bold;letter-spacing:.25em;font-size:15px;transform:rotate(10deg);opacity:.8}
+.nl-last p{margin:0 0 10px;font-size:15px;line-height:2}
+.nl-last .sg{text-align:right;letter-spacing:.3em;color:#6a2a1a;margin-top:14px}
+.nl-last .ps{font-size:13px;color:#8a5a3a;margin-top:12px;animation:nl-in 1s 1.4s ease both}
+.nl-cue{margin-top:16px;font-size:12px;letter-spacing:.2em;color:var(--g);animation:nl-blink 2.4s 2s ease-in-out infinite}
+.nl-foot{margin-top:24px;text-align:center;font-size:11px;letter-spacing:.25em;color:var(--gd)}
+
+/* 翻到最後一頁之後：螢幕從綠色變成琥珀色，內容換成凜夜改寫的版本 */
+.nl:has(.nl-now[open]){--bg:#0a0603;--g:#ffb347;--gd:#9a6a2e;--ln:#3a2812;--tx:#ffdcaa;--glow:rgba(255,179,71,.35);--ice:#ffd28a;background:radial-gradient(ellipse at 50% 30%,#1a0f06,var(--bg) 70%);border-color:var(--ln)}
+.nl:has(.nl-now[open]) .nl-fire{animation:nl-burn 2.2s ease forwards}
+@keyframes nl-burn{0%{opacity:0;visibility:visible}15%{opacity:1}100%{opacity:0;visibility:hidden}}
+.nl:has(.nl-now[open]) .nl-stamp{animation:none;background:var(--g)}
+.nl:has(.nl-now[open]) .nl-warn{border-color:var(--gd);color:var(--g)}
+.nl:has(.nl-now[open]) .nl-warn:before{content:">> NOTE >> "}
+.nl:has(.nl-now[open]) .nl-photo img{filter:sepia(.35) contrast(1.05)}
+.nl:has(.nl-now[open]) .nl-photo:after{content:"諾雅"}
+.nl:has(.nl-now[open]) .nl-sheet:before{content:"┌─ FILE HEADER（已改寫）─"}
+.nl:has(.nl-now[open]) .nl-grid .r,.nl:has(.nl-now[open]) .nl-log li.x>b,.nl:has(.nl-now[open]) .nl-log li.x>span{color:var(--g);text-shadow:0 0 6px var(--glow)}
+.nl:has(.nl-now[open]) .nl-sec,.nl:has(.nl-now[open]) .nl-sheet{animation:nl-boot .9s ease}
+
+/* ===== 手機版 ===== */
+@media(max-width:480px){
+.nl{font-size:13.5px;border-radius:12px}
+.nl-term{padding:0 12px 6px;font-size:12.5px}
+.nl-term .tt{margin:0 -12px 10px}
+.nl-term details:not([open])>summary:before{display:none}
+.nl-file{padding:0 10px}
+.nl-sheet{padding:18px 12px 12px}
+.nl-title{font-size:18px;letter-spacing:.1em;padding-right:70px}
+.nl-stamp{font-size:11px;top:40px;right:8px}
+.nl-org{font-size:9.5px;letter-spacing:.06em}
+.nl-top{grid-template-columns:96px 1fr;gap:12px}
+.nl-quick{font-size:12.5px;gap:0 8px}
+.nl-sec>summary{padding:9px 10px;font-size:13.5px;gap:8px}
+.nl-sec>summary:before{content:"$"}
+.nl-body{padding:10px 10px 12px}
+.nl-grid dt{padding-right:10px;letter-spacing:.05em}
+.nl-log li{grid-template-columns:56px 1fr;gap:8px;font-size:13.5px}
+.nl-log li>b{font-size:11.5px}
+.nl-opt>summary{font-size:13.5px}
+.nl-res{margin-left:6px}
+.nl-ice:after,.nl-fire:after{font-size:26px}
+.nl-last{padding:28px 16px 18px}
+.nl-last p{font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){.nl *,.nl:after,.nl-fx{animation-duration:.01s!important;animation-iteration-count:1!important}}
+</style>
+<div class="nl">
+
+<!-- 開場：連線到研究所資料庫 -->
+<div class="nl-term">
+<div class="tt"><span>ARCHIVE TERMINAL</span><span>SECURE LINE</span></div>
+<details class="t0"><summary>&gt; 連線至 ███ 生物研究所 封存資料庫……</summary>
+<details class="t1"><summary>&gt; 權限驗證……<span class="w">失敗</span>。改以<span class="c">訪客權限</span>讀取</summary>
+<details class="t2"><summary>&gt; <span class="w">警告：本檔案記錄之實驗體已逃離收容</span></summary>
+<details class="t3"><summary>&gt; 檔案編號 FI-02　狀態：<span class="w">■■■</span>　最後更新：<span class="w">■■■■</span></summary>
+<details class="t4"><summary>開啟檔案</summary><span class="done">&gt; 檔案已開啟<span class="nl-p">請勿嘗試接觸實驗體</span><span class="nl-n">……檔案內容與原始紀錄不符</span></span></details>
+</details></details></details></details>
+</div>
+
+<div class="nl-file">
+
+<!-- 檔案抬頭 -->
+<div class="nl-sheet">
+<div class="nl-org m"><span>███ BIOLOGICAL RESEARCH INSTITUTE</span><span>FILE / FI-02</span></div>
+<div class="nl-title"><span class="nl-p">實驗體觀察紀錄</span><span class="nl-n">諾雅的檔案</span></div>
+<div class="nl-sub"><span class="nl-p">半龍型合成實驗體　第二號</span><span class="nl-n">（凜夜改寫版）</span></div>
+<div class="nl-stamp"><span class="nl-p">機密</span><span class="nl-n">已銷毀</span></div>
+<div class="nl-top">
+<div class="nl-photo"><!-- 照片：換圖的話改下面這個網址 --><img src="https://img.obsidianfirelight.com/commissions/s-130924570-20261116-230858-2.jpg" alt=""><span><span class="nl-p">影像資料損毀</span><span class="nl-n">照片被收走了</span></span></div>
+<dl class="nl-quick">
+<dt>編號</dt><dd><span class="nl-p m">FI-02</span><span class="nl-n">諾雅</span></dd>
+<dt>屬性</dt><dd><span class="ice">冰</span>／<span class="fire">火</span></dd>
+<dt>危險</dt><dd><span class="nl-p" style="color:#c8323c">S 級</span><span class="nl-n">對點心是 S 級</span></dd>
+<dt>狀態</dt><dd><span class="nl-p" style="color:#c8323c">逃離收容</span><span class="nl-n">在黑曜石堡壘</span></dd>
+</dl>
+</div>
+<div class="nl-warn"><span class="nl-p">本檔案為封存資料。閱覽者請勿嘗試接觸實驗體，發現蹤跡時請立即通報</span><span class="nl-n">想見她的話，先來黑曜石堡壘敲門。開不開門，我決定</span></div>
+<p class="nl-hint"><span class="nl-p">（這份檔案好像不只一頁……）</span><span class="nl-n">（檔案已經不一樣了）</span></p>
+</div>
+
+<!-- ① 基本資料 -->
+<details class="nl-sec" name="nl-s" open><summary><b class="m">01</b><span>基本資料</span></summary><div class="nl-body">
+<dl class="nl-grid">
+<dt>分類</dt><dd><span class="nl-p">半龍型合成實驗體</span><span class="nl-n">半龍人，凜夜的妻子</span></dd>
+<dt>來源</dt><dd><span class="nl-p">本研究所第二號培育槽</span><span class="nl-n">她不喜歡提，那就不提</span></dd>
+<dt>年齡</dt><dd><span class="nl-p">不明（推定外觀二十歲前後）</span><span class="nl-n">不明，外表看起來二十多歲</span></dd>
+<dt>屬性</dt><dd><span class="nl-p">冰、火雙屬性同時存在，原因不明</span><span class="nl-n">冰和火都有，心情好的時候，摸起來是暖的</span></dd>
+<dt>危險等級</dt><dd><span class="nl-p r">S（禁止單獨接觸）</span><span class="nl-n r">對凜夜以外的人：還是有點凶</span></dd>
+<dt>收容方式</dt><dd><span class="nl-p">強化收容室，溫度全時監控</span><span class="nl-n">黑曜石堡壘，凜夜身邊</span></dd>
+<dt>喜好</dt><dd><span class="nl-p">無紀錄（拒絕所有餵食）</span><span class="nl-n">凜夜，各種好吃的東西</span></dd>
+<dt>厭惡</dt><dd><span class="nl-p r">研究員、針筒、白色房間</span><span class="nl-n r">實驗室、針筒（到現在都是）</span></dd>
+</dl>
+</div></details>
+
+<!-- ② 觀察日誌 -->
+<details class="nl-sec" name="nl-s"><summary><b class="m">02</b><span><span class="nl-p">觀察日誌</span><span class="nl-n">觀察日誌（凜夜）</span></span></summary><div class="nl-body">
+<ul class="nl-log nl-p">
+<li><b>D-001</b><span>實驗體甦醒，拒絕進食，拒絕對話，靠近的研究員遭到冰結，三人輕傷</span></li>
+<li><b>D-009</b><span>首次觀察到火屬性反應，體溫在數秒內急遽上升，收容室觀察窗碎裂</span></li>
+<li><b>D-017</b><span>對針筒表現出極端恐懼與攻擊性，後續採樣改為麻醉後進行</span></li>
+<li><b>D-033</b><span>夜間監視器錄到實驗體低聲說話，內容無法辨識，推測為無意義發聲</span></li>
+<li class="x"><b>D-███</b><span>實驗室與收容區全毀，實驗體下落不明，本檔案即日起封存</span></li>
+</ul>
+<ul class="nl-log nl-n">
+<li><b>第1天</b><span>咬了我一口，沒關係</span></li>
+<li><b>第9天</b><span>湯太燙，她直接把湯冰起來才肯喝，下次放涼再端給她</span></li>
+<li><b>第17天</b><span>看到我拿藥瓶，就躲進櫃子裡，之後藥都磨成粉，拌進布丁</span></li>
+<li><b>第33天</b><span>半夜聽見她在說話，是在叫我的名字</span></li>
+<li class="x"><b>今天</b><span>她睡著了，尾巴捲在我手上，沒辦法寫字，就寫到這裡</span></li>
+</ul>
+</div></details>
+
+<!-- ③ 能力測試 -->
+<details class="nl-sec" name="nl-s"><summary><b class="m">03</b><span>能力測試</span></summary><div class="nl-body">
+<p class="nl-small"><span class="nl-p">選擇測試項目，測試期間請勿離開觀察室</span><span class="nl-n">選一個試試看</span></p>
+<div class="nl-btns">
+<details class="nl-opt nl-ok-ice" name="nl-t"><summary>❄ 冰屬性測試</summary><div class="nl-res">
+<span class="m">TEST RESULT</span>
+<span class="nl-p">瞬間使周圍三公尺結冰，觀測儀器全數失效<br>備註：冰結發生時，實驗體正在發抖</span>
+<span class="nl-n">夏天會把凜夜的咖啡變成冰咖啡，沒問過他要不要</span>
+</div></details>
+<details class="nl-opt f nl-ok-fire" name="nl-t"><summary>🔥 火屬性測試</summary><div class="nl-res">
+<span class="m">TEST RESULT</span>
+<span class="nl-p">火焰溫度超出量測上限，<br>備註：實驗體本身未受傷，研究員有</span>
+<span class="nl-n">冬天的被窩由她負責，凜夜說這是她最有用的能力，她生氣了</span>
+</div></details>
+</div>
+</div></details>
+
+<!-- ④ 接觸實驗 -->
+<details class="nl-sec" name="nl-s"><summary><b class="m">04</b><span>接觸實驗</span></summary><div class="nl-body">
+<p class="nl-small"><span class="nl-p">選擇接觸方式<span style="color:#ff8a8a">本項目可能導致收容室損毀</span></span><span class="nl-n">你想對她做什麼？</span></p>
+<div class="nl-btns">
+<details class="nl-opt" name="nl-a"><summary>遞出食物</summary><div class="nl-res">
+<span class="nl-p">實驗體未進食，研究員離開十分鐘後，食物消失</span>
+<span class="nl-n"><q>……給我的？</q>話還沒說完，她已經在吃了</span>
+</div></details>
+<details class="nl-opt" name="nl-a"><summary>慢慢伸出手</summary><div class="nl-res">
+<span class="nl-p">實驗體後退至收容室角落，周圍溫度下降 15℃</span>
+<span class="nl-n">她盯著你的手想了一下，把頭靠過來<q>……只准一下</q></span>
+</div></details>
+<details class="nl-opt nl-ok-ice" name="nl-a"><summary>拿出針筒</summary><div class="nl-res">
+<span class="nl-p" style="color:#ff8a8a">警報，收容室全面冰結</span>
+<span class="nl-n"><q>不要。</q>整個房間瞬間結霜，看來這件事到現在都沒變</span>
+</div></details>
+<details class="nl-opt f nl-ok-fire" name="nl-a"><summary>穿著白袍靠近</summary><div class="nl-res">
+<span class="nl-p" style="color:#ff8a8a">警報，觀察窗破裂，請所有人員立即撤離</span>
+<span class="nl-n">她盯著白袍看了很久<q>……你不是他們的人吧</q>袖口有點焦了</span>
+</div></details>
+<details class="nl-opt" name="nl-a"><summary>叫她「諾雅」</summary><div class="nl-res">
+<span class="nl-p">無反應（實驗體無登錄名稱）</span>
+<span class="nl-n">她的耳朵動了一下<q>嗯？</q>她會回應這個名字</span>
+</div></details>
+</div>
+</div></details>
+
+<!-- ⑤ 研究員備註 -->
+<details class="nl-sec" name="nl-s"><summary><b class="m">05</b><span><span class="nl-p">研究員備註</span><span class="nl-n">被劃掉的備註</span></span></summary><div class="nl-body">
+<p class="nl-small">（點一下或按住黑條，可以看到底下的字）</p>
+<p style="margin:0">實驗體並非無法溝通<span class="nl-blk" tabindex="0">她只是不相信任何人</span><br>
+建議停止<span class="nl-blk" tabindex="0">採樣與一切會讓她疼痛的測試</span>，改以<span class="nl-blk" tabindex="0">長期陪伴</span>的方式觀察<br>
+此建議<span style="color:#ff8a8a">已駁回</span>。<span class="nl-blk" tabindex="0">我很抱歉</span></p>
+</div></details>
+
+<!-- 最後一頁 -->
+<details class="nl-now"><summary><span class="nl-p">翻到檔案最後一頁</span><span class="nl-n">把便條放回去</span></summary>
+<div class="nl-last">
+<span class="bigstamp">收容中止</span>
+<p>這份檔案上寫的東西，沒有一件是真的</p>
+<p>她不叫 FI-02，她叫艾蕾諾雅</p>
+<p>她不危險，她只是怕痛、怕白色的房間，還有怕被丟下</p>
+<p>她喜歡吃東西，睡覺的時候會把尾巴捲在我手上</p>
+<p>如果你是來找她的——先過我這關</p>
+<p class="sg">—— 玄城凜夜</p>
+<p class="ps">追記：原本的檔案我燒了，你現在看到的，是我重寫的版本</p>
+</div>
+<div class="nl-cue">往上翻，檔案已經不一樣了 ▲</div>
+</details>
+
+</div>
+<div class="nl-foot">— <span class="nl-p">FILE FI-02 ・ ARCHIVED</span><span class="nl-n">黑曜石堡壘 ・ 艾蕾諾雅</span> —</div>
+<div class="nl-fx nl-ice" aria-hidden="true"></div>
+<div class="nl-fx nl-fire" aria-hidden="true"></div>
+</div>
 
