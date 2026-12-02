@@ -1,0 +1,442 @@
+<style>
+.yk{--bg:#15121d;--pn:#1e1a29;--pn2:#26213a;--ln:#3a3352;--lv:#c9b8ea;--sv:#ecebf3;--mu:#9a93ad;--gd:#cfa95e;--rd:#d0465c;
+max-width:640px;margin:0 auto;padding:28px 18px 110px;background:radial-gradient(ellipse at 50% 0%,#2b2440 0%,var(--bg) 60%);color:var(--sv);
+font-family:"Noto Serif TC","Songti TC","PMingLiU",serif;line-height:1.8;font-size:15px;border-radius:18px;overflow:hidden;box-sizing:border-box;position:relative}
+.yk *{box-sizing:border-box}
+.yk summary{list-style:none;cursor:pointer}
+.yk summary::-webkit-details-marker{display:none}
+.yk summary::marker{content:""}
+
+/* ===== Galgame 開場 ===== */
+.vn{position:relative;margin:-28px -18px 22px;height:560px;overflow:hidden;background:#0d0a14}
+.vn-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 30%;animation:vn-zoom 24s ease-in-out infinite alternate}
+@keyframes vn-zoom{from{transform:scale(1.04)}to{transform:scale(1.14) translate(-2%,1%)}}
+.vn:before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+background:radial-gradient(ellipse at 50% 35%,transparent 40%,rgba(8,5,14,.75) 100%),linear-gradient(transparent 45%,rgba(10,7,16,.85) 100%)}
+.vn:after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(circle at 85% 50%,rgba(255,170,90,.18),transparent 30%),radial-gradient(circle at 20% 15%,rgba(170,130,255,.18),transparent 35%);
+animation:vn-flick 3.2s steps(1) infinite}
+@keyframes vn-flick{0%{opacity:1}12%{opacity:.7}15%{opacity:1}48%{opacity:.85}52%{opacity:1}80%{opacity:.75}}
+.vn-glow{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;transition:opacity 1.5s;background:radial-gradient(ellipse at 55% 36%,rgba(190,140,255,.35),transparent 30%)}
+.vn-p{position:absolute;z-index:2;width:7px;height:10px;border-radius:70% 0 70% 0;background:#b993f0;opacity:0;animation:vn-fall 9s linear infinite}
+.vn-p:nth-of-type(1){left:12%;animation-delay:0s}.vn-p:nth-of-type(2){left:34%;animation-delay:3s;width:5px;height:8px}
+.vn-p:nth-of-type(3){left:58%;animation-delay:5.5s}.vn-p:nth-of-type(4){left:80%;animation-delay:1.5s;width:5px;height:7px}
+@keyframes vn-fall{0%{top:-5%;opacity:0;transform:rotate(0)}10%{opacity:.8}100%{top:80%;opacity:0;transform:translateX(40px) rotate(320deg)}}
+.vn-title{position:absolute;z-index:3;left:16px;top:14px;font-size:11px;letter-spacing:.35em;color:#d9cdf5;text-shadow:0 0 6px #000;opacity:.85}
+.vn details{display:block}
+.vn summary{position:absolute;z-index:4;left:12px;right:12px;bottom:14px;min-height:132px;padding:22px 18px 26px;border-radius:12px;
+background:linear-gradient(180deg,rgba(24,17,38,.82),rgba(14,10,22,.92));border:1px solid rgba(201,184,234,.35);box-shadow:0 0 0 4px rgba(14,10,22,.35),0 10px 30px rgba(0,0,0,.6);
+color:#eee9f8;font-size:14.5px;line-height:1.95;letter-spacing:.04em;text-align:left;animation:vn-txt .7s ease both;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.vn summary:after{content:"▼";position:absolute;right:16px;bottom:8px;font-size:10px;color:var(--lv);animation:yk-blink 1.2s ease-in-out infinite}
+.vn details[open]>summary{display:none}
+@keyframes vn-txt{from{opacity:0;transform:translateY(6px)}}
+@keyframes yk-blink{50%{opacity:.3}}
+.vn-n{position:absolute;top:-14px;left:14px;padding:2px 16px;border-radius:6px;font-size:13px;letter-spacing:.3em;color:#fff;
+background:linear-gradient(90deg,#6c4fa8,#3b2a62);border:1px solid rgba(201,184,234,.5)}
+.vn-say{color:#fff}
+.vn-nar{color:#cfc6e2}
+
+.vn-hint{transition:opacity .6s;position:absolute;z-index:3;right:16px;top:14px;font-size:10px;letter-spacing:.2em;color:#cfc6e2;opacity:.7}
+.vn-img{transition:opacity 1.2s ease}
+.vn-smile{opacity:0}
+.vn-fox{opacity:0}
+.yk:has(.yk-eye[open]>.yk-eye2:not([open])) .vn-fox{opacity:1}
+.yk:has(.vn .s1[open]) .vn-glow{opacity:1}
+.yk:has(.vn .s3[open]) .vn-smile{opacity:1}
+
+.vn-cue{position:absolute;z-index:4;left:0;right:0;bottom:26px;text-align:center;font-size:12px;letter-spacing:.35em;line-height:1.8;color:#eee9f8;text-shadow:0 0 8px #000;opacity:0;pointer-events:none}
+.yk-rest{display:none}
+.yk:has(.vn .s9[open]) .vn-smile,.yk:has(.vn .s9[open]) .vn-glow,.yk:has(.vn .s9[open]) .vn-hint{opacity:0}
+.yk:has(.vn .s9[open]) .vn-cue{opacity:1;transition:opacity 1s .8s;animation:yk-blink 2.4s 1.8s ease-in-out infinite}
+.yk:has(.vn .s9[open]) .yk-rest{display:block;animation:yk-in 1s .3s ease both}
+/* ===== 頁首 ===== */
+.yk-in{position:relative;isolation:isolate}
+.yk-in:before{content:"";position:absolute;inset:-28px -18px -34px;z-index:-1;pointer-events:none;opacity:0;transition:opacity 1s;
+background:radial-gradient(ellipse at 50% 18%,rgba(196,34,64,.38),transparent 62%),radial-gradient(ellipse at 50% 100%,rgba(120,10,30,.35),transparent 60%)}
+.yk-in *{transition:color .6s,border-color .6s,background-color .6s,box-shadow .6s}
+
+.yk-head{text-align:center;position:relative;padding-top:8px}
+
+/* ===== 紅瞳開關 ===== */
+.yk-eye,.yk-eye2{display:inline-block;margin-top:0}
+.yk-eye summary{display:inline-block;border:1px solid var(--ln);font-size:13px;color:var(--lv)}
+.yk-eye summary:hover{border-color:var(--lv)}
+.yk-eye[open]>summary{display:none}
+.yk:has(.yk-eye[open]>.yk-eye2:not([open])) .yk-eye2>summary{border-color:var(--rd);color:#fff;background:var(--rd)}
+.yk:has(.yk-eye[open]>.yk-eye2:not([open])) .yk-in{--lv:#f48a9c;--ln:#5a2a38;--pn:#24151b;--pn2:#3a1c26;--mu:#b08c95}
+.yk:has(.yk-eye[open]>.yk-eye2:not([open])) .yk-in:before{opacity:1}
+
+/* ===== 分段 ===== */
+.yk-sect{overflow:hidden}
+.yk-sect>summary{font-size:15px;letter-spacing:.25em;color:var(--sv);display:flex;justify-content:space-between;align-items:center}
+.yk-sect>summary:before{margin-right:10px}
+.yk-sect>summary span{flex:1}
+.yk-body{padding:16px 14px 18px;animation:yk-in .4s ease}
+@keyframes yk-in{from{opacity:0;transform:translateY(6px)}}
+.yk-grid{display:grid;font-size:14px;margin:0}.yk-grid dd{margin:0}
+.yk-red{color:var(--rd)}
+.yk-p{margin:14px 0 0;color:#d8d4e4}
+.yk-h{color:var(--lv)}
+.yk-h:before{color:var(--gd)}
+.yk-tags{display:flex;flex-wrap:wrap}
+.yk-tags span{font-size:12px}
+.yk-cards{display:grid;grid-template-columns:1fr 1fr}
+.yk-card{font-size:13.5px;color:#d3cfe0}
+.yk-card b{display:block;color:#fff;font-size:14px;font-weight:normal;letter-spacing:.05em}
+.yk-flip{display:grid;grid-template-columns:1fr 1fr;overflow:hidden;font-size:13.5px}
+.yk-flip small{display:block;font-size:11px;color:var(--gd);margin-bottom:4px}
+
+/* ===== 搭話 ===== */
+.yk-hint{font-size:12px;color:var(--mu);margin:0 0 10px}
+.yk-ask{margin-top:7px}
+.yk-ask summary{border:1px solid var(--ln);font-size:14px}
+.yk-ask summary:hover{border-color:var(--lv)}
+.yk-ask[open] summary{background:var(--pn2)}
+.yk-ans{margin-top:8px;padding:12px 16px;animation:yk-in .4s ease}
+.yk-ans q{display:block;font-size:15.5px;quotes:"「" "」"}
+.yk-ans em{display:block;margin-top:6px;font-size:12.5px}
+
+/* ===== 喜惡 ===== */
+.yk-two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.yk-two ul{margin:0;font-size:13.5px}
+.yk-two li{margin:3px 0}
+.yk-two li::marker{color:var(--gd)}
+.yk-two .yk-no li::marker{color:var(--rd)}
+
+/* ===== 信封 ===== */
+.yk-mail{margin-top:30px;text-align:center}
+.yk-mail summary{display:block}
+.yk-env{position:relative;display:block;width:240px;height:150px;margin:0 auto;perspective:600px}
+.yk-env .b{position:absolute;inset:0;border-radius:6px;background:linear-gradient(160deg,#efe6d2,#d9cdb2);box-shadow:0 8px 24px rgba(0,0,0,.45)}
+.yk-env .b:before{content:"";position:absolute;inset:0;border-radius:6px;background:linear-gradient(155deg,transparent 49.5%,rgba(90,70,50,.18) 50%,transparent 51%),linear-gradient(25deg,transparent 49.5%,rgba(90,70,50,.18) 50%,transparent 51%)}
+.yk-env .f{position:absolute;left:0;right:0;top:0;height:92px;background:linear-gradient(180deg,#e7dcc3,#d3c5a6);clip-path:polygon(0 0,100% 0,50% 100%);
+transform-origin:top;transition:transform .8s ease,opacity .5s .5s;z-index:2}
+.yk-et{display:block;margin-top:10px;font-size:12px;letter-spacing:.25em;color:var(--mu)}
+.yk-mail[open] .f{transform:rotateX(180deg);opacity:0}
+.yk-mail[open] .yk-et{opacity:0}
+.yk-letter{margin:-60px auto 0;position:relative;z-index:4;max-width:420px;text-align:left;padding:26px 24px 22px;border-radius:4px;color:#3b2f28;font-size:14.5px;line-height:2;
+background:repeating-linear-gradient(0deg,transparent 0 28px,rgba(120,95,70,.15) 28px 29px),linear-gradient(#fbf6ea,#f1e8d4);box-shadow:0 10px 30px rgba(0,0,0,.5);
+transform-origin:top;animation:yk-unfold .9s .3s ease both}
+@keyframes yk-unfold{from{opacity:0;transform:translateY(40px) scaleY(.3)}}
+.yk-letter p{margin:0 0 10px}
+.yk-letter .to{color:#7a5b4a;letter-spacing:.2em}
+.yk-letter .sg{text-align:right;margin-top:14px;letter-spacing:.3em;color:#8a2a3a}
+
+/* ===== 秘密 ===== */
+.yk-sec{margin-top:24px}
+.yk-sec summary{padding:12px 16px;font-size:14px;color:var(--lv);letter-spacing:.1em}
+.yk-sec div{padding:0 16px 14px;font-size:14px;color:#d8d4e4}
+.yk-blk{background:#0c0a10;color:#0c0a10;border-radius:3px;padding:0 3px;transition:.4s;cursor:help}
+.yk-blk:hover,.yk-blk:active{background:transparent;color:var(--rd)}
+.yk-foot{margin-top:22px;text-align:center;font-size:11px;color:var(--mu)}
+
+/* ===== 和風質感 ===== */
+.yk-rest{position:relative}
+.yk-rest:before{content:"";position:absolute;inset:-10px -18px -40px;z-index:-1;pointer-events:none;opacity:.55;
+background-image:radial-gradient(circle at 50% 100%,transparent 18%,rgba(201,184,234,.07) 19% 23%,transparent 24% 33%,rgba(201,184,234,.07) 34% 38%,transparent 39% 48%,rgba(201,184,234,.07) 49% 53%,transparent 54%),
+radial-gradient(circle at 50% 100%,transparent 18%,rgba(201,184,234,.07) 19% 23%,transparent 24% 33%,rgba(201,184,234,.07) 34% 38%,transparent 39% 48%,rgba(201,184,234,.07) 49% 53%,transparent 54%);
+background-size:44px 22px;background-position:0 0,22px 11px;-webkit-mask:linear-gradient(transparent,#000 15%,#000 85%,transparent);mask:linear-gradient(transparent,#000 15%,#000 85%,transparent)}
+.yk-orn{display:flex;align-items:center;gap:12px;margin:22px 0 6px;color:var(--gd)}
+.yk-orn:before,.yk-orn:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gd))}
+.yk-orn:after{background:linear-gradient(270deg,transparent,var(--gd))}
+.yk-orn i{width:26px;height:26px;border-radius:50%;border:1px solid var(--gd);position:relative;flex:none}
+.yk-orn i:after{content:"";position:absolute;left:6px;top:4px;width:14px;height:14px;border-radius:50%;box-shadow:-4px 3px 0 0 var(--gd)}
+.yk-eye summary{border-radius:3px;border-color:rgba(207,169,94,.5);padding:7px 20px;letter-spacing:.25em;
+background:linear-gradient(#211a2c,#17121f);box-shadow:0 0 0 3px #120e17,0 0 0 4px rgba(207,169,94,.25)}
+.yk-sect{border:none;border-radius:3px;margin-top:16px;
+background:linear-gradient(var(--gd),var(--gd)) left top/14px 1.5px no-repeat,linear-gradient(var(--gd),var(--gd)) left top/1.5px 14px no-repeat,
+linear-gradient(var(--gd),var(--gd)) right top/14px 1.5px no-repeat,linear-gradient(var(--gd),var(--gd)) right top/1.5px 14px no-repeat,
+linear-gradient(var(--gd),var(--gd)) left bottom/14px 1.5px no-repeat,linear-gradient(var(--gd),var(--gd)) left bottom/1.5px 14px no-repeat,
+linear-gradient(var(--gd),var(--gd)) right bottom/14px 1.5px no-repeat,linear-gradient(var(--gd),var(--gd)) right bottom/1.5px 14px no-repeat,
+linear-gradient(170deg,#1f1828,#141019);box-shadow:inset 0 0 0 1px rgba(207,169,94,.16),0 6px 18px rgba(0,0,0,.35)}
+.yk-sect:first-of-type{margin-top:16px}
+.yk-sect>summary{padding:14px 16px;gap:12px}
+.yk-sect>summary:before{content:attr(data-seal);display:flex;align-items:center;justify-content:center;flex:none;margin:0;letter-spacing:0}
+.yk-sect>summary span{font-size:16px;letter-spacing:.3em}
+.yk-sect>summary span small{display:block;font-size:10.5px;letter-spacing:.35em;color:var(--mu);margin-top:-2px}
+.yk-sect>summary:after{content:"▾";color:var(--gd);font-size:14px;transition:transform .4s}
+.yk-sect[open]>summary{background:linear-gradient(90deg,rgba(207,169,94,.1),transparent 70%);box-shadow:inset 0 -1px 0 rgba(207,169,94,.22)}
+.yk-sect[open]>summary:after{content:"▾";transform:rotate(180deg)}
+.yk-grid{border-radius:3px}
+.yk-grid dt,.yk-grid dd{padding:9px 0;border-bottom:1px dotted rgba(207,169,94,.22)}
+.yk-grid dt{padding-right:14px}
+.yk-grid dt:last-of-type,.yk-grid dd:last-of-type{border-bottom:none}
+.yk-p{padding-left:14px;border-left:1px solid rgba(207,169,94,.3)}
+.yk-h{display:flex;align-items:center;gap:10px;font-size:14px;letter-spacing:.3em;margin:22px 0 10px}
+.yk-h:before{content:"";width:8px;height:8px;background:var(--rd);transform:rotate(45deg)}
+.yk-h:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(207,169,94,.4),transparent)}
+.yk-tags span{position:relative;border-color:rgba(207,169,94,.3);color:#e2d9f3}
+.yk-tags span:before{content:"";position:absolute;left:7px;top:50%;width:5px;height:5px;margin-top:-2.5px;border-radius:50%;background:var(--rd)}
+.yk-flip{border-color:rgba(207,169,94,.3)}
+.yk-card{position:relative;border-color:rgba(207,169,94,.18);border-top:2px solid rgba(207,169,94,.55)}
+.yk-card b:before{content:"◆ ";color:var(--rd);font-size:10px;vertical-align:2px}
+.yk-ask summary{border-color:rgba(207,169,94,.22);background:linear-gradient(#211a2c,#18131f);padding:10px 14px}
+.yk-ask summary:before{content:"※ ";color:var(--gd)}
+.yk-ask[open] summary{border-color:var(--gd)}
+.yk-ans{border-radius:2px;border-left:3px solid var(--rd);color:#2b2230;
+background:repeating-linear-gradient(97deg,transparent 0 9px,rgba(120,95,70,.05) 9px 10px),radial-gradient(circle at 20% 30%,rgba(255,255,255,.6),transparent 60%),linear-gradient(#f3ecdd,#e6dcc6);
+box-shadow:0 4px 14px rgba(0,0,0,.4)}
+.yk-ans q{color:#2a1f2e}
+.yk-ans em{color:#6e5d68}
+.yk-ans.cold{border-left-color:#5b4b8c}
+.yk-two ul{list-style:none;border-color:rgba(207,169,94,.2)}
+.yk-two li{padding:4px 0;border-bottom:1px dotted rgba(207,169,94,.15)}
+.yk-two li:last-child{border-bottom:none}
+.yk-two li:before{content:"・";color:var(--gd)}
+.yk-two .yk-no li:before{color:var(--rd)}
+.yk-two p{display:flex;align-items:center;gap:10px;margin:0 0 8px;font-size:12px;letter-spacing:.3em;color:var(--mu)}
+.yk-two p b{display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;border:1.5px solid var(--gd);color:var(--gd);font-size:18px;font-weight:normal;letter-spacing:0}
+.yk-two .yk-no p b{border-color:var(--rd);color:var(--rd)}
+.yk-sec{border:1px solid rgba(208,70,92,.45);border-radius:2px;background:linear-gradient(#1d141c,#140f15);position:relative}
+.yk-sec summary:before{content:"封";display:inline-flex;align-items:center;justify-content:center;margin-right:10px;font-size:12px;vertical-align:1px}
+.yk-sec[open] summary:before{content:"解"}
+.yk-foot{letter-spacing:.4em}
+
+/* ===== 直視眼睛：魅惑模式 ===== */
+.yk-c,.yk:has(.yk-eye[open]>.yk-eye2:not([open])) .yk-c{display:none}
+.yk:has(.yk-eye[open]>.yk-eye2:not([open])) .yk-c{display:block}
+.yk:has(.yk-eye[open]>.yk-eye2:not([open])) span.yk-c,.yk:has(.yk-eye[open]>.yk-eye2:not([open])) .yk-eye .yk-c{display:inline}
+.yk:has(.yk-eye[open]>.yk-eye2:not([open])) i.yk-c{display:contents}
+.yk-tags i{font-style:normal;display:contents}
+.yk-tags i.yk-c{display:none}
+.yk:has(.yk-eye[open]>.yk-eye2:not([open])) .yk-flip.yk-c{display:grid}
+.yk:has(.yk-eye[open]>.yk-eye2:not([open])) .yk-n{display:none}
+.yk-whis{color:var(--rd);font-size:.9em;opacity:.85}
+.yk-dark{position:fixed;inset:0;z-index:9999;background:#000;display:block;opacity:0;visibility:hidden;pointer-events:none}
+.yk-stage{position:sticky;top:0;width:100%;height:100vh;height:100dvh;max-height:100%;overflow:hidden}
+.yk-dark-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 33%;transform-origin:50% 33%;opacity:0;
+filter:brightness(.6) contrast(1.7) saturate(1.35)}
+.yk-bloom{mix-blend-mode:screen;filter:brightness(1) contrast(3.6) saturate(1.6) blur(6px)}
+.yk-vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 60% 20% at 50% 33%,transparent 35%,rgba(0,0,0,.7) 75%,#000 100%)}
+.yk:has(.yk-eye[open]>.yk-eye2:not([open])) .yk-dark{animation:yk-black 5.2s forwards}
+.yk:has(.yk-eye[open]>.yk-eye2:not([open])) .yk-dark-img{animation:yk-dimg 5.2s forwards}
+.yk:has(.yk-eye[open]>.yk-eye2:not([open])) .yk-bloom{animation:yk-bloom 5.2s forwards}
+@keyframes yk-black{0%,85%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden}}
+@keyframes yk-dimg{0%,10%{opacity:0;transform:scale(1.6)}35%{opacity:1}85%{opacity:1;transform:scale(1.35)}100%{opacity:0;transform:scale(1.35)}}
+@keyframes yk-bloom{0%,20%{opacity:0}40%{opacity:.6}52%{opacity:.3}64%{opacity:.7}76%{opacity:.4}85%{opacity:.6}100%{opacity:0}}
+
+.yk-dt{position:absolute;left:0;right:0;top:62%;text-align:center;opacity:0;pointer-events:none;z-index:2}
+.yk-dt-in{color:#ff2448;font-size:26px;font-weight:bold;letter-spacing:.35em;padding-left:.35em;text-shadow:0 0 8px rgba(255,20,60,.9),0 0 24px rgba(255,0,40,.6),2px 0 rgba(120,0,255,.5),-2px 0 rgba(255,0,80,.6)}
+.yk-dt-out{color:#ddd6ea;font-size:15px;letter-spacing:.4em;padding-left:.4em;text-shadow:0 0 8px #000}
+.yk:has(.yk-eye[open]>.yk-eye2:not([open])) .yk-dt-in{animation:yk-dtin 5.2s forwards,yk-shake .12s steps(2) infinite}
+.yk:has(.yk-eye2[open]) .yk-dt-out{animation:yk-dtout 3.4s forwards}
+@keyframes yk-dtin{0%,38%{opacity:0}42%{opacity:1}47%{opacity:.4}50%,82%{opacity:1}88%,100%{opacity:0}}
+@keyframes yk-shake{0%{transform:translate(0,0) skewX(0)}25%{transform:translate(-3px,1px) skewX(-4deg)}50%{transform:translate(2px,-2px)}75%{transform:translate(-1px,2px) skewX(3deg)}100%{transform:translate(3px,0)}}
+@keyframes yk-dtout{0%,20%{opacity:0;transform:translateY(6px)}35%,62%{opacity:1;transform:none}75%,100%{opacity:0}}
+@media(max-width:480px){.yk-dt{top:56%}.yk-dt-in{font-size:22px;letter-spacing:.25em}.yk-dt-out{font-size:13.5px;letter-spacing:.3em}}
+/* 移開視線的黑幕 */
+.yk:has(.yk-eye2[open]) .yk-dark{animation:yk-black2 3.4s forwards}
+.yk:has(.yk-eye2[open]) .yk-dark-img{animation:yk-dout 3.4s forwards}
+.yk:has(.yk-eye2[open]) .yk-bloom{animation:yk-dout2 3.4s forwards}
+@keyframes yk-black2{0%,70%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden}}
+@keyframes yk-dout{0%{opacity:0}6%{opacity:.85;transform:scale(1.35)}35%{opacity:0;transform:scale(1.45)}100%{opacity:0}}
+@keyframes yk-dout2{0%{opacity:0}6%{opacity:1}14%{opacity:.4}20%{opacity:.8}35%,100%{opacity:0}}
+/* 被影響的介紹 */
+.yk:has(.yk-eye[open]>.yk-eye2:not([open])) .yk-rest:after{content:"";position:absolute;top:-20px;bottom:-40px;left:-18px;right:-18px;z-index:-1;pointer-events:none;background-image:url(data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27132%27%20height%3D%2740%27%3E%3Cg%20font-size%3D%2714%27%20fill%3D%27%23e0244a%27%20font-family%3D%27serif%27%3E%3Ctext%20x%3D%270%27%20y%3D%2715%27%20letter-spacing%3D%271%27%3E%E7%9C%8B%E8%91%97%E6%88%91%E7%9C%8B%E8%91%97%E6%88%91%E7%9C%8B%E8%91%97%E6%88%91%3C%2Ftext%3E%3Ctext%20x%3D%27-22%27%20y%3D%2735%27%20letter-spacing%3D%271%27%3E%E7%9C%8B%E8%91%97%E6%88%91%E7%9C%8B%E8%91%97%E6%88%91%E7%9C%8B%E8%91%97%E6%88%91%E7%9C%8B%E8%91%97%E6%88%91%3C%2Ftext%3E%3C%2Fg%3E%3C%2Fsvg%3E);background-size:132px 40px;opacity:.5;animation:yk-crawl 8s linear infinite,yk-throb 2.6s ease-in-out infinite}
+.yk:has(.yk-eye[open]>.yk-eye2:not([open])) .yk-rest:before{content:"看著我　看著我　看著我　看著我　看著我　看著我　看著我　看著我　看著我　看著我　看著我　看著我　看著我　看著我　看著我　看著我　看著我　看著我　看著我　看著我　看著我　看著我　看著我　看著我　看著我　看著我　看著我　看著我　看著我　看著我　看著我　看著我　看著我　看著我　看著我　看著我　看著我　看著我　看著我　看著我　看著我　看著我　看著我　看著我　看著我　看著我　看著我　看著我　看著我　看著我　看著我　看著我　看著我　看著我　看著我　看著我　看著我　看著我　看著我　看著我　看著我　看著我　看著我　看著我　看著我　看著我　看著我　看著我　看著我　看著我　看著我　看著我　看著我　看著我　看著我　看著我　看著我　看著我　看著我　看著我　看著我　看著我　看著我　看著我　看著我　看著我　看著我　看著我　看著我　看著我　";background:none;-webkit-mask:none;mask:none;opacity:1;inset:-60px -40px -40px;overflow:hidden;
+font-size:46px;line-height:1.15;font-weight:bold;letter-spacing:.1em;word-break:break-all;color:rgba(255,35,70,.14);filter:blur(1px);transform:rotate(-7deg);
+animation:yk-flick 3.7s steps(1) infinite}
+@keyframes yk-crawl{to{background-position:0 -200px}}
+@keyframes yk-throb{50%{opacity:.8}}
+@keyframes yk-flick{0%{color:rgba(255,35,70,.1)}30%{color:rgba(255,35,70,.2)}33%{color:rgba(255,35,70,.06)}60%{color:rgba(255,35,70,.16)}62%{color:rgba(255,35,70,.28)}64%{color:rgba(255,35,70,.1)}}
+.yk:has(.yk-eye[open]>.yk-eye2:not([open])) .yk-sect{background:linear-gradient(var(--gd),var(--gd)) left top/14px 1.5px no-repeat,linear-gradient(var(--gd),var(--gd)) left top/1.5px 14px no-repeat,
+linear-gradient(var(--gd),var(--gd)) right top/14px 1.5px no-repeat,linear-gradient(var(--gd),var(--gd)) right top/1.5px 14px no-repeat,
+linear-gradient(var(--gd),var(--gd)) left bottom/14px 1.5px no-repeat,linear-gradient(var(--gd),var(--gd)) left bottom/1.5px 14px no-repeat,
+linear-gradient(var(--gd),var(--gd)) right bottom/14px 1.5px no-repeat,linear-gradient(var(--gd),var(--gd)) right bottom/1.5px 14px no-repeat,
+linear-gradient(170deg,rgba(28,14,22,.72),rgba(16,8,13,.8))}
+.yk:has(.yk-eye[open]>.yk-eye2:not([open])) .yk-card,.yk:has(.yk-eye[open]>.yk-eye2:not([open])) .yk-two ul,.yk:has(.yk-eye[open]>.yk-eye2:not([open])) .yk-grid{background:rgba(18,9,14,.62)}
+.yk:has(.yk-eye[open]>.yk-eye2:not([open])) .yk-sect>summary span{animation:yk-glitch 5s infinite}
+.yk:has(.yk-eye[open]>.yk-eye2:not([open])) .yk-rest .yk-c{animation:yk-glitch 6s infinite}
+@keyframes yk-glitch{0%,93%,100%{transform:none;text-shadow:none;filter:none}94%{transform:translateX(-2px);text-shadow:2px 0 rgba(255,40,80,.7),-2px 0 rgba(120,200,255,.5)}95%{transform:translateX(2px);filter:blur(.6px)}96%{transform:none;text-shadow:-1px 0 rgba(255,40,80,.7)}}
+.yk-flip s{color:var(--mu);text-decoration-color:var(--rd);text-decoration-thickness:2px}
+.yk .yk-me{color:var(--rd)}
+.yk:has(.yk-eye[open]>.yk-eye2:not([open])) .yk-no li:not(.yk-fog){filter:blur(3px);opacity:.5}
+.yk-fog{color:var(--rd);font-style:italic}
+.yk-letter .ps{margin-top:14px;color:#a3182f;font-size:13.5px;animation:yk-in 1s 1.2s ease both}
+
+/* ===== 和風格子 ===== */
+.yk-grid{grid-template-columns:auto 1fr;gap:0;padding:8px 16px;background:rgba(0,0,0,.18);border:none;
+box-shadow:inset 0 0 0 1px rgba(207,169,94,.22),inset 0 0 0 4px rgba(0,0,0,.25),inset 0 0 0 5px rgba(207,169,94,.12)}
+.yk-grid dt{display:flex;align-items:center;padding:10px 14px 10px 0;margin-right:0;letter-spacing:.3em;font-size:13px;color:var(--gd);
+border-bottom:1px dotted rgba(207,169,94,.25);border-right:1px solid rgba(207,169,94,.35);white-space:nowrap}
+.yk-grid dt:before{content:"";width:5px;height:5px;margin-right:9px;background:var(--rd);transform:rotate(45deg);flex:none}
+.yk-grid dd{display:flex;align-items:center;padding:10px 0 10px 14px;border-bottom:1px dotted rgba(207,169,94,.25);
+background:linear-gradient(90deg,rgba(207,169,94,.07),transparent 40%)}
+.yk-tags{gap:8px}
+.yk-tags span{border-radius:0;padding:5px 13px;border:1px solid rgba(207,169,94,.5);letter-spacing:.15em;
+background:linear-gradient(#271f2e,#1b1621);box-shadow:inset 0 0 0 2px #15111a,inset 0 0 0 3px rgba(207,169,94,.22)}
+.yk-tags span:before{display:none}
+.yk-flip{border:none;border-radius:0;padding:5px;gap:0;background:linear-gradient(135deg,#4a3822,#2a2016 40%,#4a3822 60%,#2a2016);box-shadow:0 6px 16px rgba(0,0,0,.4)}
+.yk-flip div{padding:14px 14px 16px;position:relative}
+.yk-flip div:first-child{background:linear-gradient(170deg,#1e1824,#16121b);color:var(--mu);box-shadow:inset 0 0 0 1px rgba(207,169,94,.25)}
+.yk-flip div:last-child{border-left:none;margin-left:4px;background:linear-gradient(170deg,#261d2c,#1a1520);box-shadow:inset 0 0 0 1px rgba(207,169,94,.25)}
+.yk-flip div:last-child:before{content:"";position:absolute;left:-4px;top:18%;bottom:18%;width:4px;background:repeating-linear-gradient(#cfa95e 0 10px,transparent 10px 40%)}
+.yk-flip small{letter-spacing:.35em}
+.yk-cards{gap:20px 14px;padding:6px 4px}
+.yk-card{border:none;border-radius:0;padding:18px 16px 16px;margin:0 6px;
+background:radial-gradient(ellipse at 30% 0%,rgba(207,169,94,.07),transparent 60%),linear-gradient(175deg,#1f1927,#17131d);box-shadow:inset 0 0 0 1px rgba(207,169,94,.2),0 6px 14px rgba(0,0,0,.35)}
+.yk-card:before,.yk-card:after{content:"";position:absolute;left:-7px;right:-7px;height:6px;border-radius:3px;
+background:linear-gradient(#6b5236,#3a2b1d 55%,#20180f);box-shadow:0 1px 2px rgba(0,0,0,.6)}
+.yk-card:before{top:-3px}.yk-card:after{bottom:-3px}
+.yk-card b{padding-bottom:6px;margin-bottom:8px;border-bottom:1px solid rgba(207,169,94,.2)}
+.yk-two ul{border:none;border-radius:0;padding:14px 16px 12px 18px;position:relative;
+background:linear-gradient(175deg,#1f1927,#17131d);box-shadow:inset 0 0 0 1px rgba(207,169,94,.2),inset 0 0 0 4px rgba(0,0,0,.2),inset 0 0 0 5px rgba(207,169,94,.1)}
+.yk-two ul:before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:3px;background:var(--gd)}
+.yk-two .yk-no:before{background:var(--rd)}
+.yk-ask summary{border-radius:0;box-shadow:inset 0 0 0 2px #15111a,inset 0 0 0 3px rgba(207,169,94,.15)}
+@media(max-width:480px){.yk-cards,.yk-two,.yk-flip{grid-template-columns:1fr}
+.yk-flip div:last-child{margin-left:0;margin-top:4px}
+.yk-flip div:last-child:before{left:18%;right:18%;top:-4px;bottom:auto;width:auto;height:4px;background:repeating-linear-gradient(90deg,#cfa95e 0 10px,transparent 10px 40%)}}
+
+/* ===== 家紋圖示 ===== */
+.yk-sect>summary:before{width:32px;height:32px;border-radius:50%;transform:none;background:radial-gradient(circle,#231b2b 55%,#1a1420);
+color:var(--gd);font-size:14px;border:1px solid rgba(207,169,94,.75);box-shadow:inset 0 0 0 3px #17121d,inset 0 0 0 4px rgba(207,169,94,.4)}
+.yk-sect[open]>summary:before{background:radial-gradient(circle,#3a2c1c 40%,#231b2b);color:#f0d9a8;box-shadow:inset 0 0 0 3px #17121d,inset 0 0 0 4px rgba(207,169,94,.6),0 0 10px rgba(207,169,94,.25)}
+.yk:has(.yk-eye[open]>.yk-eye2:not([open])) .yk-sect>summary:before{content:"魅";background:radial-gradient(circle,#3a0f1c 45%,#1c0a10);color:#ff8fa3;border-color:rgba(255,90,116,.8);
+box-shadow:inset 0 0 0 3px #1a0a10,inset 0 0 0 4px rgba(255,90,116,.5),0 0 12px rgba(255,40,80,.4)}
+.yk summary{-webkit-tap-highlight-color:transparent}
+.yk-grid dd{overflow-wrap:anywhere}
+.yk-sec summary:before{width:24px;height:24px;border-radius:50%;background:#1d1520;color:var(--gd);border:1px solid rgba(207,169,94,.7);box-shadow:inset 0 0 0 2px #17121d,inset 0 0 0 3px rgba(207,169,94,.35)}
+/* ===== 手機版 ===== */
+@media(max-width:480px){
+.yk{padding:20px 12px 120px;font-size:14px;border-radius:12px}
+.vn{margin:-20px -12px 18px;height:min(500px,118vw,calc(100vh - 300px));min-height:400px}
+.vn summary{left:8px;right:8px;bottom:10px;min-height:118px;padding:20px 14px 22px;font-size:13.5px;line-height:1.85}
+.vn-n{font-size:12px;padding:2px 12px}
+.vn-title,.vn-hint{top:12px;font-size:10px}
+.yk-sect>summary{padding:11px 12px;gap:10px}
+.yk-sect>summary span{font-size:15px;letter-spacing:.25em}
+.yk-sect>summary:before{width:28px;height:28px;font-size:13px}
+.yk-body{padding:14px 10px 16px}
+.yk-grid{padding:4px 10px}
+.yk-grid dt{padding:9px 10px 9px 0;letter-spacing:.15em;font-size:12.5px}
+.yk-grid dt:before{margin-right:6px}
+.yk-grid dd{padding:9px 0 9px 10px;font-size:13.5px}
+.yk-p{font-size:13.5px;padding-left:10px}
+.yk-tags{gap:6px}
+.yk-tags span{font-size:11.5px;padding:4px 9px;letter-spacing:.1em}
+.yk-h{font-size:13px;letter-spacing:.2em;margin:18px 0 8px}
+.yk-flip{font-size:13px}
+.yk-flip div{padding:12px}
+.yk-cards{gap:16px;padding:4px 2px}
+.yk-card{margin:0 5px;padding:15px 12px 13px;font-size:13px}
+.yk-card:before,.yk-card:after{left:-5px;right:-5px;height:5px}
+.yk-ask summary{font-size:13.5px;padding:9px 12px}
+.yk-ans{padding:11px 13px}
+.yk-ans q{font-size:14.5px}
+.yk-two ul{padding:12px 12px 10px 15px;font-size:13px}
+.yk-env{width:210px;height:132px}
+.yk-env .f{height:81px}
+.yk-letter{margin-top:-50px;padding:20px 16px 18px;font-size:13.5px;line-height:1.95}
+.yk-eye summary{font-size:12.5px;padding:7px 16px}
+.yk-orn{margin:18px 0 4px}
+.yk-stage{height:68vh;height:68svh}
+}
+</style>
+<div class="yk">
+<div class="yk-in">
+<div class="vn">
+<img class="vn-img" src="https://raw.githubusercontent.com/rinnoyaya/my-site/main/moonfox/3.gif" alt="玄城月影">
+<img class="vn-img vn-smile" src="https://raw.githubusercontent.com/rinnoyaya/my-site/main/moonfox/2.png" alt="">
+<img class="vn-img vn-fox" src="https://raw.githubusercontent.com/rinnoyaya/my-site/main/moonfox/4.gif" alt="">
+<div class="vn-glow"></div><i class="vn-p"></i><i class="vn-p"></i><i class="vn-p"></i><i class="vn-p"></i>
+<div class="vn-title">序章・玄城本家</div><div class="vn-hint">輕觸對話框繼續</div><div class="vn-cue">往下滑，認識他<br>▼</div>
+<details class="s0"><summary><span class="vn-nar">紫色燈火在陰冷的和室裡搖晃，垂落的咒符隨著夜風輕輕晃動<br>你醒來時，發現自己正坐在玄城本家的深處，四周瀰漫著檀香與潮濕木質的氣味</span></summary>
+<details class="s1"><summary><span class="vn-nar">銀白長髮的男人坐在你面前，黑紫色衣袍散落在榻上，蒼白修長的指尖輕輕撐著下巴<br>他看起來病弱，卻又美得像一場不該靠近的詛咒</span></summary>
+<details class="s2"><summary><span class="vn-nar">他抬起眼，眼底泛著極淡的紫光，頸側與手腕上的咒紋也隨之微微亮起</span></summary>
+<details class="s3"><summary><span class="vn-n">月影</span><span class="vn-say">「醒了？」</span></summary>
+<details class="s4"><summary><span class="vn-nar">他微微一笑，聲音溫柔得近乎危險</span></summary>
+<details class="s5"><summary><span class="vn-n">月影</span><span class="vn-say">「別怕，客人。我暫時還不打算傷害你」</span></summary>
+<details class="s6"><summary><span class="vn-nar">他的視線落在你身上，像是在觀察你的呼吸、心跳，以及你試圖隱藏的恐懼</span></summary>
+<details class="s7"><summary><span class="vn-n">月影</span><span class="vn-say">「那麼，告訴我吧」</span></summary>
+<details class="s8"><summary><span class="vn-nar">他伸出手，指尖停在你面前，像是在邀請，又像是在佈下某種無形的咒</span></summary>
+<details class="s9"><summary><span class="vn-n">月影</span><span class="vn-say">「你是從哪裡來的，還是……被本家送來陪我的？」</span></summary></details>
+</details></details></details></details></details></details></details></details></details>
+</div>
+<div class="yk-rest">
+<div class="yk-head"><details class="yk-eye"><summary>◉ 直視他的眼睛</summary><details class="yk-eye2"><summary><span class="yk-n">◉ 直視他的眼睛</span><span class="yk-c">◎ 移……開……視線？</span></summary></details></details></div>
+<div class="yk-orn"><i></i></div>
+<details class="yk-sect" name="yk-s" open><summary data-seal="身"><span>身份</span></summary><div class="yk-body">
+<dl class="yk-grid">
+<dt>年齡</dt><dd><span class="yk-n">三十歲（外表幼態，常被看小）</span><span class="yk-c">三十歲……是嗎？看起來好年輕。幾歲都沒關係。</span></dd>
+<dt>身高</dt><dd><span class="yk-n">168 cm</span><span class="yk-c">168 cm。剛好是我一低頭，就能看進他眼睛的高度</span></dd>
+<dt>血脈</dt><dd><span class="yk-n">半血月狐，母系出自東方望月家</span><span class="yk-c">月狐。所以才會這麼美吧</span></dd>
+<dt>身份</dt><dd><span class="yk-n">玄城家次子，家主備選</span><span class="yk-c">他說他不爭。他什麼都不需要爭——他已經有我了</span></dd>
+<dt>居所</dt><dd><span class="yk-n">玄城本家</span><span class="yk-c">玄城本家...我好像……也一直住在這裡？</span></dd>
+<dt>家人</dt><dd><span class="yk-n">同父異母的兄長 凜夜（第七任家主）</span><span class="yk-c">兄長？……想不起來長什麼樣子...不重要</span></dd>
+<dt>形態</dt><dd><span class="yk-n">半狐（狐耳＋九尾）、完全狐化（紫白九尾月狐）</span><span class="yk-c">九條尾巴好想被它們圈住，一直、一直</span></dd>
+<dt>能力</dt><dd><span class="yk-n">精神干擾、魅惑 發動時瞳色轉<span class="yk-red">紅</span></span><span class="yk-c">魅惑？<span class="yk-whis">（不對 他沒有對我用 他不需要用。）</span></span></dd>
+<dt>體質</dt><dd><span class="yk-n">自幼體弱，無法承受高強度咒術訓練</span><span class="yk-c">很虛弱 所以我要待在他身邊 只有我可以 </span></dd>
+</dl>
+<p class="yk-p"><span class="yk-n">蒼白、纖細，紫白與銀白的髮色垂落胸前，深色衣著上帶著玄城咒紋與金色鎖鏈 他看起來需要被保護，所以人們常在他面前說溜嘴；他通常不糾正，只是安靜地聽。</span><span class="yk-c">蒼白、纖細、好看得讓人移不開眼 人們說他危險——說這種話的人，一定沒有被他好好看過 </span></p>
+<p class="yk-p"><span class="yk-n">兄長遠居黑曜石堡壘，仍是權力核心；月影長年留在本家，熟悉每條廊下的腳步聲，卻不會因此自動得到名分。比起權位，他更在意的是：某次邀請，是不是<i>真的</i>需要他。</span><span class="yk-c">有人說他只是替補 可是他看著我的時候，我很清楚：我們都不是任何人的替補 我們是彼此唯一的選擇 <span class="yk-whis">……對吧？</span></span></p>
+</div></details>
+
+<details class="yk-sect" name="yk-s"><summary data-seal="心"><span>性格</span></summary><div class="yk-body">
+<div class="yk-tags"><i class="yk-n"><span>溫和</span><span>警覺</span><span>高自尊</span><span>毒舌</span><span>記性很好</span><span>愛吃醋</span><span>病弱但不認輸</span><span>口是心非的善意</span></i><i class="yk-c"><span>溫柔</span><span>好溫柔</span><span>只對我溫柔</span><span>無害</span><span>寂寞</span><span>需要我</span><span>完美</span><span>看著我</span></i></div>
+<div class="yk-h"><span class="yk-n">第一印象 vs 其實</span><span class="yk-c">我眼中的他</span></div>
+<div class="yk-flip yk-n"><div><small>你以為</small>柔弱、好說話、需要被照顧的漂亮少年。</div><div><small>其實</small>有閱歷、會判斷的成年人。答應得很溫柔，條件一步也沒放寬。</div></div><div class="yk-flip yk-c"><div><small>你以為</small><s>他很危險。</s></div><div><small>其實</small>他只是太寂寞了。所以，我要留下來。</div></div>
+<div class="yk-h"><span class="yk-n">幾個側面</span><span class="yk-c">他的好</span></div>
+<div class="yk-cards">
+<div class="yk-card"><div class="yk-n"><b>笑著的時候也在判斷</b>這句關心有幾分真？對方是奉命來看一眼，還是自己想來？</div><div class="yk-c"><b>他笑了</b>他對我笑了。那就夠了，其他的不用想。</div></div>
+<div class="yk-card"><div class="yk-n"><b>越生氣，聲音越輕</b>稱呼念得格外完整、語句過分周到。熟人這時就知道該閉嘴了。</div><div class="yk-c"><b>他的聲音很輕</b>輕得只有我聽得見。是說給我一個人聽的。</div></div>
+<div class="yk-card"><div class="yk-n"><b>嫉妒很具體</b>不是權位，而是「原來沒有我，大家也能這樣開心」。</div><div class="yk-c"><b>他會吃醋</b>因為他在乎我。被他在乎……真好。</div></div>
+<div class="yk-card"><div class="yk-n"><b>尾巴比嘴誠實</b>嘴上說不介意，尾端卻收得更緊；客氣到極限時，總有一條尾巴不耐地甩一下。</div><div class="yk-c"><b>尾巴纏上來了</b>不想掙開。為什麼要掙開？</div></div>
+<div class="yk-card"><div class="yk-n"><b>毒舌是親近的語言</b>他喜歡能接住玩笑、回他一句的人，勝過單方面的稱讚。</div><div class="yk-c"><b>他說的都對</b>他說的每一句都對。我不需要反駁。</div></div>
+<div class="yk-card"><div class="yk-n"><b>善意包在不耐煩裡</b>替被輕視的人留一張椅子，被問起時只說「那些話太難聽」。</div><div class="yk-c"><b>他是好人</b>他是好人。誰說不是，我就不跟誰說話了。</div></div>
+</div>
+</div></details>
+
+<details class="yk-sect" name="yk-s"><summary data-seal="話"><span>搭話</span></summary><div class="yk-body">
+<p class="yk-hint"><span class="yk-n">你想對他說什麼？點一句試試。（試試先直視他的眼睛）</span><span class="yk-c">你只想說他想聽的話。</span></p>
+<details class="yk-ask" name="yk-a"><summary>「身體還好嗎？要不要我扶你？」</summary><div class="yk-ans">
+<div class="yk-n"><q>不必替我猜測身體能否負擔，我會自己說。……不過，謝謝。</q><em>他沒有伸手，但也沒有把你推開。</em></div>
+<div class="yk-c"><q>扶我？……那就別放手。</q><em>他靠過來的重量比想像中輕。那雙紅色的眼睛，一直沒離開你。</em></div></div></details>
+<details class="yk-ask" name="yk-a"><summary>「凜夜大人不在，只能先請你了。」</summary><div class="yk-ans cold">
+<div class="yk-n"><q>我知道了。我會處理得很漂亮的——畢竟是「只能」嘛。</q><em>他笑得很好看。你大概會被他記很久。</em></div>
+<div class="yk-c"><q>「只能」？……再說一次。看著我說。</q><em>空氣一下子靜下來。你忽然想不起來，剛才為什麼會那樣說。</em></div></div></details>
+<details class="yk-ask" name="yk-a"><summary>「你的耳朵好可愛，可以摸嗎？」</summary><div class="yk-ans cold">
+<div class="yk-n"><q>可以啊。等你先告訴我，你方才說的事情哪一句是認真的。</q><em>狐耳往後壓平了。答案顯然是不行。</em></div>
+<div class="yk-c"><q>……只准你。</q><em>狐耳往你掌心蹭了一下，有一條尾巴悄悄纏上你的手腕。</em></div></div></details>
+<details class="yk-ask" name="yk-a"><summary>「我特地來看你的。」</summary><div class="yk-ans">
+<div class="yk-n"><q>是來看我，還是順路經過？</q><em>他問得很輕，尾巴卻在身後慢慢晃了一下。</em></div>
+<div class="yk-c"><q>那就留下來。我會讓你不想走的。</q><em>他笑得太好看了，你差點忘了他的眼睛剛才是什麼顏色。</em></div></div></details>
+<details class="yk-ask" name="yk-a"><summary>「……沒事，想在這裡坐一會兒。」</summary><div class="yk-ans">
+<div class="yk-n"><q>不說也可以，坐著吧。</q><em>他把茶推到你面前，溫度剛好不燙手。這大概是他最放鬆的樣子。</em></div>
+<div class="yk-c"><q>坐近一點。……再近一點。</q><em>九條尾巴把你圈在中間，暖得讓人發睏。</em></div></div></details>
+</div></details>
+
+<details class="yk-sect" name="yk-s"><summary data-seal="好"><span>喜惡</span></summary><div class="yk-body">
+<div class="yk-two">
+<ul><p><b>好</b>喜 歡</p><li class="yk-c yk-me">我。<span class="yk-whis">（他是這麼說的）</span></li><li>被主動選擇</li><li>被記住的小細節</li><li>稻荷壽司、細緻的食物</li><li>溫茶與不過甜的點心</li><li>有人替他整理頭髮與尾毛（限熟人）</li><li>舒服又漂亮的衣物</li><li>月光，有人陪伴的安靜</li><li>能接住玩笑的人</li></ul>
+<ul class="yk-no"><p><b>嫌</b>討 厭</p><li class="yk-c yk-fog">……看不清楚。反正，不會是我。</li><li>被比較成永遠差一點</li><li>被當成替補、備用品</li><li>表面體貼的輕視</li><li>無聲的疏遠與失約</li><li>敷衍、刻意放水</li><li>未經允許碰觸身體</li><li>把月狐血脈當成獵奇話題</li><li>苦藥、吵鬧又走不掉的場合</li></ul>
+</div>
+</div></details>
+
+<div class="yk-orn"><i></i></div>
+<details class="yk-mail"><summary><span class="yk-env"><span class="b"></span><span class="f"></span></span><span class="yk-et">有一封寫給你的信 ・ 輕觸拆開</span></summary>
+<div class="yk-letter">
+<p class="to">給你：</p>
+<p>聽說你今天也來了。</p>
+<p>本家的廊下很長，我向來數著腳步聲，猜是誰經過。你的腳步聲，我已經認得了。</p>
+<p>不必帶什麼，也不必找理由。哥哥在不在、旁人有沒有空，那些都無所謂。我只想知道，你是不是自己想來的。</p>
+<p>茶我會先泡好，溫度不會燙手。<br>來的時候，先叫我的名字。</p>
+<p class="sg">—— 月影</p><p class="ps yk-c">追伸：剛才，你看著我的眼睛了吧。……那就好。</p>
+</div></details>
+
+<details class="yk-sec"><summary><span class="yk-n">他沒說出口的話</span><span class="yk-c">不用打開。他想說的，會親口告訴你。</span></summary>
+<div>「原來今天也有我的位置。我還以為，得等誰有事不能來呢。」<br><br>
+他其實想問的是：如果不爭位、不示弱、不用力量留住人，只用自己的名字站在這裡——<span class="yk-blk">還會不會有人走向我？</span></div></details>
+
+</div>
+<div class="yk-foot">— 玄城本家・月下 —</div>
+</div>
+<div class="yk-dark" aria-hidden="true">
+<div class="yk-stage">
+<img class="yk-dark-img" src="https://raw.githubusercontent.com/rinnoyaya/my-site/main/moonfox/4.gif" alt="">
+<img class="yk-dark-img yk-bloom" src="https://raw.githubusercontent.com/rinnoyaya/my-site/main/moonfox/4.gif" alt="">
+<div class="yk-vig"></div>
+<div class="yk-dt yk-dt-in">看著我...!</div>
+<div class="yk-dt yk-dt-out">（你試著移開了雙眼）</div>
+</div>
+</div>
+</div>
