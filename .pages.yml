@@ -460,6 +460,22 @@ content:
       label: 詳細介紹
       type: text
       description: 建議用寫作小幫手寫（在網站上打開這一篇 → 右下角「編輯」→ 用小幫手編輯），寫好按「複製全部」再貼到這裡。空一行是新段落
+    - name: introHtml
+      label: 互動介紹頁（HTML 檔案位置）
+      type: string
+      description: 選填。把做好的互動介紹 HTML 檔放進網站資料夾後，在這裡填它的位置，例如 /moonfox/intro.html。會直接顯示在角色頁裡
+      pattern:
+        regex: ^(|/[^/\s]\S*\.html)$
+        message: 請填 / 開頭、.html 結尾的位置，例如 /moonfox/intro.html
+    - name: introPlace
+      label: 互動介紹放在哪
+      type: select
+      description: 留空是「介紹文字上面」
+      options:
+        values:
+        - 介紹文字上面
+        - 介紹文字下面
+        - 取代介紹文字
     - name: refs
       label: 設定圖
       type: object
