@@ -273,6 +273,8 @@ main{max-width:1040px;margin:0 auto;padding:28px 20px 64px}
 .profile{display:grid;grid-template-columns:4.5em 1fr;gap:6px 14px;margin:12px 0 0;font-size:15px}
 .profile dt{color:var(--muted)}
 .profile dd{margin:0}
+.char-intro{margin:6px 0 34px}
+.char-intro[aria-busy]{min-height:200px}
 .bio{max-width:680px;font-family:var(--f-read);font-size:17px;line-height:1.95}
 .bio p{margin:0 0 1em}
 @media (max-width:560px){.char-hero{grid-template-columns:1fr}.char-hero .art{width:120px;height:120px}}
@@ -1264,7 +1266,7 @@ function newDays(){const v=SITE.newDays;if(v===undefined||v===null||v==="")retur
 function isNew(x){const d=newDays();if(!d||!x||!x.date)return false;const t=Date.parse(String(x.date).slice(0,10)+"T00:00:00+08:00");if(isNaN(t))return false;const age=Date.now()-t;return age>-864e5&&age<d*864e5;}
 const newBadge=x=>isNew(x)?`<span class="new-badge" title="最近更新">NEW</span>`:"";
 
-const SITE_VERSION="2026-11-26 v1.36";
+const SITE_VERSION="2026-11-26 v1.37";
 const BROKEN=[];
 /* 解開建置時打包過的設定檔（data/eggs.dat） */
 function unpk(t){try{const b=atob(t.trim()),u=new Uint8Array(b.length);let x=0x5b1d9e47;for(let i=0;i<b.length;i++){x=(Math.imul(x,1664525)+1013904223)>>>0;u[i]=b.charCodeAt(i)^(x>>>24);}return new TextDecoder().decode(u);}catch(e){return "";}}
@@ -1643,7 +1645,8 @@ function renderCharPage(n){
       <div style="color:var(--lamp);font-size:14px">${esc(h.role)}</div><h1>${esc(n)}</h1>
       <div class="share-row">${shareButtons(n)}</div>
       <dl class="profile">${(h.profile||[]).map(p=>`<dt>${esc(p.label)}</dt><dd>${inline(p.value)}</dd>`).join("")}</dl></div></div>
-    <div class="bio rich">${blocks(h.bio).join("")}</div>
+    ${(()=>{const iu=introUrl(h.introHtml),ip=String(h.introPlace||"").trim(),bio=`<div class="bio rich">${blocks(h.bio).join("")}</div>`,ib=iu?`<div class="char-intro" id="charIntro" aria-busy="true"></div>`:"";
+      return !iu?bio:ip==="取代介紹文字"?ib:ip==="介紹文字下面"?bio+ib:ib+bio;})()}
     ${refs.length?`<div class="sec"><h2>設定圖</h2></div><div class="grid" id="charRefs">${refs.map((r,i)=>`<button type="button" class="piece${r.size==="加大"?" wide":""}" data-ref="${i}"><div class="art">${picT(r.src,"ref-"+n+i,r.caption)}</div>${r.caption?`<div class="cap"><b>${esc(r.caption)}</b></div>`:""}</button>`).join("")}</div>`:""}
     <div class="sec"><h2>委託圖</h2><a href="#commissions">全部委託圖</a></div>
     ${cm.length?`<div class="grid" id="charComm">${cm.map(commCard).join("")}</div>`:`<p style="color:var(--muted)">還沒有這個角色的委託圖。</p>`}
@@ -1652,9 +1655,32 @@ function renderCharPage(n){
     ${ap.length?`<div class="sec"><h2>主線出場章節</h2></div><ul class="chlist">${ap.map(c=>`<li><a href="#read-${enc(chId(c))}"><span>${esc(c.series)}・${esc(c.title)}${badge(c)}${newBadge(c)}</span><small>${esc(c.date)}</small></a></li>`).join("")}</ul>`:""}
     ${nt.length?`<div class="sec"><h2>相關設定與筆記</h2></div><div class="nlist">${nt.map(noteCard).join("")}</div>`:""}`;
   glossify($("#charPage .bio"));
+  if(introUrl(h.introHtml))loadIntro(introUrl(h.introHtml));
   const g=$("#charComm"); if(g)bindComm(g);
   const rg=$("#charRefs"); if(rg)rg.querySelectorAll("[data-ref]").forEach(b=>b.onclick=()=>{const r=refs[+b.dataset.ref];openLb(pic(r.src,"ref",r.caption),r.caption||h.name+" 設定圖","",`<span class="tag story">${esc(h.name)}</span>`);});
 }
+
+/* 角色的互動介紹頁：把網站資料夾裡的 HTML 片段直接放進角色頁（只接受本站的 .html 檔） */
+const INTRO_CACHE={};
+function introUrl(u){u=String(u||"").trim();return /^\/(?!\/)\S*\.html$/i.test(u)?u:"";}
+function introClean(html){
+  const t=document.createElement("template");t.innerHTML=html;
+  t.content.querySelectorAll("script,iframe,frame,object,embed,link,meta,base,form,title,noscript").forEach(e=>e.remove());
+  t.content.querySelectorAll("*").forEach(el=>{
+    for(const a of [...el.attributes]){const n=a.name.toLowerCase(),v=a.value.replace(/\s+/g,"").toLowerCase();
+      if(n.startsWith("on")||(/^(href|src|srcset|xlink:href|action|formaction|poster)$/.test(n)&&/^(javascript|vbscript|data:text)/.test(v)))el.removeAttribute(a.name);}
+    for(const k of ["src","href"]){const v=el.getAttribute(k);if(v&&/^https:\/\/raw\.githubusercontent\.com\/rinnoyaya\/my-site\/main\//.test(v))el.setAttribute(k,v.replace(/^https:\/\/raw\.githubusercontent\.com\/rinnoyaya\/my-site\/main\//,"/"));}
+    if(el.tagName==="IMG"&&!el.hasAttribute("decoding"))el.setAttribute("decoding","async");
+    if(el.tagName==="A"&&/^https?:/i.test(el.getAttribute("href")||"")){el.target="_blank";el.rel="noopener";}
+  });
+  return t.content;
+}
+async function loadIntro(u){const box=$("#charIntro");if(!box)return;
+  try{let html=INTRO_CACHE[u];
+    if(html==null){const r=await fetch(u,{cache:"no-cache"});if(!r.ok)throw new Error(r.status);html=await r.text();INTRO_CACHE[u]=html;}
+    if($("#charIntro")!==box)return; /* 讀取時已經換到別頁 */
+    box.replaceChildren(introClean(html));box.removeAttribute("aria-busy");
+  }catch(e){if($("#charIntro")===box)box.remove();}}
 
 /* ---------- 委託圖 ---------- */
 let curChar="all";
