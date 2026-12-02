@@ -1,15 +1,17 @@
 {
   "title": "小動物喝ㄋㄟㄋㄟ",
+  "imageUrl": "https://img.obsidianfirelight.com/commissions/3-20261116-210931-93.png",
   "artist": "瓔",
   "date": "2026-11-06",
   "type": "Q版",
   "characters": [
     "玄城凜夜",
-    "艾蕾諾雅"
+    "艾蕾諾雅",
+    "玄城月影"
   ],
+  "variantUrls": "https://img.obsidianfirelight.com/commissions/11-20261116-210925-63.png\nhttps://img.obsidianfirelight.com/commissions/2-20261116-210930-91.png\nhttps://img.obsidianfirelight.com/commissions/5-20261116-210926-69.png",
+  "variants": [],
   "adult": false,
   "imageSize": "一般",
-  "hidden": false,
-  "imageUrl": "https://img.obsidianfirelight.com/commissions/3-20261116-210931-93.png",
-  "variantUrls": "https://img.obsidianfirelight.com/commissions/11-20261116-210925-63.png\nhttps://img.obsidianfirelight.com/commissions/2-20261116-210930-91.png\nhttps://img.obsidianfirelight.com/commissions/5-20261116-210926-69.png"
+  "hidden": false
 }
