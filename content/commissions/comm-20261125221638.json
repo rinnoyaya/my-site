@@ -1,11 +1,15 @@
 {
   "title": "月影生日賀圖",
+  "imageUrl": "https://img.obsidianfirelight.com/commissions/1-20261116-210926-67.png",
   "artist": "瓔",
   "date": "2026-11-06",
   "type": "Q版",
+  "characters": [
+    "玄城月影"
+  ],
   "description": "朋友繪製",
+  "variants": [],
   "adult": false,
   "imageSize": "一般",
-  "hidden": false,
-  "imageUrl": "https://img.obsidianfirelight.com/commissions/1-20261116-210926-67.png"
+  "hidden": false
 }
