@@ -3,7 +3,7 @@
 .nl{--bg:#020705;--g:#7dffb0;--gd:#3d8a5f;--ln:#163525;--tx:#b9f5cf;--red:#ff5c5c;--ice:#8fdcff;--fire:#ff8a3d;--glow:rgba(125,255,176,.35);
 max-width:640px;margin:0 auto;padding:0 0 46px;background:radial-gradient(ellipse at 50% 30%,#06140d,var(--bg) 70%);color:var(--tx);
 font-family:"Courier New",ui-monospace,"Noto Sans Mono CJK TC","Noto Sans TC","PingFang TC","Microsoft JhengHei",monospace;font-size:14.5px;line-height:1.85;
-border-radius:16px;border:1px solid var(--ln);overflow:hidden;box-sizing:border-box;position:relative;isolation:isolate;text-shadow:0 0 5px var(--glow);
+border-radius:16px;border:1px solid var(--ln);overflow:hidden;overflow:clip;box-sizing:border-box;position:relative;isolation:isolate;text-shadow:0 0 5px var(--glow);
 box-shadow:inset 0 0 60px rgba(0,0,0,.8),0 10px 34px rgba(0,0,0,.55);transition:background .8s,color .8s,border-color .8s}
 .nl *{box-sizing:border-box}
 .nl:before{content:"";position:absolute;inset:0;z-index:5;pointer-events:none;background:repeating-linear-gradient(transparent 0 2px,rgba(0,0,0,.3) 2px 3px)}
@@ -229,6 +229,144 @@ transform:rotate(-1.2deg);animation:nl-unfold .9s .2s ease both;font-family:"Not
 .nl:has(.nl-now[open]) .nl-grid .r,.nl:has(.nl-now[open]) .nl-log li.x>b,.nl:has(.nl-now[open]) .nl-log li.x>span{color:var(--g);text-shadow:0 0 6px var(--glow)}
 .nl:has(.nl-now[open]) .nl-sec,.nl:has(.nl-now[open]) .nl-sheet{animation:nl-boot .9s ease}
 
+
+/* ===== 生命監測儀（停在畫面下方） ===== */
+.nl-vit{position:sticky;bottom:10px;z-index:7;display:flex;align-items:center;gap:12px;margin:22px 0 0;padding:6px 12px;border:1px solid var(--gd);background:rgba(2,8,5,.92);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);font-size:12px;box-shadow:0 0 14px rgba(0,0,0,.6)}
+.nl:has(.nl-now[open]) .nl-vit{background:rgba(12,7,3,.92)}
+.vt-l{font-size:10px;letter-spacing:.2em;color:var(--gd)}
+.vt-ecg{position:relative;flex:1;height:30px;overflow:hidden;min-width:60px}
+.ecg{position:absolute;left:0;top:0;height:100%;width:200%;animation:vt-run 2.4s linear infinite}
+.ecg path{fill:none;stroke:var(--g);stroke-width:1.6;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 3px var(--g))}
+.e-calm{display:none;animation-duration:4.2s}
+.vt-heart{position:absolute;right:6px;top:50%;margin-top:-11px;font-style:normal;font-size:18px;line-height:22px;color:#ff6b8a;text-shadow:0 0 8px #ff6b8a;display:none;animation:vt-beat .66s ease-in-out infinite}
+.vt-n{display:flex;flex-direction:column;align-items:flex-end;line-height:1.15;min-width:58px}
+.vt-n small{font-size:9.5px;letter-spacing:.2em;color:var(--gd)}
+.vt-n>b,.odo{font-size:17px;font-weight:bold;color:var(--g)}
+.odo{display:inline-block;height:1.15em;overflow:hidden;vertical-align:top}
+.odo>span{display:flex;flex-direction:column;animation:vt-odo 5s steps(1) infinite}
+.odo b{display:block;height:1.15em;line-height:1.15em}
+.b-fear>span{animation:vt-odo5 3s steps(1) infinite}
+.b-calm>span{animation:vt-odo4 6s steps(1) infinite}
+.b-calm,.b-alarm,.b-love,.t-ice,.t-fire{display:none!important}
+@keyframes vt-run{to{transform:translateX(-50%)}}
+@keyframes vt-beat{0%,100%{transform:scale(1)}30%{transform:scale(1.35)}}
+@keyframes vt-odo5{0%{transform:translateY(0)}20%{transform:translateY(-1.15em)}40%{transform:translateY(-2.3em)}60%{transform:translateY(-3.45em)}80%{transform:translateY(-4.6em)}}
+@keyframes vt-odo4{0%{transform:translateY(0)}25%{transform:translateY(-1.15em)}50%{transform:translateY(-2.3em)}75%{transform:translateY(-3.45em)}}
+@keyframes vt-alarm{50%{opacity:.25}}
+/* 翻頁後：心跳平穩 */
+.nl:has(.nl-now[open]) .e-fear{display:none}
+.nl:has(.nl-now[open]) .e-calm{display:block}
+.nl:has(.nl-now[open]) .b-fear{display:none!important}
+.nl:has(.nl-now[open]) .b-calm{display:inline-block!important}
+/* 拿出針筒：心跳 180 警報 */
+.nl:has(.c-needle[open]) .ecg{animation-duration:.9s}
+.nl:has(.c-needle[open]) .ecg path{stroke:var(--red);filter:drop-shadow(0 0 3px var(--red))}
+.nl:has(.c-needle[open]) .e-calm{display:none}.nl:has(.c-needle[open]) .e-fear{display:block}
+.nl:has(.c-needle[open]) .b-fear,.nl:has(.c-needle[open]) .b-calm{display:none!important}
+.nl:has(.c-needle[open]) .b-alarm{display:block!important;color:var(--red);animation:vt-alarm .5s steps(1) infinite}
+.nl:has(.c-needle[open]) .nl-vit{border-color:var(--red);box-shadow:0 0 18px rgba(255,92,92,.45)}
+/* 翻頁後叫她的名字：心電圖跳出愛心 */
+.nl:has(.nl-now[open]):has(.c-name[open]) .vt-heart{display:block}
+.nl:has(.nl-now[open]):has(.c-name[open]) .b-calm{display:none!important}
+.nl:has(.nl-now[open]):has(.c-name[open]) .b-love{display:block!important;color:#ff8aa2}
+/* 冰／火：體溫 */
+.nl:has(.t-ice[open]) .t-def,.nl:has(.c-needle[open]) .t-def{display:none}
+.nl:has(.t-ice[open]) .t-ice,.nl:has(.c-needle[open]) .t-ice{display:block!important;color:var(--ice)}
+.nl:has(.t-fire[open]) .t-def,.nl:has(.c-coat[open]) .t-def{display:none}
+.nl:has(.t-fire[open]) .t-fire,.nl:has(.c-coat[open]) .t-fire{display:block!important;color:var(--fire)}
+
+/* ===== 夜間錄音解碼 ===== */
+.nl-dec{margin-top:12px;border:1px dashed var(--gd)}
+.nl-dec>summary{padding:7px 12px;font-size:13.5px;color:var(--g)}
+.nl-dec[open]>summary{border-bottom:1px dashed var(--ln)}
+.dec{padding:10px 12px 12px}
+.dec-wave{display:flex;align-items:center;gap:3px;height:34px}
+.dec-wave i{flex:1;height:30%;background:var(--g);box-shadow:0 0 4px var(--glow);animation:dec-w .5s ease-in-out infinite alternate}
+.dec-wave i:nth-child(3n){animation-duration:.37s;height:60%}.dec-wave i:nth-child(4n+1){animation-duration:.62s;height:15%}.dec-wave i:nth-child(5n+2){animation-duration:.45s;height:85%}.dec-wave i:nth-child(7n){animation-duration:.29s}
+.nl-dec[open] .dec-wave i{animation-iteration-count:12}
+@keyframes dec-w{to{transform:scaleY(.25)}}
+.dec-bar{height:6px;margin:8px 0 4px;border:1px solid var(--ln)}
+.dec-bar i{display:block;height:100%;width:0;background:var(--g);box-shadow:0 0 6px var(--glow)}
+.nl-dec[open] .dec-bar i{animation:dec-p 2.2s steps(22) forwards}
+@keyframes dec-p{to{width:100%}}
+.dec-st{font-size:11px;letter-spacing:.15em;color:var(--gd)}
+.dec-st .s2{display:none}
+.nl-dec[open] .dec-st .s1{animation:dec-hide 2.2s steps(1) forwards}
+.nl-dec[open] .dec-st .s2{display:inline;opacity:0;animation:dec-show .3s 2.2s forwards}
+@keyframes dec-hide{to{display:none;visibility:hidden}}
+@keyframes dec-show{to{opacity:1}}
+.dec-out{margin-top:8px;padding:8px 10px;border-left:2px solid var(--g);font-size:15px;color:var(--g);opacity:0}
+.dec-out small{font-size:11px;color:var(--gd)}
+.nl-dec[open] .dec-out{animation:dec-show .6s 2.3s forwards}
+
+/* ===== 黑條（全部點開會被發現） ===== */
+.nl-rd{display:inline}
+.nl-rd>summary{display:inline;background:var(--g);color:transparent;padding:0 2px;text-shadow:none;box-shadow:0 0 8px var(--glow);transition:.3s;cursor:pointer}
+.nl-rd>summary:hover{opacity:.8}
+.nl-rd[open]>summary{background:transparent;color:var(--red);box-shadow:none;text-shadow:0 0 6px rgba(255,92,92,.5)}
+.nl-online{display:none;margin:10px 0 0;font-size:12px;color:var(--red);letter-spacing:.05em;animation:nl-blink 1.4s steps(1) infinite}
+.nl:has(.r1[open]):has(.r2[open]):has(.r3[open]):has(.r4[open]) .nl-online{display:block}
+.nl-watch{position:fixed;inset:0;z-index:9998;pointer-events:none;display:flex;flex-direction:column;justify-content:center;padding:0 12%;gap:4px;
+background:radial-gradient(ellipse at center,rgba(40,0,0,.55),rgba(0,0,0,.92));color:#ff6b6b;font-family:"Courier New",ui-monospace,monospace;font-size:15px;text-shadow:0 0 8px rgba(255,60,60,.7);opacity:0;visibility:hidden}
+.nl-watch p{margin:0;opacity:0}
+.nl-watch .big{margin-top:18px;font-size:26px;letter-spacing:.15em;color:#ffd0d0;text-align:center}
+.nl:has(.r1[open]):has(.r2[open]):has(.r3[open]):has(.r4[open]) .nl-watch{animation:nl-wt 5.2s ease forwards}
+.nl:has(.r1[open]):has(.r2[open]):has(.r3[open]):has(.r4[open]) .nl-watch p{animation:dec-show .2s forwards}
+.nl:has(.r1[open]):has(.r2[open]):has(.r3[open]):has(.r4[open]) .nl-watch p:nth-child(2){animation-delay:.5s}
+.nl:has(.r1[open]):has(.r2[open]):has(.r3[open]):has(.r4[open]) .nl-watch p:nth-child(3){animation-delay:1s}
+.nl:has(.r1[open]):has(.r2[open]):has(.r3[open]):has(.r4[open]) .nl-watch p:nth-child(4){animation:dec-show .4s 1.8s forwards,wt-glitch .15s 1.8s steps(2) 6}
+.nl:has(.r1[open]):has(.r2[open]):has(.r3[open]):has(.r4[open]) .nl-file{animation:wt-file 1.2s steps(2)}
+@keyframes nl-wt{0%{opacity:0;visibility:visible}6%,82%{opacity:1}100%{opacity:0;visibility:hidden}}
+@keyframes wt-glitch{50%{transform:translateX(-4px);text-shadow:3px 0 #00e5ff,-3px 0 #ff2a2a}}
+@keyframes wt-file{50%{filter:hue-rotate(-90deg) saturate(3)}}
+
+/* ===== 收容事故紀錄 ===== */
+.nl-replay{font-size:13.5px}
+.nl-replay details>summary{display:block;padding:3px 0;animation:nl-type .45s ease both}
+.nl-replay details>summary b{color:var(--gd);font-weight:normal;margin-right:8px}
+.nl-replay details[open]>summary{pointer-events:none}
+.nl-replay details:not([open])>summary:after{content:" █";animation:nl-blink 1s steps(1) infinite}
+.nl-replay .w{color:var(--red);text-shadow:0 0 6px rgba(255,92,92,.5)}
+.rp-end{padding:3px 0;color:var(--red);animation:nl-type .45s ease both}
+.rp-end b{font-weight:normal;margin-right:8px}
+.nl:has(.nl-now[open]) .rp-end{color:var(--g)}
+
+/* ===== 終端機指令 ===== */
+.nl-cli{margin-top:16px;padding:10px 12px 12px;border:1px solid var(--ln);background:rgba(0,0,0,.25)}
+.cli-h{font-size:12.5px;color:var(--gd);margin-bottom:4px}
+.cli-h span{font-size:11px}
+.cmd>summary{display:block;padding:3px 0;font-size:14px;color:var(--tx)}
+.cmd>summary:before{content:"$ ";color:var(--gd)}
+.cmd>summary:hover{color:var(--g)}
+.cmd[open]>summary{color:var(--g)}
+.cmd .out{padding:2px 0 8px 16px;font-size:13.5px;color:var(--g);animation:nl-type .35s ease both;overflow-wrap:anywhere}
+.cmd .w{color:var(--red)}
+/* 密碼鎖 */
+.nl-lock{position:relative;height:262px;margin-top:6px}
+.kp{position:absolute;inset:0;padding:12px;border:1px solid var(--gd);background:var(--bg)}
+.kp-h{font-size:13px;color:var(--gd)}
+.kp-h b{color:var(--g);letter-spacing:.3em;font-size:17px}
+.kp-g{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:10px}
+.k>summary{display:flex;align-items:center;justify-content:center;height:46px;border:1px solid var(--ln);font-size:18px;font-weight:bold;color:var(--g);transition:.12s}
+.k>summary:hover{border-color:var(--g);background:rgba(125,255,176,.07)}
+.k>summary:active{background:var(--g);color:var(--bg)}
+.kp-err{position:absolute;left:12px;right:12px;bottom:34px;text-align:center;color:var(--red);font-size:13px;letter-spacing:.15em;animation:wt-glitch .15s steps(2) 4}
+.kp-hint{position:absolute;left:12px;right:12px;bottom:10px;font-size:11px;color:var(--gd);text-align:center}
+.kp-yes{margin-top:44px;text-align:center;font-size:24px;font-weight:bold;letter-spacing:.2em;color:var(--g);text-shadow:0 0 12px var(--glow);animation:nl-boot .8s ease}
+.kp-yes small{display:block;font-size:12px;letter-spacing:.1em;color:var(--gd);font-weight:normal;margin-top:8px}
+.nl-cls{display:none;margin-top:12px;padding:12px;border:1px solid var(--g);animation:nl-boot .8s ease}
+.nl:has(.k4ok[open]) .nl-cls{display:block}
+.cls-h{font-size:12px;color:var(--gd);margin-bottom:6px}
+.cls-note{margin:12px 0 0;font-size:14px;color:var(--g)}
+
+@media(max-width:480px){
+.nl-vit{gap:8px;padding:5px 8px;bottom:68px}
+.vt-l{display:none}
+.vt-n{min-width:48px}.vt-n>b,.odo{font-size:15px}
+.k>summary{height:42px}
+.nl-watch{padding:0 8%;font-size:13px}.nl-watch .big{font-size:21px}
+}
+
 /* ===== 手機版 ===== */
 @media(max-width:480px){
 .nl{font-size:13.5px;border-radius:12px}
@@ -320,18 +458,27 @@ transform:rotate(-1.2deg);animation:nl-unfold .9s .2s ease both;font-family:"Not
 <li><b>第33天</b><span>半夜聽見她在說話，是在叫我的名字</span></li>
 <li class="x"><b>今天</b><span>她睡著了，尾巴捲在我手上，沒辦法寫字，就寫到這裡</span></li>
 </ul>
+<details class="nl-dec"><summary>▶ 解碼 D-033 夜間錄音</summary><div class="dec">
+<div class="dec-wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="dec-bar"><i></i></div>
+<div class="dec-st"><span class="s1">解碼中……</span><span class="s2">解碼完成</span></div>
+<div class="dec-out">
+<span class="nl-p">「……██……出去……██……」<br><small>可辨識率 31%　判定：無意義發聲，不予處理</small></span>
+<span class="nl-n">「……凜夜……你還在嗎……」<br><small>可辨識率 100%　（我聽了很多次。——凜夜）</small></span>
+</div>
+</div></details>
 </div></details>
 
 <!-- ③ 能力測試 -->
 <details class="nl-sec" name="nl-s"><summary><b class="m">03</b><span>能力測試</span></summary><div class="nl-body">
 <p class="nl-small"><span class="nl-p">選擇測試項目，測試期間請勿離開觀察室</span><span class="nl-n">選一個試試看</span></p>
 <div class="nl-btns">
-<details class="nl-opt nl-ok-ice" name="nl-t"><summary>❄ 冰屬性測試</summary><div class="nl-res">
+<details class="nl-opt nl-ok-ice t-ice" name="nl-t"><summary>❄ 冰屬性測試</summary><div class="nl-res">
 <span class="m">TEST RESULT</span>
 <span class="nl-p">瞬間使周圍三公尺結冰，觀測儀器全數失效<br>備註：冰結發生時，實驗體正在發抖</span>
 <span class="nl-n">夏天會把凜夜的咖啡變成冰咖啡，沒問過他要不要</span>
 </div></details>
-<details class="nl-opt f nl-ok-fire" name="nl-t"><summary>🔥 火屬性測試</summary><div class="nl-res">
+<details class="nl-opt f nl-ok-fire t-fire" name="nl-t"><summary>🔥 火屬性測試</summary><div class="nl-res">
 <span class="m">TEST RESULT</span>
 <span class="nl-p">火焰溫度超出量測上限，<br>備註：實驗體本身未受傷，研究員有</span>
 <span class="nl-n">冬天的被窩由她負責，凜夜說這是她最有用的能力，她生氣了</span>
@@ -351,15 +498,15 @@ transform:rotate(-1.2deg);animation:nl-unfold .9s .2s ease both;font-family:"Not
 <span class="nl-p">實驗體後退至收容室角落，周圍溫度下降 15℃</span>
 <span class="nl-n">她盯著你的手想了一下，把頭靠過來<q>……只准一下</q></span>
 </div></details>
-<details class="nl-opt nl-ok-ice" name="nl-a"><summary>拿出針筒</summary><div class="nl-res">
+<details class="nl-opt nl-ok-ice c-needle" name="nl-a"><summary>拿出針筒</summary><div class="nl-res">
 <span class="nl-p" style="color:#ff8a8a">警報，收容室全面冰結</span>
 <span class="nl-n"><q>不要。</q>整個房間瞬間結霜，看來這件事到現在都沒變</span>
 </div></details>
-<details class="nl-opt f nl-ok-fire" name="nl-a"><summary>穿著白袍靠近</summary><div class="nl-res">
+<details class="nl-opt f nl-ok-fire c-coat" name="nl-a"><summary>穿著白袍靠近</summary><div class="nl-res">
 <span class="nl-p" style="color:#ff8a8a">警報，觀察窗破裂，請所有人員立即撤離</span>
 <span class="nl-n">她盯著白袍看了很久<q>……你不是他們的人吧</q>袖口有點焦了</span>
 </div></details>
-<details class="nl-opt" name="nl-a"><summary>叫她「諾雅」</summary><div class="nl-res">
+<details class="nl-opt c-name" name="nl-a"><summary>叫她「諾雅」</summary><div class="nl-res">
 <span class="nl-p">無反應（實驗體無登錄名稱）</span>
 <span class="nl-n">她的耳朵動了一下<q>嗯？</q>她會回應這個名字</span>
 </div></details>
@@ -368,11 +515,52 @@ transform:rotate(-1.2deg);animation:nl-unfold .9s .2s ease both;font-family:"Not
 
 <!-- ⑤ 研究員備註 -->
 <details class="nl-sec" name="nl-s"><summary><b class="m">05</b><span><span class="nl-p">研究員備註</span><span class="nl-n">被劃掉的備註</span></span></summary><div class="nl-body">
-<p class="nl-small">（點一下或按住黑條，可以看到底下的字）</p>
-<p style="margin:0">實驗體並非無法溝通<span class="nl-blk" tabindex="0">她只是不相信任何人</span><br>
-建議停止<span class="nl-blk" tabindex="0">採樣與一切會讓她疼痛的測試</span>，改以<span class="nl-blk" tabindex="0">長期陪伴</span>的方式觀察<br>
-此建議<span style="color:#ff8a8a">已駁回</span>。<span class="nl-blk" tabindex="0">我很抱歉</span></p>
+<p class="nl-small">（點一下黑條，可以看到底下的字）</p>
+<p style="margin:0">實驗體並非無法溝通<details class="nl-rd r1"><summary>她只是不相信任何人</summary></details><br>
+建議停止<details class="nl-rd r2"><summary>採樣與一切會讓她疼痛的測試</summary></details>，改以<details class="nl-rd r3"><summary>長期陪伴</summary></details>的方式觀察<br>
+此建議<span style="color:#ff8a8a">已駁回</span>。<details class="nl-rd r4"><summary>我很抱歉</summary></details></p>
+<p class="nl-online">● 系統管理員 已連線　<span class="nl-p">正在監看此檔案</span><span class="nl-n">……還在看？</span></p>
 </div></details>
+
+<!-- ⑥ 收容事故紀錄（逃走那一晚） -->
+<details class="nl-sec" name="nl-s"><summary><b class="m">06</b><span>收容事故紀錄</span></summary><div class="nl-body">
+<p class="nl-small">監控系統自動紀錄。點一下播放下一行</p>
+<div class="nl-replay">
+<details><summary><b>23:41:07</b> 收容室 B-2 溫度急降（-41℃）</summary>
+<details><summary><b>23:41:39</b> 溫度急升（+620℃），灑水系統失效</summary>
+<details><summary><b>23:42:02</b> 第一道隔離門 損毀</summary>
+<details><summary><b>23:42:15</b> 監視器 01–08 訊號中斷</summary>
+<details><summary class="w"><b>23:42:51</b> 監視器 09 最後畫面：門外有一道人影</summary>
+<div class="rp-end"><span class="nl-p"><b>██:██:██</b> 實驗體逃離。本紀錄封存</span><span class="nl-n">（之後發生的事，她說還不想告訴別人）</span></div>
+</details></details></details></details></details>
+</div>
+</div></details>
+
+<!-- 終端機指令 -->
+<div class="nl-cli">
+<div class="cli-h">guest@archive:~$ <span>（點指令執行）</span></div>
+<details class="cmd"><summary>help</summary><div class="out">可用指令：whoami　ls　ping noa　sudo　rm FI-02　cd classified</div></details>
+<details class="cmd"><summary>whoami</summary><div class="out"><span class="nl-p">guest（訪客權限）</span><span class="nl-n">訪客。……還是說，你是來找她的？</span></div></details>
+<details class="cmd"><summary>ls</summary><div class="out">basic.log　observe.log　test.log　contact.log　note.log　incident.log　<span class="w">classified/ 🔒</span><span class="nl-n">　snacks.txt ←新增</span></div></details>
+<details class="cmd"><summary>ping noa</summary><div class="out"><span class="nl-p">ping: noa: 找不到主機（無登錄名稱）</span><span class="nl-n">回應來自 黑曜石堡壘：「……幹嘛？」 time=1ms</span></div></details>
+<details class="cmd"><summary>sudo</summary><div class="out"><span class="nl-p w">權限不足。此事件將被回報</span><span class="nl-n">權限不足。這個系統只有一個管理員</span></div></details>
+<details class="cmd"><summary>rm FI-02</summary><div class="out"><span class="nl-p w">拒絕存取：封存檔案不可刪除</span><span class="nl-n">無法刪除。這份檔案已經被燒過一次了</span></div></details>
+<details class="cmd"><summary>cd classified</summary><div class="out">
+<div class="nl-lock"><div class="kp"><div class="kp-h">輸入密碼　<b>_ _ _ _</b></div><div class="kp-g"><details class="k k1ok" name="nl-k1"><summary>1</summary><div class="kp"><div class="kp-h">輸入密碼　<b>＊ _ _ _</b></div><div class="kp-g"><details class="k" name="nl-k2"><summary>1</summary><span class="kp-err">ACCESS DENIED　密碼錯誤</span></details><details class="k k2ok" name="nl-k2"><summary>2</summary><div class="kp"><div class="kp-h">輸入密碼　<b>＊ ＊ _ _</b></div><div class="kp-g"><details class="k" name="nl-k3"><summary>1</summary><span class="kp-err">ACCESS DENIED　密碼錯誤</span></details><details class="k k3ok" name="nl-k3"><summary>2</summary><div class="kp"><div class="kp-h">輸入密碼　<b>＊ ＊ ＊ _</b></div><div class="kp-g"><details class="k" name="nl-k4"><summary>1</summary><span class="kp-err">ACCESS DENIED　密碼錯誤</span></details><details class="k k4ok" name="nl-k4"><summary>2</summary><div class="kp kp-ok"><div class="kp-h">輸入密碼　<b>＊ ＊ ＊ ＊</b></div><div class="kp-yes">ACCESS GRANTED<small>/classified 已解鎖，往下看</small></div></div></details><details class="k" name="nl-k4"><summary>3</summary><span class="kp-err">ACCESS DENIED　密碼錯誤</span></details><details class="k" name="nl-k4"><summary>4</summary><span class="kp-err">ACCESS DENIED　密碼錯誤</span></details><details class="k" name="nl-k4"><summary>5</summary><span class="kp-err">ACCESS DENIED　密碼錯誤</span></details><details class="k" name="nl-k4"><summary>6</summary><span class="kp-err">ACCESS DENIED　密碼錯誤</span></details><details class="k" name="nl-k4"><summary>7</summary><span class="kp-err">ACCESS DENIED　密碼錯誤</span></details><details class="k" name="nl-k4"><summary>8</summary><span class="kp-err">ACCESS DENIED　密碼錯誤</span></details><details class="k" name="nl-k4"><summary>9</summary><span class="kp-err">ACCESS DENIED　密碼錯誤</span></details><details class="k" name="nl-k4"><summary>0</summary><span class="kp-err">ACCESS DENIED　密碼錯誤</span></details></div><div class="kp-hint">提示：管理員最重要的日子（MMDD）</div></div></details><details class="k" name="nl-k3"><summary>3</summary><span class="kp-err">ACCESS DENIED　密碼錯誤</span></details><details class="k" name="nl-k3"><summary>4</summary><span class="kp-err">ACCESS DENIED　密碼錯誤</span></details><details class="k" name="nl-k3"><summary>5</summary><span class="kp-err">ACCESS DENIED　密碼錯誤</span></details><details class="k" name="nl-k3"><summary>6</summary><span class="kp-err">ACCESS DENIED　密碼錯誤</span></details><details class="k" name="nl-k3"><summary>7</summary><span class="kp-err">ACCESS DENIED　密碼錯誤</span></details><details class="k" name="nl-k3"><summary>8</summary><span class="kp-err">ACCESS DENIED　密碼錯誤</span></details><details class="k" name="nl-k3"><summary>9</summary><span class="kp-err">ACCESS DENIED　密碼錯誤</span></details><details class="k" name="nl-k3"><summary>0</summary><span class="kp-err">ACCESS DENIED　密碼錯誤</span></details></div><div class="kp-hint">提示：管理員最重要的日子（MMDD）</div></div></details><details class="k" name="nl-k2"><summary>3</summary><span class="kp-err">ACCESS DENIED　密碼錯誤</span></details><details class="k" name="nl-k2"><summary>4</summary><span class="kp-err">ACCESS DENIED　密碼錯誤</span></details><details class="k" name="nl-k2"><summary>5</summary><span class="kp-err">ACCESS DENIED　密碼錯誤</span></details><details class="k" name="nl-k2"><summary>6</summary><span class="kp-err">ACCESS DENIED　密碼錯誤</span></details><details class="k" name="nl-k2"><summary>7</summary><span class="kp-err">ACCESS DENIED　密碼錯誤</span></details><details class="k" name="nl-k2"><summary>8</summary><span class="kp-err">ACCESS DENIED　密碼錯誤</span></details><details class="k" name="nl-k2"><summary>9</summary><span class="kp-err">ACCESS DENIED　密碼錯誤</span></details><details class="k" name="nl-k2"><summary>0</summary><span class="kp-err">ACCESS DENIED　密碼錯誤</span></details></div><div class="kp-hint">提示：管理員最重要的日子（MMDD）</div></div></details><details class="k" name="nl-k1"><summary>2</summary><span class="kp-err">ACCESS DENIED　密碼錯誤</span></details><details class="k" name="nl-k1"><summary>3</summary><span class="kp-err">ACCESS DENIED　密碼錯誤</span></details><details class="k" name="nl-k1"><summary>4</summary><span class="kp-err">ACCESS DENIED　密碼錯誤</span></details><details class="k" name="nl-k1"><summary>5</summary><span class="kp-err">ACCESS DENIED　密碼錯誤</span></details><details class="k" name="nl-k1"><summary>6</summary><span class="kp-err">ACCESS DENIED　密碼錯誤</span></details><details class="k" name="nl-k1"><summary>7</summary><span class="kp-err">ACCESS DENIED　密碼錯誤</span></details><details class="k" name="nl-k1"><summary>8</summary><span class="kp-err">ACCESS DENIED　密碼錯誤</span></details><details class="k" name="nl-k1"><summary>9</summary><span class="kp-err">ACCESS DENIED　密碼錯誤</span></details><details class="k" name="nl-k1"><summary>0</summary><span class="kp-err">ACCESS DENIED　密碼錯誤</span></details></div><div class="kp-hint">提示：管理員最重要的日子（MMDD）</div></div></div>
+<div class="nl-cls">
+<div class="cls-h">/classified/request_0417.log</div>
+<dl class="nl-grid">
+<dt>委託單</dt><dd>#0417</dd>
+<dt>委託人</dt><dd>███ 生物研究所</dd>
+<dt>內容</dt><dd>回收逃脫實驗體 FI-02（須活體）</dd>
+<dt>報酬</dt><dd>███████</dd>
+<dt>受託人</dt><dd>玄城凜夜</dd>
+<dt>結果</dt><dd class="r">失敗　受託人回報：「找不到。」</dd>
+</dl>
+<p class="cls-note">（檔案最後，有一行手寫的字）<br>找到了。但我沒打算交給你們。</p>
+</div>
+</div></details>
+</div>
 
 <!-- 最後一頁 -->
 <details class="nl-now"><summary><span class="nl-p">翻到檔案最後一頁</span><span class="nl-n">把便條放回去</span></summary>
@@ -389,8 +577,17 @@ transform:rotate(-1.2deg);animation:nl-unfold .9s .2s ease both;font-family:"Not
 <div class="nl-cue">往上翻，檔案已經不一樣了 ▲</div>
 </details>
 
+<!-- 生命監測儀：跟著你的操作變化（一直停在畫面下方） -->
+<div class="nl-vit" aria-hidden="true">
+<span class="vt-l">VITAL</span>
+<span class="vt-ecg"><svg class="ecg e-fear" viewBox="0 0 400 40" preserveAspectRatio="none"><path d="M0 20 L4 19.2 L6 18.1 L8 19.6 L10 26.3 L12 3.4 L14 32.6 L16 18.4 L19 17.1 L22 20.2 L25 20 L29 19.1 L31 19.6 L33 19.9 L35 27.1 L37 2.9 L39 34.4 L41 18.9 L44 16.4 L47 22.2 L50 20 L54 20.1 L56 18.8 L58 20.5 L60 24.6 L62 3.8 L64 34.3 L66 19.4 L69 14.5 L72 22.2 L75 20 L79 19.9 L81 18.7 L83 21.2 L85 26.7 L87 4.3 L89 33.7 L91 21.0 L94 15.8 L97 22.4 L100 20 L104 21.2 L106 16.7 L108 18.8 L110 25.1 L112 4.5 L114 33.8 L116 20.4 L119 15.4 L122 21.0 L125 20 L129 19.6 L131 17.5 L133 20.3 L135 26.3 L137 4.3 L139 34.6 L141 21.4 L144 17.1 L147 22.6 L150 20 L154 20.5 L156 16.9 L158 21.2 L160 27.5 L162 4.3 L164 34.2 L166 20.7 L169 15.1 L172 22.1 L175 20 L179 20.2 L181 17.3 L183 18.6 L185 27.1 L187 4.6 L189 32.7 L191 21.0 L194 15.7 L197 19.9 L200 20"/><path transform="translate(200 0)" d="M0 20 L4 19.2 L6 18.1 L8 19.6 L10 26.3 L12 3.4 L14 32.6 L16 18.4 L19 17.1 L22 20.2 L25 20 L29 19.1 L31 19.6 L33 19.9 L35 27.1 L37 2.9 L39 34.4 L41 18.9 L44 16.4 L47 22.2 L50 20 L54 20.1 L56 18.8 L58 20.5 L60 24.6 L62 3.8 L64 34.3 L66 19.4 L69 14.5 L72 22.2 L75 20 L79 19.9 L81 18.7 L83 21.2 L85 26.7 L87 4.3 L89 33.7 L91 21.0 L94 15.8 L97 22.4 L100 20 L104 21.2 L106 16.7 L108 18.8 L110 25.1 L112 4.5 L114 33.8 L116 20.4 L119 15.4 L122 21.0 L125 20 L129 19.6 L131 17.5 L133 20.3 L135 26.3 L137 4.3 L139 34.6 L141 21.4 L144 17.1 L147 22.6 L150 20 L154 20.5 L156 16.9 L158 21.2 L160 27.5 L162 4.3 L164 34.2 L166 20.7 L169 15.1 L172 22.1 L175 20 L179 20.2 L181 17.3 L183 18.6 L185 27.1 L187 4.6 L189 32.7 L191 21.0 L194 15.7 L197 19.9 L200 20"/></svg><svg class="ecg e-calm" viewBox="0 0 400 40" preserveAspectRatio="none"><path d="M0 20 L14 20 L17 17 L20 20 L23 20 L25 25 L28 4 L31 31 L34 20 L40 20 L44 15 L48 20 L50 20 L64 20 L67 17 L70 20 L73 20 L75 25 L78 4 L81 31 L84 20 L90 20 L94 15 L98 20 L100 20 L114 20 L117 17 L120 20 L123 20 L125 25 L128 4 L131 31 L134 20 L140 20 L144 15 L148 20 L150 20 L164 20 L167 17 L170 20 L173 20 L175 25 L178 4 L181 31 L184 20 L190 20 L194 15 L198 20 L200 20"/><path transform="translate(200 0)" d="M0 20 L14 20 L17 17 L20 20 L23 20 L25 25 L28 4 L31 31 L34 20 L40 20 L44 15 L48 20 L50 20 L64 20 L67 17 L70 20 L73 20 L75 25 L78 4 L81 31 L84 20 L90 20 L94 15 L98 20 L100 20 L114 20 L117 17 L120 20 L123 20 L125 25 L128 4 L131 31 L134 20 L140 20 L144 15 L148 20 L150 20 L164 20 L167 17 L170 20 L173 20 L175 25 L178 4 L181 31 L184 20 L190 20 L194 15 L198 20 L200 20"/></svg><i class="vt-heart">♥</i></span>
+<span class="vt-n"><small>BPM</small><span class="odo b-fear"><span><b>138</b><b>146</b><b>131</b><b>152</b><b>140</b><b>138</b></span></span><span class="odo b-calm"><span><b>72</b><b>74</b><b>71</b><b>73</b><b>72</b></span></span><b class="b-alarm">180</b><b class="b-love">♥ 96</b></span>
+<span class="vt-n"><small>TEMP</small><b class="t-def"><span class="nl-p">36.4</span><span class="nl-n">36.8</span>℃</b><b class="t-ice">-12.7℃</b><b class="t-fire">61.3℃</b></span>
+</div>
+
 </div>
 <div class="nl-foot">— <span class="nl-p">FILE FI-02 ・ ARCHIVED</span><span class="nl-n">黑曜石堡壘 ・ 艾蕾諾雅</span> —</div>
 <div class="nl-fx nl-ice" aria-hidden="true"><i class="ic-flash"></i><i class="ic-glass"></i><i class="ic-rime"></i><svg viewBox="0 0 1000 1000" preserveAspectRatio="none"><path class="d2" pathLength="1" d="M0 0L25 35L47 73L74 106L105 137L139 162L170 193L200 224L234 250L272 272"/><path class="d2" pathLength="1" d="M1000 0L979 35L955 69L929 100L906 134L883 168L862 203L837 236L807 264L778 293"/><path class="d2" pathLength="1" d="M0 1000L18 959L37 919L55 878L75 838L98 800L126 766L156 733L185 698"/><path class="d2" pathLength="1" d="M1000 1000L975 962L952 923L926 886L903 847L886 806L874 762L856 720"/><path class="d2" pathLength="1" d="M500 0L504 43L505 86L506 130L505 173L510 216L514 259L517 302"/><path class="d2" pathLength="1" d="M500 1000L517 960L539 923L566 889L595 858L626 828L657 798L689 769"/><path class="d2" pathLength="1" d="M0 500L41 516L82 533L125 545L168 552L212 553L256 548L300 542"/><path class="d2" pathLength="1" d="M1000 500L955 493L911 485L868 471L825 457L784 437L744 417L703 397"/><path class="d2" pathLength="1" d="M220 0L236 38L254 76L274 112L288 151L304 190L314 230L328 269L347 306L363 344L384 380"/><path class="d2" pathLength="1" d="M780 1000L758 964L737 927L720 888L706 848L690 808L681 767L666 727L652 687L644 645"/><path class="d2" pathLength="1" d="M0 760L42 759L84 758L126 751L167 742L209 737L251 736L293 741L335 745"/><path class="d2" pathLength="1" d="M1000 260L963 243L925 231L887 216L850 200L814 181L779 160L742 144L708 123"/><path class="d1" pathLength="1" d="M74 106L116 105L158 99L200 93L241 81"/><path class="d1" pathLength="1" d="M170 193L213 198L256 199L299 203L342 211"/><path class="d1" pathLength="1" d="M234 250L242 295L255 338L274 379"/><path class="d1" pathLength="1" d="M979 35L994 73L1003 113L1018 151L1034 189"/><path class="d1" pathLength="1" d="M955 69L900 80L846 97"/><path class="d1" pathLength="1" d="M929 100L917 149L901 197L884 244"/><path class="d1" pathLength="1" d="M883 168L843 172L803 178L763 181"/><path class="d1" pathLength="1" d="M883 168L885 215L889 261L890 308"/><path class="d1" pathLength="1" d="M778 293L765 335L751 376L740 418"/><path class="d1" pathLength="1" d="M18 959L8 907L-3 855L-7 803"/><path class="d1" pathLength="1" d="M37 919L32 878L31 836L28 795"/><path class="d1" pathLength="1" d="M55 878L93 862L130 846L167 829"/><path class="d1" pathLength="1" d="M98 800L90 756L82 711L79 666"/><path class="d1" pathLength="1" d="M98 800L138 788L179 776L217 758"/><path class="d1" pathLength="1" d="M156 733L168 687L174 640L173 593"/><path class="d1" pathLength="1" d="M952 923L914 911L875 898L837 886"/><path class="d1" pathLength="1" d="M926 886L941 838L963 792"/><path class="d1" pathLength="1" d="M903 847L915 802L923 757L925 710"/><path class="d1" pathLength="1" d="M903 847L862 828L823 806"/><path class="d1" pathLength="1" d="M886 806L846 791L807 773L771 751"/><path class="d1" pathLength="1" d="M886 806L904 766L923 727"/><path class="d1" pathLength="1" d="M874 762L903 724L932 687L966 654"/><path class="d1" pathLength="1" d="M874 762L844 731L810 705"/><path class="d1" pathLength="1" d="M504 43L469 80L438 121"/><path class="d1" pathLength="1" d="M504 43L548 71L593 99"/><path class="d1" pathLength="1" d="M505 173L473 212L444 253"/><path class="d1" pathLength="1" d="M505 173L530 208L553 243"/><path class="d1" pathLength="1" d="M510 216L490 254L466 290L445 328"/><path class="d1" pathLength="1" d="M517 302L559 335L602 368"/><path class="d1" pathLength="1" d="M517 960L505 922L495 883L488 843"/><path class="d1" pathLength="1" d="M517 960L569 934L620 907"/><path class="d1" pathLength="1" d="M566 889L564 837L568 785"/><path class="d1" pathLength="1" d="M595 858L653 848L711 840"/><path class="d1" pathLength="1" d="M626 828L681 812L735 795"/><path class="d1" pathLength="1" d="M657 798L661 754L671 711L687 670"/><path class="d1" pathLength="1" d="M657 798L705 798L753 804"/><path class="d1" pathLength="1" d="M689 769L692 724L696 679L696 634"/><path class="d1" pathLength="1" d="M689 769L738 780L787 791"/><path class="d1" pathLength="1" d="M41 516L70 566L94 620"/><path class="d1" pathLength="1" d="M125 545L144 584L168 620L196 654"/><path class="d1" pathLength="1" d="M168 552L203 575L239 594L276 614"/><path class="d1" pathLength="1" d="M212 553L254 589L289 631"/><path class="d1" pathLength="1" d="M300 542L326 501L352 461"/><path class="d1" pathLength="1" d="M300 542L349 574L396 608"/><path class="d1" pathLength="1" d="M955 493L914 518L875 548"/><path class="d1" pathLength="1" d="M784 437L736 437L687 436"/><path class="d1" pathLength="1" d="M784 437L771 386L761 335"/><path class="d1" pathLength="1" d="M703 397L653 421L606 449"/><path class="d1" pathLength="1" d="M703 397L684 358L662 321"/><path class="d1" pathLength="1" d="M254 76L242 114L232 153L219 191L211 230"/><path class="d1" pathLength="1" d="M254 76L290 103L326 130L363 157"/><path class="d1" pathLength="1" d="M288 151L320 180L355 204L390 228"/><path class="d1" pathLength="1" d="M304 190L340 213L374 239L408 267"/><path class="d1" pathLength="1" d="M328 269L316 317L309 367L298 416"/><path class="d1" pathLength="1" d="M328 269L365 286L403 301L440 319"/><path class="d1" pathLength="1" d="M384 380L371 420L357 460L346 501L337 543"/><path class="d1" pathLength="1" d="M758 964L701 948L643 939"/><path class="d1" pathLength="1" d="M737 927L704 902L674 873L644 845L616 815"/><path class="d1" pathLength="1" d="M706 848L720 809L740 773L762 738L786 705"/><path class="d1" pathLength="1" d="M681 767L693 728L707 690L725 654L746 620"/><path class="d1" pathLength="1" d="M666 727L677 684L689 642L702 600"/><path class="d1" pathLength="1" d="M652 687L664 648L670 609L672 569"/><path class="d1" pathLength="1" d="M84 758L110 723L138 690L164 655"/><path class="d1" pathLength="1" d="M84 758L125 779L165 801"/><path class="d1" pathLength="1" d="M167 742L210 771L253 798"/><path class="d1" pathLength="1" d="M167 742L193 707L216 669L235 630"/><path class="d1" pathLength="1" d="M209 737L256 773L308 802"/><path class="d1" pathLength="1" d="M293 741L335 776L380 807"/><path class="d1" pathLength="1" d="M293 741L334 705L376 670"/><path class="d1" pathLength="1" d="M925 231L904 195L880 160L853 129"/><path class="d1" pathLength="1" d="M887 216L865 178L849 138L827 101"/><path class="d1" pathLength="1" d="M850 200L837 159L828 118L815 77"/><path class="d1" pathLength="1" d="M850 200L810 211L769 216L727 219"/><path class="d1" pathLength="1" d="M779 160L732 167L683 167L635 163"/><path class="d1" pathLength="1" d="M779 160L767 106L760 51"/><path class="d1" pathLength="1" d="M742 144L705 168L667 192L628 214"/><path class="d1" pathLength="1" d="M708 123L699 77L692 30L691 -16"/><path class="d1" pathLength="1" d="M708 123L652 130L598 142"/><path class="d0" pathLength="1" d="M116 105L135 86L154 68"/><path class="d0" pathLength="1" d="M342 211L367 240L393 267"/><path class="d0" pathLength="1" d="M994 73L984 101L973 127"/><path class="d0" pathLength="1" d="M994 73L1021 87L1049 96"/><path class="d0" pathLength="1" d="M1003 113L992 140L982 167"/><path class="d0" pathLength="1" d="M900 80L877 73L855 67"/><path class="d0" pathLength="1" d="M901 197L882 210L864 225"/><path class="d0" pathLength="1" d="M884 244L855 255L827 267"/><path class="d0" pathLength="1" d="M843 172L820 161L798 149"/><path class="d0" pathLength="1" d="M843 172L828 185L811 196"/><path class="d0" pathLength="1" d="M889 261L868 279L847 298"/><path class="d0" pathLength="1" d="M765 335L782 356L796 379"/><path class="d0" pathLength="1" d="M751 376L734 385L716 395"/><path class="d0" pathLength="1" d="M8 907L24 884L40 860"/><path class="d0" pathLength="1" d="M8 907L-10 899L-28 891"/><path class="d0" pathLength="1" d="M-3 855L16 832L33 807"/><path class="d0" pathLength="1" d="M-7 803L15 785L39 768"/><path class="d0" pathLength="1" d="M-7 803L-24 781L-37 758"/><path class="d0" pathLength="1" d="M32 878L48 856L63 834"/><path class="d0" pathLength="1" d="M32 878L13 861L-2 842"/><path class="d0" pathLength="1" d="M93 862L111 864L130 866"/><path class="d0" pathLength="1" d="M130 846L149 855L169 861"/><path class="d0" pathLength="1" d="M90 756L72 740L55 723"/><path class="d0" pathLength="1" d="M90 756L102 738L116 722"/><path class="d0" pathLength="1" d="M82 711L101 691L121 672"/><path class="d0" pathLength="1" d="M79 666L60 651L39 636"/><path class="d0" pathLength="1" d="M79 666L96 651L113 635"/><path class="d0" pathLength="1" d="M179 776L194 761L210 748"/><path class="d0" pathLength="1" d="M174 640L192 619L208 596"/><path class="d0" pathLength="1" d="M173 593L192 577L208 559"/><path class="d0" pathLength="1" d="M173 593L159 582L145 571"/><path class="d0" pathLength="1" d="M875 898L857 911L840 926"/><path class="d0" pathLength="1" d="M875 898L862 883L851 866"/><path class="d0" pathLength="1" d="M837 886L828 865L821 843"/><path class="d0" pathLength="1" d="M837 886L824 895L811 902"/><path class="d0" pathLength="1" d="M941 838L935 816L930 795"/><path class="d0" pathLength="1" d="M941 838L955 830L969 824"/><path class="d0" pathLength="1" d="M963 792L958 773L952 754"/><path class="d0" pathLength="1" d="M963 792L974 783L986 775"/><path class="d0" pathLength="1" d="M915 802L930 786L945 769"/><path class="d0" pathLength="1" d="M915 802L903 788L889 775"/><path class="d0" pathLength="1" d="M923 757L909 729L898 701"/><path class="d0" pathLength="1" d="M923 757L934 743L947 731"/><path class="d0" pathLength="1" d="M862 828L845 833L827 836"/><path class="d0" pathLength="1" d="M823 806L817 788L809 771"/><path class="d0" pathLength="1" d="M823 806L806 810L789 815"/><path class="d0" pathLength="1" d="M846 791L836 767L829 742"/><path class="d0" pathLength="1" d="M846 791L825 799L804 806"/><path class="d0" pathLength="1" d="M807 773L800 749L796 724"/><path class="d0" pathLength="1" d="M807 773L788 784L769 796"/><path class="d0" pathLength="1" d="M923 727L938 721L954 715"/><path class="d0" pathLength="1" d="M903 724L932 717L960 709"/><path class="d0" pathLength="1" d="M903 724L902 704L900 684"/><path class="d0" pathLength="1" d="M932 687L932 663L934 639"/><path class="d0" pathLength="1" d="M966 654L995 647L1024 639"/><path class="d0" pathLength="1" d="M810 705L804 688L797 671"/><path class="d0" pathLength="1" d="M810 705L797 704L785 704"/><path class="d0" pathLength="1" d="M469 80L453 85L437 91"/><path class="d0" pathLength="1" d="M593 99L601 120L609 141"/><path class="d0" pathLength="1" d="M530 208L526 225L521 242"/><path class="d0" pathLength="1" d="M490 254L497 280L501 306"/><path class="d0" pathLength="1" d="M466 290L441 291L416 292"/><path class="d0" pathLength="1" d="M466 290L472 311L479 332"/><path class="d0" pathLength="1" d="M445 328L422 334L399 340"/><path class="d0" pathLength="1" d="M602 368L624 372L645 377"/><path class="d0" pathLength="1" d="M620 907L628 888L635 869"/><path class="d0" pathLength="1" d="M620 907L637 912L653 919"/><path class="d0" pathLength="1" d="M568 785L581 773L594 762"/><path class="d0" pathLength="1" d="M653 848L666 825L675 801"/><path class="d0" pathLength="1" d="M653 848L670 858L688 866"/><path class="d0" pathLength="1" d="M681 812L703 823L725 835"/><path class="d0" pathLength="1" d="M735 795L742 779L749 762"/><path class="d0" pathLength="1" d="M671 711L657 694L641 679"/><path class="d0" pathLength="1" d="M753 804L772 794L789 782"/><path class="d0" pathLength="1" d="M692 724L708 707L725 691"/><path class="d0" pathLength="1" d="M696 679L713 668L730 655"/><path class="d0" pathLength="1" d="M738 780L746 794L756 808"/><path class="d0" pathLength="1" d="M738 780L750 772L760 763"/><path class="d0" pathLength="1" d="M94 620L110 633L127 646"/><path class="d0" pathLength="1" d="M196 654L189 677L178 698"/><path class="d0" pathLength="1" d="M196 654L215 657L234 658"/><path class="d0" pathLength="1" d="M203 575L222 576L240 580"/><path class="d0" pathLength="1" d="M239 594L244 613L249 631"/><path class="d0" pathLength="1" d="M239 594L258 589L275 582"/><path class="d0" pathLength="1" d="M289 631L310 637L330 640"/><path class="d0" pathLength="1" d="M326 501L345 499L365 497"/><path class="d0" pathLength="1" d="M326 501L325 483L324 464"/><path class="d0" pathLength="1" d="M396 608L417 608L438 607"/><path class="d0" pathLength="1" d="M914 518L907 534L900 550"/><path class="d0" pathLength="1" d="M914 518L900 520L886 522"/><path class="d0" pathLength="1" d="M736 437L721 447L707 456"/><path class="d0" pathLength="1" d="M687 436L673 450L661 466"/><path class="d0" pathLength="1" d="M761 335L770 320L778 304"/><path class="d0" pathLength="1" d="M653 421L647 437L639 452"/><path class="d0" pathLength="1" d="M606 449L586 445L566 442"/><path class="d0" pathLength="1" d="M606 449L601 467L593 483"/><path class="d0" pathLength="1" d="M684 358L685 344L687 331"/><path class="d0" pathLength="1" d="M219 191L187 204L155 220"/><path class="d0" pathLength="1" d="M219 191L235 209L255 225"/><path class="d0" pathLength="1" d="M211 230L192 252L176 277"/><path class="d0" pathLength="1" d="M326 130L352 128L378 130"/><path class="d0" pathLength="1" d="M363 157L365 181L367 206"/><path class="d0" pathLength="1" d="M320 180L320 206L323 233"/><path class="d0" pathLength="1" d="M320 180L340 178L360 177"/><path class="d0" pathLength="1" d="M374 239L384 263L394 286"/><path class="d0" pathLength="1" d="M374 239L392 238L409 235"/><path class="d0" pathLength="1" d="M440 319L445 343L452 366"/><path class="d0" pathLength="1" d="M371 420L390 445L408 469"/><path class="d0" pathLength="1" d="M346 501L364 528L384 553"/><path class="d0" pathLength="1" d="M643 939L631 920L617 904"/><path class="d0" pathLength="1" d="M704 902L677 906L650 908"/><path class="d0" pathLength="1" d="M704 902L697 882L688 863"/><path class="d0" pathLength="1" d="M674 873L642 881L610 889"/><path class="d0" pathLength="1" d="M644 845L643 818L645 791"/><path class="d0" pathLength="1" d="M644 845L620 842L597 837"/><path class="d0" pathLength="1" d="M740 773L733 744L727 715"/><path class="d0" pathLength="1" d="M740 773L769 768L798 765"/><path class="d0" pathLength="1" d="M762 738L797 732L832 724"/><path class="d0" pathLength="1" d="M786 705L817 699L848 692"/><path class="d0" pathLength="1" d="M693 728L682 698L668 669"/><path class="d0" pathLength="1" d="M693 728L714 715L732 700"/><path class="d0" pathLength="1" d="M670 609L660 593L651 576"/><path class="d0" pathLength="1" d="M138 690L157 683L174 674"/><path class="d0" pathLength="1" d="M210 771L215 793L220 816"/><path class="d0" pathLength="1" d="M253 798L257 816L263 833"/><path class="d0" pathLength="1" d="M193 707L214 708L235 711"/><path class="d0" pathLength="1" d="M216 669L239 656L261 641"/><path class="d0" pathLength="1" d="M216 669L206 650L195 631"/><path class="d0" pathLength="1" d="M235 630L258 619L280 609"/><path class="d0" pathLength="1" d="M256 773L276 771L296 767"/><path class="d0" pathLength="1" d="M256 773L257 795L259 816"/><path class="d0" pathLength="1" d="M308 802L331 797L355 796"/><path class="d0" pathLength="1" d="M335 776L359 779L383 785"/><path class="d0" pathLength="1" d="M380 807L401 804L421 798"/><path class="d0" pathLength="1" d="M380 807L385 821L391 835"/><path class="d0" pathLength="1" d="M376 670L394 668L413 669"/><path class="d0" pathLength="1" d="M865 178L875 155L887 131"/><path class="d0" pathLength="1" d="M827 101L801 96L775 92"/><path class="d0" pathLength="1" d="M815 77L798 66L782 52"/><path class="d0" pathLength="1" d="M815 77L825 56L831 35"/><path class="d0" pathLength="1" d="M810 211L784 199L761 185"/><path class="d0" pathLength="1" d="M769 216L754 204L739 192"/><path class="d0" pathLength="1" d="M769 216L757 231L745 246"/><path class="d0" pathLength="1" d="M732 167L714 188L697 209"/><path class="d0" pathLength="1" d="M683 167L668 184L653 200"/><path class="d0" pathLength="1" d="M692 30L672 13L654 -7"/><path class="d0" pathLength="1" d="M692 30L703 11L714 -8"/><path class="d0" pathLength="1" d="M691 -16L702 -39L711 -62"/><path class="d0" pathLength="1" d="M691 -16L677 -38L662 -59"/><path class="d0" pathLength="1" d="M652 130L633 118L613 108"/><path class="d0" pathLength="1" d="M652 130L637 145L623 162"/><path class="d0" pathLength="1" d="M598 142L583 132L569 122"/><path class="d0" pathLength="1" d="M598 142L588 153L578 164"/></svg><div class="fx-read"><b>FREEZING</b><span>-196.0℃ ▼</span></div></div>
+<div class="nl-watch" aria-hidden="true"><p>&gt; 偵測到未授權的存取</p><p>&gt; 連線來源：黑曜石堡壘</p><p>&gt; 管理員 已登入</p><p class="big">「……看夠了嗎？」</p></div>
 <div class="nl-fx nl-fire" aria-hidden="true"><i class="fl-glow"></i><i class="fl fl-a"></i><i class="fl fl-b"></i><i class="fl fl-c"></i><i class="em"></i><i class="em"></i><i class="em"></i><i class="em"></i><i class="em"></i><i class="em"></i><i class="em"></i><i class="em"></i><i class="em"></i><i class="em"></i><i class="em"></i><i class="em"></i><div class="fx-read"><b>THERMAL ALERT</b><span>1,280℃ ▲</span></div></div>
 </div>
