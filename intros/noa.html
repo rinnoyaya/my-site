@@ -227,7 +227,7 @@ transform:rotate(-1.2deg);animation:nl-unfold .9s .2s ease both;font-family:"Not
 .nl:has(.nl-now[open]) .nl-photo:after{content:"諾雅"}
 .nl:has(.nl-now[open]) .nl-sheet:before{content:"┌─ FILE HEADER（已改寫）─"}
 .nl:has(.nl-now[open]) .nl-grid .r,.nl:has(.nl-now[open]) .nl-log li.x>b,.nl:has(.nl-now[open]) .nl-log li.x>span{color:var(--g);text-shadow:0 0 6px var(--glow)}
-.nl:has(.nl-now[open]) .nl-sec,.nl:has(.nl-now[open]) .nl-sheet{animation:nl-boot .9s ease}
+.nl:has(.nl-now[open]) .nl-sheet{animation:nl-boot .9s ease}
 
 
 /* ===== 生命監測儀（停在畫面下方） ===== */
@@ -360,12 +360,40 @@ background:radial-gradient(ellipse at center,rgba(40,0,0,.55),rgba(0,0,0,.92));c
 .cls-note{margin:12px 0 0;font-size:14px;color:var(--g)}
 
 @media(max-width:480px){
-.nl-vit{gap:8px;padding:5px 8px;bottom:68px}
+.nl-vit{gap:8px;padding:5px 8px}
 .vt-l{display:none}
 .vt-n{min-width:48px}.vt-n>b,.odo{font-size:15px}
 .k>summary{height:42px}
 .nl-watch{padding:0 8%;font-size:13px}.nl-watch .big{font-size:21px}
 }
+
+
+/* ===== 檔案總管：上方一排檔名分頁，點哪個看哪個 ===== */
+.nl-tabs{position:relative;margin-top:12px;padding-top:96px}
+.nl-tabs:before{content:"";position:absolute;left:0;right:0;top:0;height:96px;border:1px solid var(--gd);pointer-events:none;z-index:1}
+.nl-tabs>.nl-sec{margin:0;border:0;background:none;animation:none!important}
+.nl-tabs>.nl-sec>summary{position:absolute;top:0;width:25%;height:48px;padding:6px 8px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:0;
+border-right:1px solid var(--ln);border-bottom:1px solid var(--ln);background:rgba(125,255,176,.02);line-height:1.35;letter-spacing:0;overflow:hidden}
+.nl-tabs>.nl-sec>summary:before,.nl-tabs>.nl-sec>summary:after{content:none}
+.nl-tabs>.nl-sec>summary b{flex:none;font-size:12px;font-weight:bold;color:var(--g);white-space:nowrap}
+.nl-tabs>.nl-sec>summary b:before{content:"▸ ";color:var(--gd)}
+.nl-tabs>.nl-sec>summary b:after{content:none}
+.nl-tabs>.nl-sec>summary span{flex:none;font-size:11.5px;color:var(--gd);white-space:nowrap}
+.nl-tabs>.nl-sec>summary:hover{background:rgba(125,255,176,.08)}
+.nl-tabs>.nl-sec[open]>summary{background:var(--g);border-bottom-color:var(--g)}
+.nl-tabs>.nl-sec[open]>summary b,.nl-tabs>.nl-sec[open]>summary span,.nl-tabs>.nl-sec[open]>summary b:before{color:var(--bg);text-shadow:none}
+.nl-tabs>.nl-sec:nth-of-type(1)>summary{left:0}.nl-tabs>.nl-sec:nth-of-type(2)>summary{left:25%}
+.nl-tabs>.nl-sec:nth-of-type(3)>summary{left:50%}.nl-tabs>.nl-sec:nth-of-type(4)>summary{left:75%;border-right:0}
+.nl-tabs>.nl-sec:nth-of-type(5)>summary{left:0;top:48px}.nl-tabs>.nl-sec:nth-of-type(6)>summary{left:25%;top:48px}
+.nl-tabs>.nl-sec:nth-of-type(7)>summary{left:50%;top:48px}.nl-tabs>.nl-sec:nth-of-type(8)>summary{left:75%;top:48px;border-right:0}
+.nl-tabs>.nl-sec:nth-of-type(n+5)>summary{border-bottom:0}
+.nl-tabs>.lock-tab:not([open])>summary b{color:var(--red)}
+.nl:has(.k4ok[open]) .nl-tabs>.lock-tab:not([open])>summary b{color:var(--g)}
+.nl-tabs>.nl-sec>.nl-body{min-height:220px;margin-top:-1px;border:1px solid var(--gd);border-top:1px solid var(--g);padding:12px 14px 14px}
+.nl:has(.nl-now[open]) .nl-tabs{animation:nl-boot .9s ease}
+.nl-body.nl-cli{margin-top:-1px;background:rgba(0,0,0,.25)}
+/* 監測列：放在分頁上方，不再浮在畫面上 */
+.nl-vit{position:relative;bottom:auto;margin:14px 0 0;box-shadow:none}
 
 /* ===== 手機版 ===== */
 @media(max-width:480px){
@@ -393,6 +421,15 @@ background:radial-gradient(ellipse at center,rgba(40,0,0,.55),rgba(0,0,0,.92));c
 .nl-last p{font-size:14px}
 }
 @media(prefers-reduced-motion:reduce){.nl *,.nl:after,.nl-fx{animation-duration:.01s!important;animation-iteration-count:1!important}}
+@media(max-width:480px){
+.nl-tabs>.nl-sec>summary{padding:5px 7px}
+.nl-tabs>.nl-sec>summary b{font-size:12px}
+.nl-tabs>.nl-sec>summary b:before,.nl-tabs>.nl-sec>summary b i{display:none}
+.nl-tabs>.nl-sec>summary span{font-size:11px}
+.nl-tabs>.nl-sec>.nl-body{padding:10px 10px 12px}
+}
+.kp .kp{z-index:1}
+.nl-tabs>.nl-sec>summary b i{font-style:normal}
 </style>
 <div class="nl">
 
@@ -428,8 +465,18 @@ background:radial-gradient(ellipse at center,rgba(40,0,0,.55),rgba(0,0,0,.92));c
 <p class="nl-hint"><span class="nl-p">（這份檔案好像不只一頁……）</span><span class="nl-n">（檔案已經不一樣了）</span></p>
 </div>
 
+<!-- 生命監測儀：跟著你的操作變化 -->
+<div class="nl-vit" aria-hidden="true">
+<span class="vt-l">VITAL</span>
+<span class="vt-ecg"><svg class="ecg e-fear" viewBox="0 0 400 40" preserveAspectRatio="none"><path d="M0 20 L4 19.2 L6 18.1 L8 19.6 L10 26.3 L12 3.4 L14 32.6 L16 18.4 L19 17.1 L22 20.2 L25 20 L29 19.1 L31 19.6 L33 19.9 L35 27.1 L37 2.9 L39 34.4 L41 18.9 L44 16.4 L47 22.2 L50 20 L54 20.1 L56 18.8 L58 20.5 L60 24.6 L62 3.8 L64 34.3 L66 19.4 L69 14.5 L72 22.2 L75 20 L79 19.9 L81 18.7 L83 21.2 L85 26.7 L87 4.3 L89 33.7 L91 21.0 L94 15.8 L97 22.4 L100 20 L104 21.2 L106 16.7 L108 18.8 L110 25.1 L112 4.5 L114 33.8 L116 20.4 L119 15.4 L122 21.0 L125 20 L129 19.6 L131 17.5 L133 20.3 L135 26.3 L137 4.3 L139 34.6 L141 21.4 L144 17.1 L147 22.6 L150 20 L154 20.5 L156 16.9 L158 21.2 L160 27.5 L162 4.3 L164 34.2 L166 20.7 L169 15.1 L172 22.1 L175 20 L179 20.2 L181 17.3 L183 18.6 L185 27.1 L187 4.6 L189 32.7 L191 21.0 L194 15.7 L197 19.9 L200 20"/><path transform="translate(200 0)" d="M0 20 L4 19.2 L6 18.1 L8 19.6 L10 26.3 L12 3.4 L14 32.6 L16 18.4 L19 17.1 L22 20.2 L25 20 L29 19.1 L31 19.6 L33 19.9 L35 27.1 L37 2.9 L39 34.4 L41 18.9 L44 16.4 L47 22.2 L50 20 L54 20.1 L56 18.8 L58 20.5 L60 24.6 L62 3.8 L64 34.3 L66 19.4 L69 14.5 L72 22.2 L75 20 L79 19.9 L81 18.7 L83 21.2 L85 26.7 L87 4.3 L89 33.7 L91 21.0 L94 15.8 L97 22.4 L100 20 L104 21.2 L106 16.7 L108 18.8 L110 25.1 L112 4.5 L114 33.8 L116 20.4 L119 15.4 L122 21.0 L125 20 L129 19.6 L131 17.5 L133 20.3 L135 26.3 L137 4.3 L139 34.6 L141 21.4 L144 17.1 L147 22.6 L150 20 L154 20.5 L156 16.9 L158 21.2 L160 27.5 L162 4.3 L164 34.2 L166 20.7 L169 15.1 L172 22.1 L175 20 L179 20.2 L181 17.3 L183 18.6 L185 27.1 L187 4.6 L189 32.7 L191 21.0 L194 15.7 L197 19.9 L200 20"/></svg><svg class="ecg e-calm" viewBox="0 0 400 40" preserveAspectRatio="none"><path d="M0 20 L14 20 L17 17 L20 20 L23 20 L25 25 L28 4 L31 31 L34 20 L40 20 L44 15 L48 20 L50 20 L64 20 L67 17 L70 20 L73 20 L75 25 L78 4 L81 31 L84 20 L90 20 L94 15 L98 20 L100 20 L114 20 L117 17 L120 20 L123 20 L125 25 L128 4 L131 31 L134 20 L140 20 L144 15 L148 20 L150 20 L164 20 L167 17 L170 20 L173 20 L175 25 L178 4 L181 31 L184 20 L190 20 L194 15 L198 20 L200 20"/><path transform="translate(200 0)" d="M0 20 L14 20 L17 17 L20 20 L23 20 L25 25 L28 4 L31 31 L34 20 L40 20 L44 15 L48 20 L50 20 L64 20 L67 17 L70 20 L73 20 L75 25 L78 4 L81 31 L84 20 L90 20 L94 15 L98 20 L100 20 L114 20 L117 17 L120 20 L123 20 L125 25 L128 4 L131 31 L134 20 L140 20 L144 15 L148 20 L150 20 L164 20 L167 17 L170 20 L173 20 L175 25 L178 4 L181 31 L184 20 L190 20 L194 15 L198 20 L200 20"/></svg><i class="vt-heart">♥</i></span>
+<span class="vt-n"><small>BPM</small><span class="odo b-fear"><span><b>138</b><b>146</b><b>131</b><b>152</b><b>140</b><b>138</b></span></span><span class="odo b-calm"><span><b>72</b><b>74</b><b>71</b><b>73</b><b>72</b></span></span><b class="b-alarm">180</b><b class="b-love">♥ 96</b></span>
+<span class="vt-n"><small>TEMP</small><b class="t-def"><span class="nl-p">36.4</span><span class="nl-n">36.8</span>℃</b><b class="t-ice">-12.7℃</b><b class="t-fire">61.3℃</b></span>
+</div>
+
+<!-- 檔案分頁：點上面的檔名切換 -->
+<div class="nl-tabs">
 <!-- ① 基本資料 -->
-<details class="nl-sec" name="nl-s" open><summary><b class="m">01</b><span>基本資料</span></summary><div class="nl-body">
+<details class="nl-sec" name="nl-s" open><summary><b>basic<i>.log</i></b><span>基本資料</span></summary><div class="nl-body">
 <dl class="nl-grid">
 <dt>分類</dt><dd><span class="nl-p">半龍型合成實驗體</span><span class="nl-n">半龍人，凜夜的妻子</span></dd>
 <dt>來源</dt><dd><span class="nl-p">本研究所第二號培育槽</span><span class="nl-n">她不喜歡提，那就不提</span></dd>
@@ -443,7 +490,7 @@ background:radial-gradient(ellipse at center,rgba(40,0,0,.55),rgba(0,0,0,.92));c
 </div></details>
 
 <!-- ② 觀察日誌 -->
-<details class="nl-sec" name="nl-s"><summary><b class="m">02</b><span><span class="nl-p">觀察日誌</span><span class="nl-n">觀察日誌（凜夜）</span></span></summary><div class="nl-body">
+<details class="nl-sec" name="nl-s"><summary><b>observe<i>.log</i></b><span><span class="nl-p">觀察日誌</span><span class="nl-n">觀察日誌（凜夜）</span></span></summary><div class="nl-body">
 <ul class="nl-log nl-p">
 <li><b>D-001</b><span>實驗體甦醒，拒絕進食，拒絕對話，靠近的研究員遭到冰結，三人輕傷</span></li>
 <li><b>D-009</b><span>首次觀察到火屬性反應，體溫在數秒內急遽上升，收容室觀察窗碎裂</span></li>
@@ -470,7 +517,7 @@ background:radial-gradient(ellipse at center,rgba(40,0,0,.55),rgba(0,0,0,.92));c
 </div></details>
 
 <!-- ③ 能力測試 -->
-<details class="nl-sec" name="nl-s"><summary><b class="m">03</b><span>能力測試</span></summary><div class="nl-body">
+<details class="nl-sec" name="nl-s"><summary><b>test<i>.log</i></b><span>能力測試</span></summary><div class="nl-body">
 <p class="nl-small"><span class="nl-p">選擇測試項目，測試期間請勿離開觀察室</span><span class="nl-n">選一個試試看</span></p>
 <div class="nl-btns">
 <details class="nl-opt nl-ok-ice t-ice" name="nl-t"><summary>❄ 冰屬性測試</summary><div class="nl-res">
@@ -487,7 +534,7 @@ background:radial-gradient(ellipse at center,rgba(40,0,0,.55),rgba(0,0,0,.92));c
 </div></details>
 
 <!-- ④ 接觸實驗 -->
-<details class="nl-sec" name="nl-s"><summary><b class="m">04</b><span>接觸實驗</span></summary><div class="nl-body">
+<details class="nl-sec" name="nl-s"><summary><b>contact<i>.log</i></b><span>接觸實驗</span></summary><div class="nl-body">
 <p class="nl-small"><span class="nl-p">選擇接觸方式<span style="color:#ff8a8a">本項目可能導致收容室損毀</span></span><span class="nl-n">你想對她做什麼？</span></p>
 <div class="nl-btns">
 <details class="nl-opt" name="nl-a"><summary>遞出食物</summary><div class="nl-res">
@@ -514,7 +561,7 @@ background:radial-gradient(ellipse at center,rgba(40,0,0,.55),rgba(0,0,0,.92));c
 </div></details>
 
 <!-- ⑤ 研究員備註 -->
-<details class="nl-sec" name="nl-s"><summary><b class="m">05</b><span><span class="nl-p">研究員備註</span><span class="nl-n">被劃掉的備註</span></span></summary><div class="nl-body">
+<details class="nl-sec" name="nl-s"><summary><b>note<i>.log</i></b><span><span class="nl-p">研究員備註</span><span class="nl-n">被劃掉的備註</span></span></summary><div class="nl-body">
 <p class="nl-small">（點一下黑條，可以看到底下的字）</p>
 <p style="margin:0">實驗體並非無法溝通<details class="nl-rd r1"><summary>她只是不相信任何人</summary></details><br>
 建議停止<details class="nl-rd r2"><summary>採樣與一切會讓她疼痛的測試</summary></details>，改以<details class="nl-rd r3"><summary>長期陪伴</summary></details>的方式觀察<br>
@@ -523,7 +570,7 @@ background:radial-gradient(ellipse at center,rgba(40,0,0,.55),rgba(0,0,0,.92));c
 </div></details>
 
 <!-- ⑥ 收容事故紀錄（逃走那一晚） -->
-<details class="nl-sec" name="nl-s"><summary><b class="m">06</b><span>收容事故紀錄</span></summary><div class="nl-body">
+<details class="nl-sec" name="nl-s"><summary><b>incident<i>.log</i></b><span>事故紀錄</span></summary><div class="nl-body">
 <p class="nl-small">監控系統自動紀錄。點一下播放下一行</p>
 <div class="nl-replay">
 <details><summary><b>23:41:07</b> 收容室 B-2 溫度急降（-41℃）</summary>
@@ -536,8 +583,9 @@ background:radial-gradient(ellipse at center,rgba(40,0,0,.55),rgba(0,0,0,.92));c
 </div>
 </div></details>
 
-<!-- 終端機指令 -->
-<div class="nl-cli">
+
+<!-- ⑦ 終端機 -->
+<details class="nl-sec" name="nl-s"><summary><b>terminal</b><span>終端機</span></summary><div class="nl-body nl-cli">
 <div class="cli-h">guest@archive:~$ <span>（點指令執行）</span></div>
 <details class="cmd"><summary>help</summary><div class="out">可用指令：whoami　ls　ping noa　sudo　rm FI-02　cd classified</div></details>
 <details class="cmd"><summary>whoami</summary><div class="out"><span class="nl-p">guest（訪客權限）</span><span class="nl-n">訪客。……還是說，你是來找她的？</span></div></details>
@@ -545,7 +593,11 @@ background:radial-gradient(ellipse at center,rgba(40,0,0,.55),rgba(0,0,0,.92));c
 <details class="cmd"><summary>ping noa</summary><div class="out"><span class="nl-p">ping: noa: 找不到主機（無登錄名稱）</span><span class="nl-n">回應來自 黑曜石堡壘：「……幹嘛？」 time=1ms</span></div></details>
 <details class="cmd"><summary>sudo</summary><div class="out"><span class="nl-p w">權限不足。此事件將被回報</span><span class="nl-n">權限不足。這個系統只有一個管理員</span></div></details>
 <details class="cmd"><summary>rm FI-02</summary><div class="out"><span class="nl-p w">拒絕存取：封存檔案不可刪除</span><span class="nl-n">無法刪除。這份檔案已經被燒過一次了</span></div></details>
-<details class="cmd"><summary>cd classified</summary><div class="out">
+<details class="cmd"><summary>cd classified</summary><div class="out"><span class="w">需要密碼。</span>請開啟上方的 <b>classified/</b> 分頁</div></details>
+</div></details>
+
+<!-- ⑧ 機密資料夾（密碼鎖） -->
+<details class="nl-sec lock-tab" name="nl-s"><summary><b>classified<i>/</i></b><span>🔒 機密</span></summary><div class="nl-body">
 <div class="nl-lock"><div class="kp"><div class="kp-h">輸入密碼　<b>_ _ _ _</b></div><div class="kp-g"><details class="k k1ok" name="nl-k1"><summary>1</summary><div class="kp"><div class="kp-h">輸入密碼　<b>＊ _ _ _</b></div><div class="kp-g"><details class="k" name="nl-k2"><summary>1</summary><span class="kp-err">ACCESS DENIED　密碼錯誤</span></details><details class="k k2ok" name="nl-k2"><summary>2</summary><div class="kp"><div class="kp-h">輸入密碼　<b>＊ ＊ _ _</b></div><div class="kp-g"><details class="k" name="nl-k3"><summary>1</summary><span class="kp-err">ACCESS DENIED　密碼錯誤</span></details><details class="k k3ok" name="nl-k3"><summary>2</summary><div class="kp"><div class="kp-h">輸入密碼　<b>＊ ＊ ＊ _</b></div><div class="kp-g"><details class="k" name="nl-k4"><summary>1</summary><span class="kp-err">ACCESS DENIED　密碼錯誤</span></details><details class="k k4ok" name="nl-k4"><summary>2</summary><div class="kp kp-ok"><div class="kp-h">輸入密碼　<b>＊ ＊ ＊ ＊</b></div><div class="kp-yes">ACCESS GRANTED<small>/classified 已解鎖，往下看</small></div></div></details><details class="k" name="nl-k4"><summary>3</summary><span class="kp-err">ACCESS DENIED　密碼錯誤</span></details><details class="k" name="nl-k4"><summary>4</summary><span class="kp-err">ACCESS DENIED　密碼錯誤</span></details><details class="k" name="nl-k4"><summary>5</summary><span class="kp-err">ACCESS DENIED　密碼錯誤</span></details><details class="k" name="nl-k4"><summary>6</summary><span class="kp-err">ACCESS DENIED　密碼錯誤</span></details><details class="k" name="nl-k4"><summary>7</summary><span class="kp-err">ACCESS DENIED　密碼錯誤</span></details><details class="k" name="nl-k4"><summary>8</summary><span class="kp-err">ACCESS DENIED　密碼錯誤</span></details><details class="k" name="nl-k4"><summary>9</summary><span class="kp-err">ACCESS DENIED　密碼錯誤</span></details><details class="k" name="nl-k4"><summary>0</summary><span class="kp-err">ACCESS DENIED　密碼錯誤</span></details></div><div class="kp-hint">提示：管理員最重要的日子（MMDD）</div></div></details><details class="k" name="nl-k3"><summary>3</summary><span class="kp-err">ACCESS DENIED　密碼錯誤</span></details><details class="k" name="nl-k3"><summary>4</summary><span class="kp-err">ACCESS DENIED　密碼錯誤</span></details><details class="k" name="nl-k3"><summary>5</summary><span class="kp-err">ACCESS DENIED　密碼錯誤</span></details><details class="k" name="nl-k3"><summary>6</summary><span class="kp-err">ACCESS DENIED　密碼錯誤</span></details><details class="k" name="nl-k3"><summary>7</summary><span class="kp-err">ACCESS DENIED　密碼錯誤</span></details><details class="k" name="nl-k3"><summary>8</summary><span class="kp-err">ACCESS DENIED　密碼錯誤</span></details><details class="k" name="nl-k3"><summary>9</summary><span class="kp-err">ACCESS DENIED　密碼錯誤</span></details><details class="k" name="nl-k3"><summary>0</summary><span class="kp-err">ACCESS DENIED　密碼錯誤</span></details></div><div class="kp-hint">提示：管理員最重要的日子（MMDD）</div></div></details><details class="k" name="nl-k2"><summary>3</summary><span class="kp-err">ACCESS DENIED　密碼錯誤</span></details><details class="k" name="nl-k2"><summary>4</summary><span class="kp-err">ACCESS DENIED　密碼錯誤</span></details><details class="k" name="nl-k2"><summary>5</summary><span class="kp-err">ACCESS DENIED　密碼錯誤</span></details><details class="k" name="nl-k2"><summary>6</summary><span class="kp-err">ACCESS DENIED　密碼錯誤</span></details><details class="k" name="nl-k2"><summary>7</summary><span class="kp-err">ACCESS DENIED　密碼錯誤</span></details><details class="k" name="nl-k2"><summary>8</summary><span class="kp-err">ACCESS DENIED　密碼錯誤</span></details><details class="k" name="nl-k2"><summary>9</summary><span class="kp-err">ACCESS DENIED　密碼錯誤</span></details><details class="k" name="nl-k2"><summary>0</summary><span class="kp-err">ACCESS DENIED　密碼錯誤</span></details></div><div class="kp-hint">提示：管理員最重要的日子（MMDD）</div></div></details><details class="k" name="nl-k1"><summary>2</summary><span class="kp-err">ACCESS DENIED　密碼錯誤</span></details><details class="k" name="nl-k1"><summary>3</summary><span class="kp-err">ACCESS DENIED　密碼錯誤</span></details><details class="k" name="nl-k1"><summary>4</summary><span class="kp-err">ACCESS DENIED　密碼錯誤</span></details><details class="k" name="nl-k1"><summary>5</summary><span class="kp-err">ACCESS DENIED　密碼錯誤</span></details><details class="k" name="nl-k1"><summary>6</summary><span class="kp-err">ACCESS DENIED　密碼錯誤</span></details><details class="k" name="nl-k1"><summary>7</summary><span class="kp-err">ACCESS DENIED　密碼錯誤</span></details><details class="k" name="nl-k1"><summary>8</summary><span class="kp-err">ACCESS DENIED　密碼錯誤</span></details><details class="k" name="nl-k1"><summary>9</summary><span class="kp-err">ACCESS DENIED　密碼錯誤</span></details><details class="k" name="nl-k1"><summary>0</summary><span class="kp-err">ACCESS DENIED　密碼錯誤</span></details></div><div class="kp-hint">提示：管理員最重要的日子（MMDD）</div></div></div>
 <div class="nl-cls">
 <div class="cls-h">/classified/request_0417.log</div>
@@ -577,13 +629,6 @@ background:radial-gradient(ellipse at center,rgba(40,0,0,.55),rgba(0,0,0,.92));c
 <div class="nl-cue">往上翻，檔案已經不一樣了 ▲</div>
 </details>
 
-<!-- 生命監測儀：跟著你的操作變化（一直停在畫面下方） -->
-<div class="nl-vit" aria-hidden="true">
-<span class="vt-l">VITAL</span>
-<span class="vt-ecg"><svg class="ecg e-fear" viewBox="0 0 400 40" preserveAspectRatio="none"><path d="M0 20 L4 19.2 L6 18.1 L8 19.6 L10 26.3 L12 3.4 L14 32.6 L16 18.4 L19 17.1 L22 20.2 L25 20 L29 19.1 L31 19.6 L33 19.9 L35 27.1 L37 2.9 L39 34.4 L41 18.9 L44 16.4 L47 22.2 L50 20 L54 20.1 L56 18.8 L58 20.5 L60 24.6 L62 3.8 L64 34.3 L66 19.4 L69 14.5 L72 22.2 L75 20 L79 19.9 L81 18.7 L83 21.2 L85 26.7 L87 4.3 L89 33.7 L91 21.0 L94 15.8 L97 22.4 L100 20 L104 21.2 L106 16.7 L108 18.8 L110 25.1 L112 4.5 L114 33.8 L116 20.4 L119 15.4 L122 21.0 L125 20 L129 19.6 L131 17.5 L133 20.3 L135 26.3 L137 4.3 L139 34.6 L141 21.4 L144 17.1 L147 22.6 L150 20 L154 20.5 L156 16.9 L158 21.2 L160 27.5 L162 4.3 L164 34.2 L166 20.7 L169 15.1 L172 22.1 L175 20 L179 20.2 L181 17.3 L183 18.6 L185 27.1 L187 4.6 L189 32.7 L191 21.0 L194 15.7 L197 19.9 L200 20"/><path transform="translate(200 0)" d="M0 20 L4 19.2 L6 18.1 L8 19.6 L10 26.3 L12 3.4 L14 32.6 L16 18.4 L19 17.1 L22 20.2 L25 20 L29 19.1 L31 19.6 L33 19.9 L35 27.1 L37 2.9 L39 34.4 L41 18.9 L44 16.4 L47 22.2 L50 20 L54 20.1 L56 18.8 L58 20.5 L60 24.6 L62 3.8 L64 34.3 L66 19.4 L69 14.5 L72 22.2 L75 20 L79 19.9 L81 18.7 L83 21.2 L85 26.7 L87 4.3 L89 33.7 L91 21.0 L94 15.8 L97 22.4 L100 20 L104 21.2 L106 16.7 L108 18.8 L110 25.1 L112 4.5 L114 33.8 L116 20.4 L119 15.4 L122 21.0 L125 20 L129 19.6 L131 17.5 L133 20.3 L135 26.3 L137 4.3 L139 34.6 L141 21.4 L144 17.1 L147 22.6 L150 20 L154 20.5 L156 16.9 L158 21.2 L160 27.5 L162 4.3 L164 34.2 L166 20.7 L169 15.1 L172 22.1 L175 20 L179 20.2 L181 17.3 L183 18.6 L185 27.1 L187 4.6 L189 32.7 L191 21.0 L194 15.7 L197 19.9 L200 20"/></svg><svg class="ecg e-calm" viewBox="0 0 400 40" preserveAspectRatio="none"><path d="M0 20 L14 20 L17 17 L20 20 L23 20 L25 25 L28 4 L31 31 L34 20 L40 20 L44 15 L48 20 L50 20 L64 20 L67 17 L70 20 L73 20 L75 25 L78 4 L81 31 L84 20 L90 20 L94 15 L98 20 L100 20 L114 20 L117 17 L120 20 L123 20 L125 25 L128 4 L131 31 L134 20 L140 20 L144 15 L148 20 L150 20 L164 20 L167 17 L170 20 L173 20 L175 25 L178 4 L181 31 L184 20 L190 20 L194 15 L198 20 L200 20"/><path transform="translate(200 0)" d="M0 20 L14 20 L17 17 L20 20 L23 20 L25 25 L28 4 L31 31 L34 20 L40 20 L44 15 L48 20 L50 20 L64 20 L67 17 L70 20 L73 20 L75 25 L78 4 L81 31 L84 20 L90 20 L94 15 L98 20 L100 20 L114 20 L117 17 L120 20 L123 20 L125 25 L128 4 L131 31 L134 20 L140 20 L144 15 L148 20 L150 20 L164 20 L167 17 L170 20 L173 20 L175 25 L178 4 L181 31 L184 20 L190 20 L194 15 L198 20 L200 20"/></svg><i class="vt-heart">♥</i></span>
-<span class="vt-n"><small>BPM</small><span class="odo b-fear"><span><b>138</b><b>146</b><b>131</b><b>152</b><b>140</b><b>138</b></span></span><span class="odo b-calm"><span><b>72</b><b>74</b><b>71</b><b>73</b><b>72</b></span></span><b class="b-alarm">180</b><b class="b-love">♥ 96</b></span>
-<span class="vt-n"><small>TEMP</small><b class="t-def"><span class="nl-p">36.4</span><span class="nl-n">36.8</span>℃</b><b class="t-ice">-12.7℃</b><b class="t-fire">61.3℃</b></span>
-</div>
 
 </div>
 <div class="nl-foot">— <span class="nl-p">FILE FI-02 ・ ARCHIVED</span><span class="nl-n">黑曜石堡壘 ・ 艾蕾諾雅</span> —</div>
