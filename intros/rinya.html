@@ -25,18 +25,33 @@ background:radial-gradient(ellipse at 50% 0%,#1d1a28,var(--bg) 62%);border-radiu
 .rn-door{position:relative;height:420px;overflow:hidden;background:radial-gradient(ellipse at 50% 100%,#241d30,#08070c 70%);perspective:1100px}
 .rn-door .place{position:absolute;left:16px;top:14px;z-index:8;pointer-events:none;font-size:11px;letter-spacing:.45em;color:var(--mu)}
 /* 門後的房間 */
-.rn-door .room{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:0 0 24px;
-background:radial-gradient(ellipse 60% 55% at 50% 62%,rgba(255,196,120,.42),transparent 70%),radial-gradient(ellipse at 50% 100%,#3b2a1e,#100c12 75%)}
-.rn-door .rays{position:absolute;left:50%;top:50%;width:900px;height:900px;margin:-450px 0 0 -450px;opacity:0;
-background:repeating-conic-gradient(from 0deg,rgba(255,226,160,.22) 0deg 3deg,transparent 3deg 14deg);-webkit-mask:radial-gradient(circle,#000 8%,transparent 55%);mask:radial-gradient(circle,#000 8%,transparent 55%)}
+.rn-door .room{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:0 0 24px;overflow:hidden;
+background:radial-gradient(ellipse 30% 40% at 14% 92%,rgba(255,170,90,.22),transparent 70%),radial-gradient(ellipse 30% 40% at 86% 92%,rgba(255,170,90,.18),transparent 70%),
+radial-gradient(ellipse 55% 45% at 50% 40%,rgba(110,80,160,.22),transparent 72%),linear-gradient(#0c0a12,#120e17 60%,#0a080d)}
+.rn-door .room-sigil{position:absolute;left:50%;top:50%;z-index:-1;width:260px;height:260px;margin:-130px 0 0 -130px;opacity:0;transform:scale(.85)}
+.rn-door .room-sigil .rn-sigil .ra,.rn-door .room-sigil .rn-sigil .rb,.rn-door .room-sigil .rn-sigil .rc{opacity:1}
+.rn-door .room-sigil .rn-sigil{filter:drop-shadow(0 0 2px rgba(216,180,110,.8)) drop-shadow(0 0 10px rgba(140,100,220,.35))}
+.rn-door .room-sigil .rn-sigil *{stroke-width:.9}
+.rn-door .mist{left:-50%;width:200%;height:55%;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='200'%3E%3Cfilter id='f' x='0' y='0' width='1' height='1'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.008 0.02' numOctaves='4' seed='9' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.62 0 0 0 0 0.55 0 0 0 0 0.78 0 0 0 1.5 -0.55'/%3E%3C/filter%3E%3Crect width='400' height='200' filter='url(%23f)'/%3E%3C/svg%3E");background-size:400px 200px;opacity:.28;mix-blend-mode:screen;
+-webkit-mask:linear-gradient(transparent,#000 35%,#000 70%,transparent);mask:linear-gradient(transparent,#000 35%,#000 70%,transparent)}
+.rn-door .m1{top:20%;animation:rn-mist 38s linear infinite}
+.rn-door .m2{bottom:0;opacity:.22;background-size:520px 260px;animation:rn-mist 26s linear infinite reverse}
+@keyframes rn-mist{to{transform:translateX(25%)}}
+.rn-door .motes{position:absolute;inset:0;pointer-events:none}
+.rn-door .motes i{position:absolute;bottom:-6px;width:2px;height:2px;border-radius:50%;background:#f3d79a;box-shadow:0 0 6px 1px rgba(216,180,110,.8);opacity:0;animation:rn-mote 9s linear infinite}
+.rn-door .motes i:nth-child(1){left:18%;animation-delay:0s}.rn-door .motes i:nth-child(2){left:31%;animation-delay:3.1s}.rn-door .motes i:nth-child(3){left:44%;animation-delay:6.2s}
+.rn-door .motes i:nth-child(4){left:57%;animation-delay:1.4s}.rn-door .motes i:nth-child(5){left:68%;animation-delay:4.7s}.rn-door .motes i:nth-child(6){left:80%;animation-delay:7.6s}
+.rn-door .motes i:nth-child(7){left:25%;animation-delay:5.3s;background:#d9c4ff;box-shadow:0 0 6px 1px rgba(170,130,255,.8)}.rn-door .motes i:nth-child(8){left:62%;animation-delay:2.2s;background:#d9c4ff;box-shadow:0 0 6px 1px rgba(170,130,255,.8)}
+.rn-door .motes i:nth-child(9){left:38%;animation-delay:8.1s}.rn-door .motes i:nth-child(10){left:74%;animation-delay:.7s}
+@keyframes rn-mote{0%{opacity:0;transform:translate(0,0)}12%{opacity:.9}70%{opacity:.6}100%{opacity:0;transform:translate(18px,-300px)}}
 .rn-door .candle{position:absolute;bottom:40px;width:10px;height:34px;border-radius:3px;background:linear-gradient(#f2e6cf,#bfae8c);opacity:.85}
 .rn-door .candle:before{content:"";position:absolute;left:50%;top:-16px;width:10px;height:16px;margin-left:-5px;border-radius:50% 50% 45% 45%/60% 60% 40% 40%;
 background:radial-gradient(ellipse at 50% 70%,#fff8d8,#ffc060 45%,rgba(255,120,40,0) 70%);filter:blur(.3px);animation:rn-flick 1.6s ease-in-out infinite;transform-origin:50% 100%}
 .rn-door .candle:after{content:"";position:absolute;left:50%;top:-60px;width:110px;height:110px;margin-left:-55px;border-radius:50%;background:radial-gradient(circle,rgba(255,190,110,.35),transparent 65%);animation:rn-pulse 3s ease-in-out infinite}
 .rn-door .c1{left:22%}.rn-door .c2{right:22%;height:26px}
 @keyframes rn-flick{0%,100%{transform:scale(1) skewX(0)}30%{transform:scale(.92,1.06) skewX(3deg)}60%{transform:scale(1.04,.95) skewX(-2deg)}}
-.rn-door .ava{position:relative;width:128px;height:128px;opacity:0}
-.rn-door .ava img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:2px solid var(--gd);box-shadow:0 0 0 5px rgba(10,8,14,.75),0 0 0 6px var(--gd2),0 0 40px rgba(255,180,90,.45)}
+.rn-door .ava{position:relative;z-index:1;flex:none;width:128px;height:128px;margin-bottom:34px;opacity:0}
+.rn-door .ava img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;border:1.5px solid var(--gd);box-shadow:0 0 0 4px #0b0910,0 0 0 5px rgba(216,180,110,.45),0 10px 30px rgba(0,0,0,.8),0 0 24px rgba(120,80,200,.25)}
 .rn-say{position:relative;margin-top:20px;width:min(92%,440px);padding:18px 18px 14px;border-radius:3px;background:linear-gradient(rgba(16,12,22,.92),rgba(10,8,14,.95));
 border:1px solid rgba(216,180,110,.5);box-shadow:0 0 0 4px rgba(10,8,14,.55),0 12px 30px rgba(0,0,0,.6);font-size:15px;opacity:0}
 .rn-say b{position:absolute;top:-13px;left:14px;padding:0 16px;font-size:12.5px;line-height:24px;letter-spacing:.35em;font-weight:normal;color:#17121d;background:linear-gradient(90deg,#f0d59a,#c9a35a)}
@@ -105,8 +120,8 @@ text-shadow:0 0 10px rgba(216,180,110,.9),0 0 26px rgba(216,180,110,.5),0 2px 0 
 /* 開門 */
 .rn:has(.k3[open]) .l{transform:rotateY(78deg);transition-delay:.55s}
 .rn:has(.k3[open]) .r{transform:rotateY(-78deg);transition-delay:.55s}
-.rn:has(.k3[open]) .rays{animation:rn-rays 4s .6s ease forwards}
-@keyframes rn-rays{0%{opacity:0;transform:rotate(0) scale(.6)}30%{opacity:1}100%{opacity:.25;transform:rotate(12deg) scale(1)}}
+.rn:has(.k3[open]) .room-sigil{animation:rn-rsig 2.4s .9s cubic-bezier(.2,.7,.3,1) forwards}
+@keyframes rn-rsig{0%{opacity:0;transform:scale(.7) rotate(-30deg);filter:brightness(2)}40%{opacity:.85}100%{opacity:.6;transform:scale(1) rotate(0);filter:none}}
 .rn:has(.k3[open]) .ava{animation:rn-in 1s 1.3s ease forwards}
 .rn:has(.k3[open]) .rn-say{animation:rn-in .8s 2s ease forwards}
 .rn:has(.k3[open]) .room{z-index:4;transition:z-index 0s 1.4s}
@@ -155,7 +170,7 @@ background:linear-gradient(#211c2b,#141119);box-shadow:0 0 0 3px #0e0c14,0 0 0 4
 background:radial-gradient(ellipse at 50% 0%,rgba(255,170,90,.24),transparent 55%),radial-gradient(ellipse at 50% 100%,rgba(255,120,60,.12),transparent 60%),#130c09}
 .rn:has(.rn-noa[open]) .rn-card{background:linear-gradient(170deg,#2a1d14,#1a120d)}
 .rn:has(.rn-noa[open]) .rn-sec{background:linear-gradient(170deg,#24180f,#170f0a)}
-.rn:has(.rn-noa[open]) .rn-door .room{background:radial-gradient(ellipse 70% 60% at 50% 62%,rgba(255,180,110,.6),transparent 70%),radial-gradient(ellipse at 50% 100%,#4a301e,#140c08 75%)}
+.rn:has(.rn-noa[open]) .rn-door .room{background:radial-gradient(ellipse 40% 45% at 14% 92%,rgba(255,170,90,.35),transparent 70%),radial-gradient(ellipse 40% 45% at 86% 92%,rgba(255,170,90,.3),transparent 70%),radial-gradient(ellipse 55% 45% at 50% 40%,rgba(255,150,90,.16),transparent 72%),linear-gradient(#140c08,#1c120c 60%,#0f0906)}
 
 /* ======================= 分段 ======================= */
 .rn-orn{display:flex;align-items:center;gap:12px;margin:26px 0 4px;color:var(--gd)}
@@ -406,7 +421,8 @@ background:linear-gradient(#f4e9cc,#dccaa0);box-shadow:0 20px 50px rgba(0,0,0,.8
 .rn-door .half{width:210px;height:210px;margin-top:-105px}
 .rn-door .l .half{right:-105px}.rn-door .r .half{left:-105px}
 .rn-k>summary{padding-top:326px}
-.rn-door .ava{width:108px;height:108px}
+.rn-door .ava{width:108px;height:108px;margin-bottom:24px}
+.rn-door .room-sigil{width:220px;height:220px;margin:-110px 0 0 -110px}
 .rn-rest{padding:0 10px}
 .rn-card{padding:16px 14px}
 .rn-card .ava2{width:92px;height:92px;margin:2px 20px 8px 2px}
@@ -432,8 +448,8 @@ background:linear-gradient(#f4e9cc,#dccaa0);box-shadow:0 20px 50px rgba(0,0,0,.8
 <!-- ===== 開場：深夜叩門 ===== -->
 <div class="rn-door">
 <div class="room">
-<i class="rays"></i><i class="candle c1"></i><i class="candle c2"></i>
-<div class="ava"><img src="https://img.obsidianfirelight.com/commissions/s-130891826-20261116-230858.png" alt="玄城凜夜"></div>
+<i class="mist m1"></i><i class="mist m2"></i><i class="candle c1"></i><i class="candle c2"></i><span class="motes"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+<div class="ava"><span class="room-sigil"><svg class='rn-sigil' viewBox='0 0 200 200' aria-hidden='true'><defs><path id='rnxRing1' d='M100,100 m-71,0 a71,71 0 1,1 142,0 a71,71 0 1,1 -142,0'/></defs><g class='ra'><circle cx='100' cy='100' r='94'/><circle cx='100' cy='100' r='90' stroke-width='.5'/><g class='tk'><line x1='188.0' y1='100.0' x2='180.0' y2='100.0'/><line x1='185.0' y1='122.8' x2='181.1' y2='121.7'/><line x1='176.2' y1='144.0' x2='169.3' y2='140.0'/><line x1='162.2' y1='162.2' x2='159.4' y2='159.4'/><line x1='144.0' y1='176.2' x2='140.0' y2='169.3'/><line x1='122.8' y1='185.0' x2='121.7' y2='181.1'/><line x1='100.0' y1='188.0' x2='100.0' y2='180.0'/><line x1='77.2' y1='185.0' x2='78.3' y2='181.1'/><line x1='56.0' y1='176.2' x2='60.0' y2='169.3'/><line x1='37.8' y1='162.2' x2='40.6' y2='159.4'/><line x1='23.8' y1='144.0' x2='30.7' y2='140.0'/><line x1='15.0' y1='122.8' x2='18.9' y2='121.7'/><line x1='12.0' y1='100.0' x2='20.0' y2='100.0'/><line x1='15.0' y1='77.2' x2='18.9' y2='78.3'/><line x1='23.8' y1='56.0' x2='30.7' y2='60.0'/><line x1='37.8' y1='37.8' x2='40.6' y2='40.6'/><line x1='56.0' y1='23.8' x2='60.0' y2='30.7'/><line x1='77.2' y1='15.0' x2='78.3' y2='18.9'/><line x1='100.0' y1='12.0' x2='100.0' y2='20.0'/><line x1='122.8' y1='15.0' x2='121.7' y2='18.9'/><line x1='144.0' y1='23.8' x2='140.0' y2='30.7'/><line x1='162.2' y1='37.8' x2='159.4' y2='40.6'/><line x1='176.2' y1='56.0' x2='169.3' y2='60.0'/><line x1='185.0' y1='77.2' x2='181.1' y2='78.3'/><animateTransform attributeName='transform' type='rotate' from='360 100 100' to='0 100 100' dur='90s' repeatCount='indefinite'/></g></g><g class='rb'><circle cx='100' cy='100' r='78' stroke-width='.6'/><path class='mk' transform='translate(100.0 29.0) rotate(0)' d='M-3 2 L0 -3 L3 2 Z M0 3.5 v.1'/><path class='mk' transform='translate(115.8 30.8) rotate(13)' d='M-3 0 H3 M0 -3 V3'/><path class='mk' transform='translate(130.8 36.0) rotate(26)' d='M-2.5 -2.5 L2.5 2.5 M2.5 -2.5 L-2.5 2.5'/><path class='mk' transform='translate(144.3 44.5) rotate(39)' d='M-3 -1 Q0 4 3 -1'/><path class='mk' transform='translate(155.5 55.7) rotate(51)' d='M0 -3.2 L2.6 0 L0 3.2 L-2.6 0 Z'/><path class='mk' transform='translate(164.0 69.2) rotate(64)' d='M-3 -2 V2 M0 -3 V3 M3 -2 V2'/><path class='mk' transform='translate(169.2 84.2) rotate(77)' d='M-2.6 0 a2.6 2.6 0 1 0 5.2 0 a2.6 2.6 0 1 0 -5.2 0 M0 0 v.1'/><path class='mk' transform='translate(171.0 100.0) rotate(90)' d='M-3 2 L0 -3 L3 2 Z M0 3.5 v.1'/><path class='mk' transform='translate(169.2 115.8) rotate(103)' d='M-3 0 H3 M0 -3 V3'/><path class='mk' transform='translate(164.0 130.8) rotate(116)' d='M-2.5 -2.5 L2.5 2.5 M2.5 -2.5 L-2.5 2.5'/><path class='mk' transform='translate(155.5 144.3) rotate(129)' d='M-3 -1 Q0 4 3 -1'/><path class='mk' transform='translate(144.3 155.5) rotate(141)' d='M0 -3.2 L2.6 0 L0 3.2 L-2.6 0 Z'/><path class='mk' transform='translate(130.8 164.0) rotate(154)' d='M-3 -2 V2 M0 -3 V3 M3 -2 V2'/><path class='mk' transform='translate(115.8 169.2) rotate(167)' d='M-2.6 0 a2.6 2.6 0 1 0 5.2 0 a2.6 2.6 0 1 0 -5.2 0 M0 0 v.1'/><path class='mk' transform='translate(100.0 171.0) rotate(180)' d='M-3 2 L0 -3 L3 2 Z M0 3.5 v.1'/><path class='mk' transform='translate(84.2 169.2) rotate(193)' d='M-3 0 H3 M0 -3 V3'/><path class='mk' transform='translate(69.2 164.0) rotate(206)' d='M-2.5 -2.5 L2.5 2.5 M2.5 -2.5 L-2.5 2.5'/><path class='mk' transform='translate(55.7 155.5) rotate(219)' d='M-3 -1 Q0 4 3 -1'/><path class='mk' transform='translate(44.5 144.3) rotate(231)' d='M0 -3.2 L2.6 0 L0 3.2 L-2.6 0 Z'/><path class='mk' transform='translate(36.0 130.8) rotate(244)' d='M-3 -2 V2 M0 -3 V3 M3 -2 V2'/><path class='mk' transform='translate(30.8 115.8) rotate(257)' d='M-2.6 0 a2.6 2.6 0 1 0 5.2 0 a2.6 2.6 0 1 0 -5.2 0 M0 0 v.1'/><path class='mk' transform='translate(29.0 100.0) rotate(270)' d='M-3 2 L0 -3 L3 2 Z M0 3.5 v.1'/><path class='mk' transform='translate(30.8 84.2) rotate(283)' d='M-3 0 H3 M0 -3 V3'/><path class='mk' transform='translate(36.0 69.2) rotate(296)' d='M-2.5 -2.5 L2.5 2.5 M2.5 -2.5 L-2.5 2.5'/><path class='mk' transform='translate(44.5 55.7) rotate(309)' d='M-3 -1 Q0 4 3 -1'/><path class='mk' transform='translate(55.7 44.5) rotate(321)' d='M0 -3.2 L2.6 0 L0 3.2 L-2.6 0 Z'/><path class='mk' transform='translate(69.2 36.0) rotate(334)' d='M-3 -2 V2 M0 -3 V3 M3 -2 V2'/><path class='mk' transform='translate(84.2 30.8) rotate(347)' d='M-2.6 0 a2.6 2.6 0 1 0 5.2 0 a2.6 2.6 0 1 0 -5.2 0 M0 0 v.1'/><circle cx='100' cy='100' r='64' stroke-width='.6'/><animateTransform attributeName='transform' type='rotate' from='0 100 100' to='360 100 100' dur='40s' repeatCount='indefinite'/></g><g class='rc'><polygon points='100.0,42.0 150.2,129.0 49.8,129.0'/><polygon points='150.2,71.0 100.0,158.0 49.8,71.0'/><circle cx='100' cy='100' r='30'/><g class='mid' transform='translate(0,-12) scale(1)'><polygon points='100.0,101.0 102.6,108.4 110.5,108.6 104.3,113.4 106.5,120.9 100.0,116.5 93.5,120.9 95.7,113.4 89.5,108.6 97.4,108.4'/><circle cx='100' cy='112' r='14' stroke-width='.8'/><circle cx='100' cy='112' r='2' fill='#b8342a' stroke='none'/></g></g></svg></span><img src="https://img.obsidianfirelight.com/commissions/s-130891826-20261116-230858.png" alt="玄城凜夜"></div>
 <div class="rn-say"><b>凜夜</b>
 <span class="rn-p"><q>……這個時間來，是急事吧。說吧，什麼委託。</q></span>
 <span class="rn-n"><q>……妳怎麼還沒睡。過來。</q></span>
