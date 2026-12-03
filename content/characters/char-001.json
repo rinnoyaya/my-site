@@ -1,7 +1,6 @@
 {
   "name": "玄城凜夜",
   "role": "玄城家第七任家主",
-  "order": 1,
   "avatarUrl": "https://img.obsidianfirelight.com/commissions/s-130891826-20261116-230858.png",
   "avatarSize": "自動",
   "summary": "玄城家的第七任家主咒術師\n也是黑曜石堡壘的主人",
@@ -24,6 +23,7 @@
     }
   ],
   "bio": "玄城家第七任家主 也是現任的家主\n因為討厭玄城家的黑暗，所以帶著自己的妻子搬到了龍之谷中的黑曜石堡壘\n對諾雅以外的人都挺冷淡的，根據有跟他委託的委託人回憶\n就是一個人狠話不多，收了錢就會辦事的咒術師",
+  "introHtml": "/intros/rinya.html",
   "refs": [
     {
       "imageUrl": "https://img.obsidianfirelight.com/commissions/img-4638-20261116-210924-53.png",
@@ -35,5 +35,7 @@
       "caption": "奇美拉設定",
       "size": "一般"
     }
-  ]
+  ],
+  "order": 1,
+  "hidden": false
 }
