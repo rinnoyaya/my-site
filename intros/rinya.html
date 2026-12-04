@@ -328,39 +328,103 @@ background:linear-gradient(4deg,transparent calc(var(--rb) - 2%),#fbf2ff calc(va
 
 
 /* ======================= 試著對他出手 ======================= */
+@property --hr{syntax:"<percentage>";inherits:false;initial-value:0%}
 .rn-atk .stage{position:relative;height:320px;overflow:hidden;border:1px solid rgba(216,180,110,.25);background:radial-gradient(ellipse 70% 60% at 50% 28%,rgba(110,80,170,.22),transparent 70%),linear-gradient(#0d0b13,#08070c)}
+.rn-atk .stage *{pointer-events:none}
 .rn-atk .st-bg{position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='200'%3E%3Cfilter id='f' x='0' y='0' width='1' height='1'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.008 0.02' numOctaves='4' seed='9' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.62 0 0 0 0 0.55 0 0 0 0 0.78 0 0 0 1.5 -0.55'/%3E%3C/filter%3E%3Crect width='400' height='200' filter='url(%23f)'/%3E%3C/svg%3E");background-size:400px 200px;opacity:.18;mix-blend-mode:screen;animation:rn-mist 30s linear infinite}
 .rn-atk .tgt{position:absolute;left:50%;top:92px;width:84px;height:84px;margin:-42px 0 0 -42px}
-.rn-atk .tgt img{position:absolute;inset:0;width:84px;height:84px;border-radius:50%;object-fit:cover;border:1.5px solid var(--gd);box-shadow:0 0 0 4px #0b0910,0 0 0 5px rgba(216,180,110,.4),0 8px 20px rgba(0,0,0,.8)}
+.rn-atk .tgt img{position:absolute;inset:0;z-index:2;width:84px;height:84px;border-radius:50%;object-fit:cover;border:1.5px solid var(--gd);box-shadow:0 0 0 4px #0b0910,0 0 0 5px rgba(216,180,110,.4),0 8px 20px rgba(0,0,0,.8)}
 /* 結界 */
-.rn-atk .ward{position:absolute;left:50%;top:50%;width:152px;height:152px;margin:-76px 0 0 -76px;border-radius:50%;opacity:.18;
-background-image:radial-gradient(circle,transparent 58%,rgba(216,180,110,.25) 70%,transparent 71%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='41.6' viewBox='0 0 24 41.6'%3E%3Cpath d='M12 0 L24 6.93 V20.8 L12 27.73 L0 20.8 V6.93 Z M12 27.73 V41.6 M0 41.6' fill='none' stroke='%23f3d79a' stroke-width='1'/%3E%3C/svg%3E");background-size:100% 100%,14px 24.3px;
--webkit-mask:radial-gradient(circle,transparent 46%,#000 62%,#000 69%,transparent 71%);mask:radial-gradient(circle,transparent 46%,#000 62%,#000 69%,transparent 71%);
-box-shadow:0 0 0 1px rgba(216,180,110,.35);animation:rn-ward 5s ease-in-out infinite}
-@keyframes rn-ward{50%{opacity:.3}}
-/* 訪客的咒 */
-.rn-atk .orb{position:absolute;left:50%;top:292px;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;opacity:0}
-.rn-atk .o-curse{background:radial-gradient(circle at 40% 38%,#d9b6ff,#6b2fb8 40%,#1a0630 70%);box-shadow:0 0 14px 4px rgba(120,50,220,.75),0 0 30px 10px rgba(40,0,80,.6)}
-.rn-atk .o-bind{background:radial-gradient(circle,transparent 42%,#ff6a5a 46%,#b8342a 58%,transparent 62%),radial-gradient(circle,#ffd1c8 0 12%,transparent 16%);box-shadow:0 0 14px 3px rgba(220,60,40,.7)}
-.rn-atk .o-charm{background:radial-gradient(circle at 45% 40%,#fff0f6,#ff8ac0 45%,rgba(255,80,160,.0) 72%);box-shadow:0 0 20px 8px rgba(255,120,190,.55)}
-.rn-atk .back{position:absolute;left:50%;top:166px;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;opacity:0;background:var(--bc,#8a3ee0);box-shadow:0 0 20px 8px var(--bc,#8a3ee0)}
-.rn-atk .shards{position:absolute;left:50%;top:166px;width:0;height:0}
-.rn-atk .shards i{position:absolute;left:-4px;top:-4px;width:8px;height:12px;opacity:0;background:var(--bc,#c79bff);-webkit-clip-path:polygon(50% 0,100% 100%,0 70%);clip-path:polygon(50% 0,100% 100%,0 70%);box-shadow:0 0 6px var(--bc,#c79bff)}
-.rn-atk .crk{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none}
-.rn-atk .crk path{fill:none;stroke:rgba(235,240,255,.85);stroke-width:1.4;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 2px #fff);stroke-dasharray:1;stroke-dashoffset:1}
-.rn-atk .flash{position:absolute;inset:0;opacity:0;background:radial-gradient(circle at 50% 78%,rgba(255,255,255,.85),transparent 55%);pointer-events:none}
-/* 諾雅的冰和火 */
-.rn-atk .ice{position:absolute;left:10%;top:300px;width:8px;height:26px;opacity:0;background:linear-gradient(#ffffff,#bfe9ff 40%,#5fb8f0);-webkit-clip-path:polygon(50% 0,100% 30%,70% 100%,30% 100%,0 30%);clip-path:polygon(50% 0,100% 30%,70% 100%,30% 100%,0 30%);
-filter:drop-shadow(0 0 5px #9fdcff)}
-.rn-atk .fire{position:absolute;left:88%;top:300px;width:26px;height:26px;margin-left:-13px;border-radius:50%;opacity:0;background:radial-gradient(circle at 45% 40%,#fff6d0,#ffb44a 35%,#e8501c 65%,rgba(180,30,0,0) 72%);box-shadow:0 0 18px 6px rgba(255,120,40,.6)}
-.rn-atk .frost{position:absolute;inset:-14px;border-radius:50%;opacity:0;background:radial-gradient(circle,transparent 52%,rgba(210,240,255,.85) 60%,rgba(140,210,255,.35) 68%,transparent 74%);filter:drop-shadow(0 0 6px #bfe9ff)}
-.rn-atk .warm{position:absolute;inset:-18px;border-radius:50%;opacity:0;background:radial-gradient(circle,rgba(255,180,90,.0) 45%,rgba(255,170,80,.5) 60%,transparent 74%)}
-.rn-atk .flakes,.rn-atk .sparks{position:absolute;left:50%;top:92px;width:0;height:0}
-.rn-atk .flakes i,.rn-atk .sparks i{position:absolute;left:-3px;top:-3px;width:6px;height:6px;border-radius:50%;opacity:0}
-.rn-atk .flakes i{background:#e8f8ff;box-shadow:0 0 6px #9fdcff}
-.rn-atk .sparks i{width:4px;height:4px;background:#fff0c0;box-shadow:0 0 6px 2px #ff9a3a}
+.rn-atk .ward,.rn-atk .hit{position:absolute;left:50%;top:50%;width:152px;height:152px;margin:-76px 0 0 -76px;border-radius:50%}
+.rn-atk .ward{opacity:.2;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='41.6' viewBox='0 0 24 41.6'%3E%3Cpath d='M12 0 L24 6.93 V20.8 L12 27.73 L0 20.8 V6.93 Z M12 27.73 V41.6 M0 41.6' fill='none' stroke='%23f3d79a' stroke-width='1'/%3E%3C/svg%3E");background-size:14px 24.3px;
+-webkit-mask:radial-gradient(circle,transparent 48%,rgba(0,0,0,.5) 60%,#000 69%,transparent 71%);mask:radial-gradient(circle,transparent 48%,rgba(0,0,0,.5) 60%,#000 69%,transparent 71%);
+box-shadow:0 0 0 1px rgba(216,180,110,.3);animation:rn-ward 5s ease-in-out infinite}
+@keyframes rn-ward{50%{opacity:.32}}
+.rn-atk .hit{--hr:0%;opacity:0;z-index:3;background-image:radial-gradient(circle at 50% 100%,#fff 0,rgba(255,240,200,.9) 10%,transparent 45%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='41.6' viewBox='0 0 24 41.6'%3E%3Cpath d='M12 0 L24 6.93 V20.8 L12 27.73 L0 20.8 V6.93 Z M12 27.73 V41.6 M0 41.6' fill='none' stroke='%23f3d79a' stroke-width='1'/%3E%3C/svg%3E"),radial-gradient(circle,rgba(255,220,150,.35),rgba(255,220,150,.35));background-size:100% 100%,14px 24.3px,100% 100%;
+filter:drop-shadow(0 0 4px #ffe3a0) drop-shadow(0 0 10px rgba(216,180,110,.8));
+-webkit-mask-image:radial-gradient(circle at 50% 100%,#000 var(--hr),transparent calc(var(--hr) + 14%)),radial-gradient(circle,transparent 48%,#000 60%,#000 69%,transparent 71%);
+mask-image:radial-gradient(circle at 50% 100%,#000 var(--hr),transparent calc(var(--hr) + 14%)),radial-gradient(circle,transparent 48%,#000 60%,#000 69%,transparent 71%);
+-webkit-mask-composite:source-in;mask-composite:intersect}
+@keyframes rn-hit{0%{--hr:0%;opacity:1}55%{opacity:1}100%{--hr:130%;opacity:0}}
+/* 飛行中的咒、火球、冰：.pj 是一個點，裡面疊核心、外圈、尾巴 */
+.rn-atk .pj{position:absolute;width:0;height:0;opacity:0;z-index:4}
+.rn-atk .pj i{position:absolute;display:block}
+.rn-atk .pj .cr{left:-11px;top:-11px;width:22px;height:22px;border-radius:50%;background:radial-gradient(circle,#fff,var(--c1) 40%,var(--c2) 75%,transparent 80%);box-shadow:0 0 12px 4px var(--g),0 0 28px 10px var(--g)}
+.rn-atk .pj .au{left:-34px;top:-34px;width:68px;height:68px;border-radius:50%;mix-blend-mode:screen;background:radial-gradient(circle,var(--c1) 0 15%,var(--c2) 40%,var(--c3) 62%,transparent 72%);
+-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'%3E%3Cfilter id='f' x='0' y='0' width='1' height='1'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.018 0.055' numOctaves='4' seed='5' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 4.6 -2.05'/%3E%3C/filter%3E%3Crect width='256' height='256' filter='url(%23f)'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'%3E%3Cfilter id='f' x='0' y='0' width='1' height='1'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.018 0.055' numOctaves='4' seed='5' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 4.6 -2.05'/%3E%3C/filter%3E%3Crect width='256' height='256' filter='url(%23f)'/%3E%3C/svg%3E");-webkit-mask-size:60px 90px;mask-size:60px 90px;animation:rn-spin .5s linear infinite,rn-aura .25s ease-in-out infinite alternate}
+@keyframes rn-aura{to{transform:scale(1.15) rotate(40deg)}}
+.rn-atk .pj .tl{left:-14px;top:-4px;width:28px;height:110px;border-radius:50% 50% 45% 45%;mix-blend-mode:screen;background:linear-gradient(var(--c1),var(--c2) 30%,transparent 88%);
+-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'%3E%3Cfilter id='f' x='0' y='0' width='1' height='1'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.03 0.085' numOctaves='3' seed='12' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 5 -2.3'/%3E%3C/filter%3E%3Crect width='256' height='256' filter='url(%23f)'/%3E%3C/svg%3E"),linear-gradient(#000 40%,transparent);mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'%3E%3Cfilter id='f' x='0' y='0' width='1' height='1'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.03 0.085' numOctaves='3' seed='12' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 5 -2.3'/%3E%3C/filter%3E%3Crect width='256' height='256' filter='url(%23f)'/%3E%3C/svg%3E"),linear-gradient(#000 40%,transparent);-webkit-mask-size:34px 70px,100% 100%;mask-size:34px 70px,100% 100%;
+-webkit-mask-composite:source-in;mask-composite:intersect;animation:rn-tail .25s linear infinite;filter:blur(1.4px) drop-shadow(0 0 6px var(--g))}
+@keyframes rn-tail{from{-webkit-mask-position:0 0,0 0;mask-position:0 0,0 0}to{-webkit-mask-position:0 70px,0 0;mask-position:0 70px,0 0}}
+.rn-atk .v-curse{--c1:#efdcff;--c2:#9a4ef0;--c3:rgba(50,10,90,.9);--g:rgba(140,60,240,.7)}
+.rn-atk .v-bind{--c1:#ffe2da;--c2:#e8503e;--c3:rgba(110,10,10,.9);--g:rgba(230,70,50,.7)}
+.rn-atk .v-charm{--c1:#fff0f8;--c2:#ff7ab8;--c3:rgba(150,20,90,.85);--g:rgba(255,110,180,.65)}
+.rn-atk .v-curse,.rn-atk .v-bind,.rn-atk .v-charm{left:50%;top:296px}
+@keyframes rn-vfly{0%{opacity:0;top:296px;transform:scale(.5)}12%{opacity:1}92%{opacity:1;top:170px;transform:scale(1)}100%{opacity:0;top:166px;transform:scale(2)}}
+/* 撞擊：衝擊波、火花、反彈的光束、玻璃裂痕 */
+.rn-atk .sw{position:absolute;left:50%;top:166px;width:120px;height:44px;margin:-22px 0 0 -60px;border-radius:50%;opacity:0;border:2px solid var(--c2,#c79bff);box-shadow:0 0 14px var(--c2,#c79bff),inset 0 0 10px var(--c2,#c79bff)}
+@keyframes rn-sw{0%{opacity:1;transform:scale(.2)}100%{opacity:0;transform:scale(2.4)}}
+.rn-atk .sks{position:absolute;left:50%;top:166px}
+.rn-atk .sks i{position:absolute;left:-1px;top:-24px;width:2px;height:24px;opacity:0;transform-origin:50% 100%;background:linear-gradient(transparent,var(--c1,#fff) 60%,#fff)}
+.rn-atk .sks i:nth-child(1){--a:-80deg}.rn-atk .sks i:nth-child(2){--a:-60deg}.rn-atk .sks i:nth-child(3){--a:-30deg}.rn-atk .sks i:nth-child(4){--a:80deg}.rn-atk .sks i:nth-child(5){--a:60deg}
+.rn-atk .sks i:nth-child(6){--a:30deg}.rn-atk .sks i:nth-child(7){--a:-120deg}.rn-atk .sks i:nth-child(8){--a:120deg}.rn-atk .sks i:nth-child(9){--a:-150deg}.rn-atk .sks i:nth-child(10){--a:155deg}
+@keyframes rn-sk{0%{opacity:1;transform:rotate(var(--a)) translateY(0) scaleY(.4)}100%{opacity:0;transform:rotate(var(--a)) translateY(-70px) scaleY(1.2)}}
+.rn-atk .beam{position:absolute;left:50%;top:166px;width:6px;height:0;margin-left:-3px;opacity:0;border-radius:3px;background:linear-gradient(rgba(255,255,255,0),var(--c2,#c79bff) 30%,#fff);box-shadow:0 0 10px 3px var(--c2,#c79bff),0 0 24px 8px var(--c2,#c79bff)}
+@keyframes rn-beam{0%{opacity:1;height:0}80%{opacity:1;height:84px}100%{opacity:0;height:90px}}
+.rn-atk .crk{position:absolute;inset:0;width:100%;height:100%;opacity:0}
+.rn-atk .crk path{fill:none;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:1;stroke-linecap:round}
+.rn-atk .crk .dk path{stroke:rgba(0,0,0,.65);stroke-width:3.2}
+.rn-atk .crk .lt path{stroke:rgba(240,245,255,.92);stroke-width:1.2;filter:drop-shadow(0 0 2px rgba(255,255,255,.9))}
+.rn-atk .crk .dk{transform:translate(1.5px,1.5px)}
+.rn-atk .crk .ip{fill:rgba(255,255,255,.9);filter:drop-shadow(0 0 6px #fff);opacity:0}
+.rn-atk .chips{position:absolute;left:50%;top:78%}
+.rn-atk .chips i{position:absolute;width:9px;height:7px;opacity:0;background:linear-gradient(135deg,rgba(255,255,255,.9),rgba(200,220,255,.35));border:1px solid rgba(255,255,255,.6);-webkit-clip-path:polygon(0 0,100% 30%,60% 100%);clip-path:polygon(0 0,100% 30%,60% 100%)}
+.rn-atk .chips i:nth-child(1){--dx:-40px;left:-10px}.rn-atk .chips i:nth-child(2){--dx:30px;left:6px}.rn-atk .chips i:nth-child(3){--dx:-18px;left:-30px;top:-20px}.rn-atk .chips i:nth-child(4){--dx:52px;left:20px;top:-10px}
+.rn-atk .chips i:nth-child(5){--dx:-60px;left:-50px;top:10px}.rn-atk .chips i:nth-child(6){--dx:12px;left:36px;top:-30px}.rn-atk .chips i:nth-child(7){--dx:-26px;left:-4px;top:-40px}.rn-atk .chips i:nth-child(8){--dx:44px;left:50px;top:6px}
+@keyframes rn-chip{0%{opacity:1;transform:translate(0,0) rotate(0)}100%{opacity:0;transform:translate(var(--dx),110px) rotate(320deg)}}
+.rn-atk .flash{position:absolute;inset:0;opacity:0;background:radial-gradient(circle at 50% 78%,rgba(255,255,255,.95),rgba(255,255,255,.25) 30%,transparent 60%)}
+/* 諾雅的冰槍 */
+.rn-atk .n-ice .xt{left:-6px;top:-22px;width:12px;height:44px;background:linear-gradient(90deg,#ffffff 0,#d8f3ff 46%,#7cc4ef 54%,#3f8fcb 100%);
+-webkit-clip-path:polygon(50% 0,100% 24%,82% 100%,18% 100%,0 24%);clip-path:polygon(50% 0,100% 24%,82% 100%,18% 100%,0 24%);filter:drop-shadow(0 0 4px #bfe9ff) drop-shadow(0 0 10px rgba(127,211,255,.7))}
+.rn-atk .n-ice .tl{left:-6px;top:14px;width:12px;height:90px;border-radius:50%;mix-blend-mode:normal;background:linear-gradient(rgba(240,250,255,.9),rgba(170,225,255,.4) 45%,transparent);filter:blur(3px);-webkit-mask:none;mask:none;animation:none}
+.rn-atk .n-ice{transform:rotate(38deg)}
+.rn-atk .s1{left:8%;top:298px}.rn-atk .s2{left:16%;top:312px}.rn-atk .s3{left:3%;top:282px}
+@keyframes rn-icefly{0%{opacity:0}12%{opacity:1}90%{opacity:1}100%{opacity:0;left:calc(50% - 18px);top:112px}}
+.rn-atk .icebloom{position:absolute;left:50%;top:50%;z-index:1;width:200px;height:200px;margin:-100px 0 0 -100px;opacity:0;filter:drop-shadow(0 0 4px #bfe9ff) drop-shadow(0 0 12px rgba(127,211,255,.6))}
+@keyframes rn-bloom{0%{opacity:0;transform:scale(.45) rotate(-8deg)}35%{opacity:1;transform:scale(1.06)}50%{transform:scale(1)}80%{opacity:1}100%{opacity:0;transform:scale(1.02)}}
+.rn-atk .frost{position:absolute;inset:-12px;z-index:3;border-radius:50%;opacity:0;background:radial-gradient(circle,transparent 54%,rgba(220,245,255,.9) 60%,rgba(150,215,255,.4) 67%,transparent 73%);filter:drop-shadow(0 0 5px #bfe9ff)}
+@keyframes rn-frost{0%{opacity:0;transform:scale(.8)}20%{opacity:1;transform:scale(1)}100%{opacity:.3}}
+.rn-atk .mist{position:absolute;left:50%;top:92px;width:260px;height:180px;margin:-90px 0 0 -130px;opacity:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='200'%3E%3Cfilter id='f' x='0' y='0' width='1' height='1'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.008 0.02' numOctaves='4' seed='9' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.62 0 0 0 0 0.55 0 0 0 0 0.78 0 0 0 1.5 -0.55'/%3E%3C/filter%3E%3Crect width='400' height='200' filter='url(%23f)'/%3E%3C/svg%3E");background-size:260px 140px;filter:hue-rotate(160deg) saturate(.6) brightness(1.6);mix-blend-mode:screen;
+-webkit-mask:radial-gradient(ellipse,#000 20%,transparent 65%);mask:radial-gradient(ellipse,#000 20%,transparent 65%)}
+@keyframes rn-coldmist{0%{opacity:0;transform:scale(.6)}25%{opacity:.85}100%{opacity:0;transform:scale(1.3) translateY(20px)}}
+.rn-atk .flakes,.rn-atk .sparks{position:absolute;left:50%;top:92px}
+.rn-atk .flakes i,.rn-atk .sparks i{position:absolute;left:-2px;top:-2px;border-radius:50%;opacity:0}
+.rn-atk .flakes i{width:4px;height:4px;background:#f0fbff;box-shadow:0 0 5px #bfe9ff}
+.rn-atk .flakes i:nth-child(1){--dx:-60px;--dy:70px}.rn-atk .flakes i:nth-child(2){--dx:52px;--dy:84px}.rn-atk .flakes i:nth-child(3){--dx:-26px;--dy:100px}.rn-atk .flakes i:nth-child(4){--dx:30px;--dy:110px}
+.rn-atk .flakes i:nth-child(5){--dx:-80px;--dy:30px}.rn-atk .flakes i:nth-child(6){--dx:84px;--dy:40px}.rn-atk .flakes i:nth-child(7){--dx:-44px;--dy:130px}.rn-atk .flakes i:nth-child(8){--dx:10px;--dy:140px}
+@keyframes rn-flake{0%{opacity:0;transform:translate(0,0)}15%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy))}}
+/* 諾雅的火球 */
+.rn-atk .n-fire{--c1:#fff6d6;--c2:#ffa040;--c3:rgba(230,80,20,.9);--g:rgba(255,120,40,.7);transform:rotate(-40deg)}
+.rn-atk .f1{left:90%;top:300px}.rn-atk .f2{left:80%;top:314px}
+.rn-atk .f2 .au{transform:scale(.7)}.rn-atk .f2 .cr{transform:scale(.7)}
+@keyframes rn-firefly{0%{opacity:0}12%{opacity:1}90%{opacity:1}100%{opacity:0;left:calc(50% + 16px);top:108px}}
+.rn-atk .flring{position:absolute;left:50%;top:50%;z-index:3;width:170px;height:190px;margin:-110px 0 0 -85px;opacity:0;mix-blend-mode:screen;
+background:linear-gradient(to top,#fff3c0,#ffb347 25%,#ee5a1e 55%,rgba(160,30,0,0) 90%);
+-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'%3E%3Cfilter id='f' x='0' y='0' width='1' height='1'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.018 0.055' numOctaves='4' seed='5' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 4.6 -2.05'/%3E%3C/filter%3E%3Crect width='256' height='256' filter='url(%23f)'/%3E%3C/svg%3E"),radial-gradient(ellipse 50% 45% at 50% 58%,transparent 52%,#000 62%,#000 82%,transparent 100%);mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'%3E%3Cfilter id='f' x='0' y='0' width='1' height='1'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.018 0.055' numOctaves='4' seed='5' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 4.6 -2.05'/%3E%3C/filter%3E%3Crect width='256' height='256' filter='url(%23f)'/%3E%3C/svg%3E"),radial-gradient(ellipse 50% 45% at 50% 58%,transparent 52%,#000 62%,#000 82%,transparent 100%);
+-webkit-mask-size:90px 150px,100% 100%;mask-size:90px 150px,100% 100%;-webkit-mask-composite:source-in;mask-composite:intersect}
+@keyframes rn-flring{0%{opacity:0;transform:scale(.7)}18%{opacity:1;transform:scale(1)}75%{opacity:.9}100%{opacity:0;transform:scale(1.05) translateY(-6px)}}
+@keyframes rn-flmove{from{-webkit-mask-position:0 0,0 0;mask-position:0 0,0 0}to{-webkit-mask-position:0 -150px,0 0;mask-position:0 -150px,0 0}}
+.rn-atk .warm{position:absolute;inset:-26px;z-index:1;border-radius:50%;opacity:0;background:radial-gradient(circle,rgba(255,170,80,.0) 40%,rgba(255,150,60,.45) 58%,transparent 74%)}
+@keyframes rn-warmglow{0%{opacity:0}15%{opacity:1}100%{opacity:.25}}
+.rn-atk .sparks i{width:3px;height:3px;background:#fff0c0;box-shadow:0 0 5px 2px #ff9a3a}
+.rn-atk .sparks i:nth-child(1){--dx:-40px;--dy:-60px}.rn-atk .sparks i:nth-child(2){--dx:44px;--dy:-54px}.rn-atk .sparks i:nth-child(3){--dx:-62px;--dy:-14px}.rn-atk .sparks i:nth-child(4){--dx:60px;--dy:-20px}
+.rn-atk .sparks i:nth-child(5){--dx:-18px;--dy:-80px}.rn-atk .sparks i:nth-child(6){--dx:22px;--dy:-76px}.rn-atk .sparks i:nth-child(7){--dx:-30px;--dy:-100px}.rn-atk .sparks i:nth-child(8){--dx:34px;--dy:-96px}
+.rn-atk .smk2{position:absolute;left:50%;top:40px;width:200px;height:120px;margin-left:-100px;opacity:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='200'%3E%3Cfilter id='f' x='0' y='0' width='1' height='1'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.008 0.02' numOctaves='4' seed='9' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.62 0 0 0 0 0.55 0 0 0 0 0.78 0 0 0 1.5 -0.55'/%3E%3C/filter%3E%3Crect width='400' height='200' filter='url(%23f)'/%3E%3C/svg%3E");background-size:200px 110px;filter:grayscale(1) brightness(.9);
+-webkit-mask:radial-gradient(ellipse,#000 20%,transparent 65%);mask:radial-gradient(ellipse,#000 20%,transparent 65%)}
+@keyframes rn-smk2{0%{opacity:0;transform:translateY(30px) scale(.7)}30%{opacity:.5}100%{opacity:0;transform:translateY(-40px) scale(1.3)}}
 /* 台詞 */
-.rn-atk .line{position:absolute;left:12px;right:12px;bottom:12px;padding:10px 14px;font-size:14px;line-height:1.7;background:rgba(10,8,14,.88);border:1px solid rgba(216,180,110,.4);opacity:0}
+.rn-atk .line{position:absolute;left:12px;right:12px;bottom:12px;z-index:6;padding:10px 14px;font-size:14px;line-height:1.7;background:rgba(10,8,14,.9);border:1px solid rgba(216,180,110,.4);opacity:0}
 .rn-atk .line>span{display:none}
 .rn-atk .line b{display:inline-block;margin-right:8px;padding:0 8px;font-size:11.5px;font-weight:normal;letter-spacing:.2em;color:#17121d;background:var(--gd)}
 .rn-atk .line em{display:block;font-style:normal;font-size:12.5px;color:var(--mu);margin-top:2px}
@@ -374,52 +438,49 @@ filter:drop-shadow(0 0 5px #9fdcff)}
 .atk .dot{flex:none;width:12px;height:12px;border-radius:50%}
 .atk .c1{background:#8a3ee0;box-shadow:0 0 8px #8a3ee0}.atk .c2{background:#d0463a;box-shadow:0 0 8px #d0463a}.atk .c3{background:#ff8ac0;box-shadow:0 0 8px #ff8ac0}
 .atk .c4{background:#9fdcff;box-shadow:0 0 8px #9fdcff}.atk .c5{background:#ff9a3a;box-shadow:0 0 8px #ff9a3a}.atk .c6{background:linear-gradient(90deg,#9fdcff 50%,#ff9a3a 50%)}
-/* ---- 訪客出手：被結界擋下、反彈 ---- */
-.rn:not(:has(.rn-noa[open])) .rn-atk:has(.a-curse[open]){--bc:#a46bf0}
-.rn:not(:has(.rn-noa[open])) .rn-atk:has(.a-bind[open]){--bc:#ff6a5a}
-.rn:not(:has(.rn-noa[open])) .rn-atk:has(.a-charm[open]){--bc:#ff9ac8}
-.rn:not(:has(.rn-noa[open])) .rn-atk:has(.a-curse[open]) .o-curse,.rn:not(:has(.rn-noa[open])) .rn-atk:has(.a-bind[open]) .o-bind,.rn:not(:has(.rn-noa[open])) .rn-atk:has(.a-charm[open]) .o-charm{animation:rn-shoot .62s cubic-bezier(.4,0,.8,.6) forwards}
-@keyframes rn-shoot{0%{opacity:0;transform:translateY(0) scale(.6)}15%{opacity:1}88%{opacity:1;transform:translateY(-126px) scale(1)}100%{opacity:0;transform:translateY(-126px) scale(1.8)}}
-.rn:not(:has(.rn-noa[open])) .rn-atk:has(.v-atk[open]) .ward{animation:rn-block .9s .52s ease forwards}
-@keyframes rn-block{0%{opacity:.2}12%{opacity:1;filter:brightness(2) drop-shadow(0 0 10px #f3d79a);transform:scale(1.06)}100%{opacity:.35;filter:none;transform:none}}
-.rn:not(:has(.rn-noa[open])) .rn-atk:has(.v-atk[open]) .shards i{animation:rn-shard .9s .55s ease-out forwards}
-.rn-atk .shards i:nth-child(1){--dx:-60px;--dy:-30px;--r:-120deg}.rn-atk .shards i:nth-child(2){--dx:55px;--dy:-40px;--r:140deg}.rn-atk .shards i:nth-child(3){--dx:-80px;--dy:20px;--r:-200deg}.rn-atk .shards i:nth-child(4){--dx:75px;--dy:25px;--r:220deg}
-.rn-atk .shards i:nth-child(5){--dx:-30px;--dy:60px;--r:-90deg}.rn-atk .shards i:nth-child(6){--dx:35px;--dy:70px;--r:100deg}.rn-atk .shards i:nth-child(7){--dx:-100px;--dy:-5px;--r:-260deg}.rn-atk .shards i:nth-child(8){--dx:100px;--dy:-10px;--r:280deg}
-@keyframes rn-shard{0%{opacity:1;transform:translate(0,0) rotate(0)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(var(--r))}}
-.rn:not(:has(.rn-noa[open])) .rn-atk:has(.v-atk[open]) .back{animation:rn-back .4s .68s cubic-bezier(.5,0,1,.5) forwards}
-@keyframes rn-back{0%{opacity:1;transform:translateY(0) scale(1)}80%{opacity:.85;transform:translateY(95px) scale(5);filter:blur(2px)}100%{opacity:0;transform:translateY(110px) scale(6.5);filter:blur(4px)}}
-.rn:not(:has(.rn-noa[open])) .rn-atk:has(.v-atk[open]) .flash{animation:rn-hitflash .6s 1.05s ease-out forwards}
-@keyframes rn-hitflash{0%{opacity:1}100%{opacity:0}}
+/* ---- 觸發：訪客 ---- */
+.rn:not(:has(.rn-noa[open])) .rn-atk:has(.a-curse[open]){--c1:#efdcff;--c2:#b47bff}
+.rn:not(:has(.rn-noa[open])) .rn-atk:has(.a-bind[open]){--c1:#ffe2da;--c2:#ff6a52}
+.rn:not(:has(.rn-noa[open])) .rn-atk:has(.a-charm[open]){--c1:#fff0f8;--c2:#ff8cc4}
+.rn:not(:has(.rn-noa[open])) .rn-atk:has(.a-curse[open]) .v-curse,.rn:not(:has(.rn-noa[open])) .rn-atk:has(.a-bind[open]) .v-bind,.rn:not(:has(.rn-noa[open])) .rn-atk:has(.a-charm[open]) .v-charm{animation:rn-vfly .62s cubic-bezier(.45,0,.9,.6) forwards}
+.rn:not(:has(.rn-noa[open])) .rn-atk:has(.v-atk[open]) .hit{animation:rn-hit .9s .58s ease-out forwards}
+.rn:not(:has(.rn-noa[open])) .rn-atk:has(.v-atk[open]) .ward{animation:rn-wardhit 1.2s .58s ease forwards}
+@keyframes rn-wardhit{0%{opacity:.25}15%{opacity:.9;transform:scale(1.04)}100%{opacity:.3;transform:none}}
+.rn:not(:has(.rn-noa[open])) .rn-atk:has(.v-atk[open]) .sw{animation:rn-sw .6s .6s ease-out forwards}
+.rn:not(:has(.rn-noa[open])) .rn-atk:has(.v-atk[open]) .sks i{animation:rn-sk .5s .6s ease-out forwards}
+.rn:not(:has(.rn-noa[open])) .rn-atk:has(.v-atk[open]) .beam{animation:rn-beam .32s .72s cubic-bezier(.5,0,1,.6) forwards}
 .rn:not(:has(.rn-noa[open])) .rn-atk:has(.v-atk[open]) .crk{opacity:1}
-.rn:not(:has(.rn-noa[open])) .rn-atk:has(.v-atk[open]) .crk path{animation:rn-draw .35s 1.05s ease-out forwards}
-.rn:not(:has(.rn-noa[open])) .rn-atk:has(.v-atk[open]) .stage{animation:rn-stshake .4s 1.05s ease}
-@keyframes rn-stshake{20%{transform:translate(-5px,3px)}40%{transform:translate(4px,-3px)}60%{transform:translate(-3px,2px)}80%{transform:translate(2px,-1px)}}
+.rn:not(:has(.rn-noa[open])) .rn-atk:has(.v-atk[open]) .crk path{animation:rn-draw .3s 1.02s ease-out forwards}
+.rn:not(:has(.rn-noa[open])) .rn-atk:has(.v-atk[open]) .crk .ip{animation:rn-ip .5s 1.02s ease-out forwards}
+@keyframes rn-ip{0%{opacity:1;r:4}100%{opacity:.85;r:6}}
+.rn:not(:has(.rn-noa[open])) .rn-atk:has(.v-atk[open]) .chips i{animation:rn-chip 1s 1.05s cubic-bezier(.3,0,.8,1) forwards}
+.rn:not(:has(.rn-noa[open])) .rn-atk:has(.v-atk[open]) .flash{animation:rn-hitflash .7s 1s ease-out forwards}
+@keyframes rn-hitflash{0%{opacity:1}100%{opacity:0}}
+.rn:not(:has(.rn-noa[open])) .rn-atk:has(.v-atk[open]) .stage{animation:rn-stshake .45s 1s ease}
+@keyframes rn-stshake{15%{transform:translate(-6px,3px)}35%{transform:translate(5px,-3px)}55%{transform:translate(-3px,2px)}75%{transform:translate(2px,-1px)}}
 .rn:not(:has(.rn-noa[open])) .rn-atk:has(.a-curse[open]) .l-curse,.rn:not(:has(.rn-noa[open])) .rn-atk:has(.a-bind[open]) .l-bind,.rn:not(:has(.rn-noa[open])) .rn-atk:has(.a-charm[open]) .l-charm{display:block}
 .rn:not(:has(.rn-noa[open])) .rn-atk:has(.v-atk[open]) .line{animation:rn-in .6s 1.5s ease forwards}
-/* ---- 諾雅出手：他不擋，接得很開心 ---- */
-.rn:has(.rn-noa[open]) .rn-atk:has(.n-atk[open]) .ward{animation:rn-open 1s ease forwards}
-@keyframes rn-open{to{opacity:0;transform:scale(1.4)}}
-.rn:has(.rn-noa[open]) .rn-atk:has(.a-ice[open]) .ice,.rn:has(.rn-noa[open]) .rn-atk:has(.a-both[open]) .ice{animation:rn-icefly .6s cubic-bezier(.3,0,.7,1) forwards}
-.rn-atk .i2{left:16%;top:310px;animation-delay:.12s!important}.rn-atk .i3{left:6%;top:285px;animation-delay:.24s!important}
-@keyframes rn-icefly{0%{opacity:0;transform:rotate(38deg)}15%{opacity:1}100%{opacity:0;left:50%;top:92px;transform:rotate(38deg) scale(.6)}}
-.rn:has(.rn-noa[open]) .rn-atk:has(.a-ice[open]) .frost,.rn:has(.rn-noa[open]) .rn-atk:has(.a-both[open]) .frost{animation:rn-frost 2.4s .55s ease forwards}
-@keyframes rn-frost{0%{opacity:0;transform:scale(.7)}15%{opacity:1;transform:scale(1)}100%{opacity:.25}}
-.rn:has(.rn-noa[open]) .rn-atk:has(.a-ice[open]) .tgt img,.rn:has(.rn-noa[open]) .rn-atk:has(.a-both[open]) .tgt img{animation:rn-chill 1.6s .55s ease}
-@keyframes rn-chill{20%{filter:saturate(.4) brightness(1.2) hue-rotate(-20deg)}}
-.rn:has(.rn-noa[open]) .rn-atk:has(.a-ice[open]) .flakes i,.rn:has(.rn-noa[open]) .rn-atk:has(.a-both[open]) .flakes i{animation:rn-flake 1.6s .6s ease-out forwards}
-.rn-atk .flakes i:nth-child(1){--dx:-50px;--dy:40px}.rn-atk .flakes i:nth-child(2){--dx:46px;--dy:52px}.rn-atk .flakes i:nth-child(3){--dx:-28px;--dy:70px}.rn-atk .flakes i:nth-child(4){--dx:30px;--dy:80px}.rn-atk .flakes i:nth-child(5){--dx:-62px;--dy:10px}.rn-atk .flakes i:nth-child(6){--dx:64px;--dy:20px}
-@keyframes rn-flake{0%{opacity:1;transform:translate(0,0)}100%{opacity:0;transform:translate(var(--dx),var(--dy))}}
-.rn:has(.rn-noa[open]) .rn-atk:has(.a-fire[open]) .f1,.rn:has(.rn-noa[open]) .rn-atk:has(.a-both[open]) .f1{animation:rn-firefly .6s cubic-bezier(.3,0,.7,1) forwards}
-.rn:has(.rn-noa[open]) .rn-atk:has(.a-fire[open]) .f2{animation:rn-firefly .6s .15s cubic-bezier(.3,0,.7,1) forwards}
-@keyframes rn-firefly{0%{opacity:0;transform:scale(.7)}15%{opacity:1}100%{opacity:0;left:50%;top:80px;transform:scale(1.1)}}
-.rn-atk .f2{left:80%;top:310px;width:18px;height:18px}
-.rn:has(.rn-noa[open]) .rn-atk:has(.a-fire[open]) .warm,.rn:has(.rn-noa[open]) .rn-atk:has(.a-both[open]) .warm{animation:rn-warmglow 2.2s .55s ease forwards}
-@keyframes rn-warmglow{0%{opacity:0}15%{opacity:1}100%{opacity:.2}}
-.rn:has(.rn-noa[open]) .rn-atk:has(.a-fire[open]) .sparks i,.rn:has(.rn-noa[open]) .rn-atk:has(.a-both[open]) .sparks i{animation:rn-flake 1.2s .6s ease-out forwards}
-.rn-atk .sparks i:nth-child(1){--dx:-40px;--dy:-50px}.rn-atk .sparks i:nth-child(2){--dx:44px;--dy:-44px}.rn-atk .sparks i:nth-child(3){--dx:-58px;--dy:-10px}.rn-atk .sparks i:nth-child(4){--dx:56px;--dy:-14px}.rn-atk .sparks i:nth-child(5){--dx:-20px;--dy:-64px}.rn-atk .sparks i:nth-child(6){--dx:22px;--dy:-60px}
+/* ---- 觸發：諾雅 ---- */
+.rn:has(.rn-noa[open]) .rn-atk:has(.n-atk[open]) .ward{animation:rn-open .8s ease forwards}
+@keyframes rn-open{to{opacity:0;transform:scale(1.35)}}
+.rn:has(.rn-noa[open]) .rn-atk:has(.a-ice[open]) .n-ice,.rn:has(.rn-noa[open]) .rn-atk:has(.a-both[open]) .n-ice{animation:rn-icefly .55s cubic-bezier(.35,0,.75,1) forwards}
+.rn-atk .s2{animation-delay:.12s!important}.rn-atk .s3{animation-delay:.24s!important}
+.rn:has(.rn-noa[open]) .rn-atk:has(.a-ice[open]) .icebloom,.rn:has(.rn-noa[open]) .rn-atk:has(.a-both[open]) .icebloom{animation:rn-bloom 2.6s .55s cubic-bezier(.2,.8,.3,1) forwards}
+.rn:has(.rn-noa[open]) .rn-atk:has(.a-ice[open]) .frost,.rn:has(.rn-noa[open]) .rn-atk:has(.a-both[open]) .frost{animation:rn-frost 2.4s .6s ease forwards}
+.rn:has(.rn-noa[open]) .rn-atk:has(.a-ice[open]) .mist,.rn:has(.rn-noa[open]) .rn-atk:has(.a-both[open]) .mist{animation:rn-coldmist 2.4s .55s ease-out forwards}
+.rn:has(.rn-noa[open]) .rn-atk:has(.a-ice[open]) .flakes i,.rn:has(.rn-noa[open]) .rn-atk:has(.a-both[open]) .flakes i{animation:rn-flake 2s .65s ease-out forwards}
+.rn:has(.rn-noa[open]) .rn-atk:has(.a-ice[open]) .tgt img{animation:rn-chill 1.8s .55s ease}
+@keyframes rn-chill{20%{filter:saturate(.35) brightness(1.25) hue-rotate(-20deg)}}
+.rn:has(.rn-noa[open]) .rn-atk:has(.a-fire[open]) .f1,.rn:has(.rn-noa[open]) .rn-atk:has(.a-both[open]) .f1{animation:rn-firefly .6s cubic-bezier(.35,0,.75,1) forwards}
+.rn:has(.rn-noa[open]) .rn-atk:has(.a-fire[open]) .f2{animation:rn-firefly .6s .15s cubic-bezier(.35,0,.75,1) forwards}
+.rn:has(.rn-noa[open]) .rn-atk:has(.a-fire[open]) .flring,.rn:has(.rn-noa[open]) .rn-atk:has(.a-both[open]) .flring{animation:rn-flring 2.6s .6s ease forwards,rn-flmove .7s linear infinite}
+.rn:has(.rn-noa[open]) .rn-atk:has(.a-fire[open]) .warm,.rn:has(.rn-noa[open]) .rn-atk:has(.a-both[open]) .warm{animation:rn-warmglow 2.4s .6s ease forwards}
+.rn:has(.rn-noa[open]) .rn-atk:has(.a-fire[open]) .sparks i,.rn:has(.rn-noa[open]) .rn-atk:has(.a-both[open]) .sparks i{animation:rn-flake 1.4s .65s ease-out forwards}
+.rn:has(.rn-noa[open]) .rn-atk:has(.a-fire[open]) .smk2,.rn:has(.rn-noa[open]) .rn-atk:has(.a-both[open]) .smk2{animation:rn-smk2 2.6s 1s ease-out forwards}
 .rn:has(.rn-noa[open]) .rn-atk:has(.a-ice[open]) .l-ice,.rn:has(.rn-noa[open]) .rn-atk:has(.a-fire[open]) .l-fire,.rn:has(.rn-noa[open]) .rn-atk:has(.a-both[open]) .l-both{display:block}
-.rn:has(.rn-noa[open]) .rn-atk:has(.n-atk[open]) .line{animation:rn-in .6s 1.3s ease forwards}
-@media(max-width:480px){.rn-atk .stage{height:300px}.rn-atk .orb{top:276px}@keyframes rn-shoot{0%{opacity:0;transform:translateY(0) scale(.6)}15%{opacity:1}88%{opacity:1;transform:translateY(-110px) scale(1)}100%{opacity:0;transform:translateY(-110px) scale(1.8)}}}
+.rn:has(.rn-noa[open]) .rn-atk:has(.n-atk[open]) .line{animation:rn-in .6s 1.4s ease forwards}
+@media(max-width:480px){.rn-atk .stage{height:300px}.rn-atk .v-curse,.rn-atk .v-bind,.rn-atk .v-charm{top:280px}
+@keyframes rn-vfly{0%{opacity:0;top:280px;transform:scale(.5)}12%{opacity:1}92%{opacity:1;top:170px;transform:scale(1)}100%{opacity:0;top:166px;transform:scale(2)}}}
 
 /* ======================= 結尾：五道咒鎖 ======================= */
 .rn-end{margin-top:34px;padding-bottom:30px;text-align:center}
@@ -698,14 +759,18 @@ background:linear-gradient(#f4e9cc,#dccaa0);box-shadow:0 20px 50px rgba(0,0,0,.8
 <div class="rn-atk">
 <div class="stage">
 <i class="st-bg"></i>
-<div class="tgt"><span class="ward"></span><img src="https://img.obsidianfirelight.com/commissions/s-130891826-20261116-230858.png" alt=""><i class="frost"></i><i class="warm"></i></div>
-<i class="orb o-curse"></i><i class="orb o-bind"></i><i class="orb o-charm"></i>
-<i class="back"></i>
-<span class="shards"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
-<i class="ice i1"></i><i class="ice i2"></i><i class="ice i3"></i><i class="fire f1"></i><i class="fire f2"></i>
-<span class="flakes"><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="sparks"><i></i><i></i><i></i><i></i><i></i><i></i></span>
-<svg class="crk" viewBox="0 0 400 320" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M200 250 L170 205 L150 120 L120 60 M170 205 L95 190 L30 200 M200 250 L235 200 L290 150 L330 70 M235 200 L320 215 L390 205 M200 250 L190 300 L178 320 M200 250 L245 290 L280 320 M150 120 L105 110 M290 150 L345 140 M95 190 L70 150 M245 290 L330 285"/></svg>
+<div class="tgt"><span class="ward"></span><i class="hit"></i><svg class='icebloom' viewBox='0 0 200 200' aria-hidden='true'><defs><linearGradient id='rnxIceA' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#ffffff'/><stop offset='.5' stop-color='#cdefff'/><stop offset='1' stop-color='#7cc4ef'/></linearGradient><linearGradient id='rnxIceB' x1='1' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#a9dcf7'/><stop offset='.6' stop-color='#4f9fd6'/><stop offset='1' stop-color='#2d6fa8'/></linearGradient></defs><g class='sp' style='--d:0.00s'><path d='M144.2 101.9 L183.2 95.2 L157.7 96.7 Z' fill='url(#rnxIceA)'/><path d='M143.7 93.1 L183.2 95.2 L157.7 96.7 Z' fill='url(#rnxIceB)'/></g><g class='sp' style='--d:0.04s'><path d='M137.9 122.9 L161.2 128.5 L147.4 122.0 Z' fill='url(#rnxIceA)'/><path d='M141.9 114.3 L161.2 128.5 L147.4 122.0 Z' fill='url(#rnxIceB)'/></g><g class='sp' style='--d:0.08s'><path d='M123.1 137.9 L143.9 154.2 L133.4 141.2 Z' fill='url(#rnxIceA)'/><path d='M132.3 130.5 L143.9 154.2 L133.4 141.2 Z' fill='url(#rnxIceB)'/></g><g class='sp' style='--d:0.12s'><path d='M112.1 142.6 L129.0 168.3 L121.3 150.2 Z' fill='url(#rnxIceA)'/><path d='M122.2 138.4 L129.0 168.3 L121.3 150.2 Z' fill='url(#rnxIceB)'/></g><g class='sp' style='--d:0.16s'><path d='M98.6 144.2 L105.2 180.8 L103.7 156.8 Z' fill='url(#rnxIceA)'/><path d='M107.1 143.6 L105.2 180.8 L103.7 156.8 Z' fill='url(#rnxIceB)'/></g><g class='sp' style='--d:0.00s'><path d='M80.9 139.9 L78.1 162.6 L82.9 148.9 Z' fill='url(#rnxIceA)'/><path d='M90.0 143.1 L78.1 162.6 L82.9 148.9 Z' fill='url(#rnxIceB)'/></g><g class='sp' style='--d:0.04s'><path d='M65.8 128.1 L43.0 159.3 L60.2 141.4 Z' fill='url(#rnxIceA)'/><path d='M73.2 135.3 L43.0 159.3 L60.2 141.4 Z' fill='url(#rnxIceB)'/></g><g class='sp' style='--d:0.08s'><path d='M57.7 113.9 L37.1 132.2 L52.5 124.3 Z' fill='url(#rnxIceA)'/><path d='M64.0 126.3 L37.1 132.2 L52.5 124.3 Z' fill='url(#rnxIceB)'/></g><g class='sp' style='--d:0.12s'><path d='M55.7 98.9 L23.2 107.1 L44.6 105.1 Z' fill='url(#rnxIceA)'/><path d='M56.7 109.1 L23.2 107.1 L44.6 105.1 Z' fill='url(#rnxIceB)'/></g><g class='sp' style='--d:0.16s'><path d='M62.5 76.3 L34.4 70.2 L51.0 77.7 Z' fill='url(#rnxIceA)'/><path d='M57.4 87.3 L34.4 70.2 L51.0 77.7 Z' fill='url(#rnxIceB)'/></g><g class='sp' style='--d:0.00s'><path d='M73.6 64.2 L45.0 45.1 L60.5 60.6 Z' fill='url(#rnxIceA)'/><path d='M64.1 73.6 L45.0 45.1 L60.5 60.6 Z' fill='url(#rnxIceB)'/></g><g class='sp' style='--d:0.04s'><path d='M87.8 57.5 L74.8 36.2 L80.7 51.1 Z' fill='url(#rnxIceA)'/><path d='M80.0 60.6 L74.8 36.2 L80.7 51.1 Z' fill='url(#rnxIceB)'/></g><g class='sp' style='--d:0.08s'><path d='M108.7 56.6 L107.0 25.5 L105.1 45.5 Z' fill='url(#rnxIceA)'/><path d='M99.5 55.8 L107.0 25.5 L105.1 45.5 Z' fill='url(#rnxIceB)'/></g><g class='sp' style='--d:0.12s'><path d='M126.0 64.0 L135.7 32.4 L125.9 51.1 Z' fill='url(#rnxIceA)'/><path d='M115.1 58.2 L135.7 32.4 L125.9 51.1 Z' fill='url(#rnxIceB)'/></g><g class='sp' style='--d:0.16s'><path d='M136.8 75.3 L154.2 53.9 L140.7 65.3 Z' fill='url(#rnxIceA)'/><path d='M130.2 67.6 L154.2 53.9 L140.7 65.3 Z' fill='url(#rnxIceB)'/></g><g class='sp' style='--d:0.00s'><path d='M143.8 92.4 L165.1 78.9 L150.0 83.8 Z' fill='url(#rnxIceA)'/><path d='M139.9 80.4 L165.1 78.9 L150.0 83.8 Z' fill='url(#rnxIceB)'/></g></svg><img src="https://img.obsidianfirelight.com/commissions/s-130891826-20261116-230858.png" alt=""><i class="frost"></i><i class="flring"></i><i class="warm"></i></div>
+<span class="pj v-curse"><i class="tl"></i><i class="au"></i><i class="cr"></i></span>
+<span class="pj v-bind"><i class="tl"></i><i class="au"></i><i class="cr"></i></span>
+<span class="pj v-charm"><i class="tl"></i><i class="au"></i><i class="cr"></i></span>
+<i class="sw"></i><span class="sks"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+<i class="beam"></i>
+<svg class="crk" viewBox="0 0 400 320" preserveAspectRatio="none" aria-hidden="true"><g class="dk"><path pathLength="1" d="M200 250 L170 205 L150 120 L120 60 M170 205 L95 190 L30 200 M200 250 L235 200 L290 150 L330 70 M235 200 L320 215 L390 205 M200 250 L190 300 L178 320 M200 250 L245 290 L280 320 M150 120 L105 110 M290 150 L345 140 M95 190 L70 150 M245 290 L330 285"/></g><g class="lt"><path pathLength="1" d="M200 250 L170 205 L150 120 L120 60 M170 205 L95 190 L30 200 M200 250 L235 200 L290 150 L330 70 M235 200 L320 215 L390 205 M200 250 L190 300 L178 320 M200 250 L245 290 L280 320 M150 120 L105 110 M290 150 L345 140 M95 190 L70 150 M245 290 L330 285"/></g><circle class="ip" cx="200" cy="250" r="9"/></svg>
+<span class="chips"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
 <i class="flash"></i>
+<span class="pj n-ice s1"><i class="tl"></i><i class="xt"></i></span><span class="pj n-ice s2"><i class="tl"></i><i class="xt"></i></span><span class="pj n-ice s3"><i class="tl"></i><i class="xt"></i></span>
+<span class="pj n-fire f1"><i class="tl"></i><i class="au"></i><i class="cr"></i></span><span class="pj n-fire f2"><i class="tl"></i><i class="au"></i><i class="cr"></i></span>
+<i class="mist"></i><span class="flakes"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="sparks"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><i class="smk2"></i>
 <div class="line">
 <span class="l-curse"><b>凜夜</b>「……就這點程度？」</span>
 <span class="l-bind"><b>凜夜</b>「綁我？……你連自己的咒都綁不住。」</span>
